@@ -1,0 +1,3 @@
+'Balanced.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]

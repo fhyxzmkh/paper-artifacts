@@ -16,6 +16,12 @@ If you are eligible to endorse for **cs.DS**, please take a look at the [preprin
 
 ## Papers · 论文目录
 
+### [Local Noise Can Reveal What Exact Sums Hide: The Cost of Association Privacy in Binary Aggregation](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-30
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/association-privacy/) · [PDF](https://fhyxzmkh.github.io/preprints/association-privacy/association-privacy-v1.pdf) · [Lean 4](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/anc/proof-e2e/) · [Numerical checks / 数值核验](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/anc/computations/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/association-privacy/association-privacy.bib)
+
 ### [The Value of Adaptivity in Querying a Matrix for Its Polar Factor](./the-value-of-adaptivity-in-querying-a-matrix-for-its-polar-factor/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-29

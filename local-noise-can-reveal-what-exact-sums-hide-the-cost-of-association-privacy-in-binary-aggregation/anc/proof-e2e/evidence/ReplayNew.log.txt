@@ -1,0 +1,3 @@
+Skipped 1 compiler implementation declarations: [Preprint.Lattice.partialNum._unsafe_rec]
+External references checked: 1541. Axioms: [Quot.sound, Classical.choice, propext].
+Kernel replay passed for 19 project modules. Checked 404 distinct declarations, including 324 theorems. Identical duplicates: 1.

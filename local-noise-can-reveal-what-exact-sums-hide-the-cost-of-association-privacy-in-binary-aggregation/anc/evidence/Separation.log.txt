@@ -1,0 +1,5 @@
+'Sprint.witness_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.bench_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.regular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

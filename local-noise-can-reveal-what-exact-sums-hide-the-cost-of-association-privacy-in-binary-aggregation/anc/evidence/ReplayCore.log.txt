@@ -1,0 +1,14 @@
+Checking a second proof of Paper.uniformAverage_sum from Paper.RowMoments as Rechecked.Paper.RowMoments.Paper.uniformAverage_sum.
+Checking a second proof of Paper.uniformAverage_nonneg from Paper.RowMoments as Rechecked.Paper.RowMoments.Paper.uniformAverage_nonneg.
+Skipped 10 compiler implementation declarations: [Sprint.frame._unsafe_rec,
+ ExactHiding.release._unsafe_rec,
+ ExactHiding.raw._unsafe_rec,
+ Paper.fairGridPath._unsafe_rec,
+ Paper.transcript._unsafe_rec,
+ Paper.recoverOffsets._unsafe_rec,
+ Paper.RationalBall.pow._unsafe_rec,
+ Paper.Table2IntegerData.sumLayers._unsafe_rec,
+ Paper.DecoderMode.ctorIdx._impl,
+ Paper.ScaleRegime.ctorIdx._impl]
+External references checked: 4344. Axioms: [Quot.sound, Classical.choice, propext].
+Kernel replay passed for 363 project modules. Checked 6139 distinct declarations, including 4956 theorems. Identical duplicates: 24.

@@ -1,0 +1,2 @@
+'Balanced.tilt_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

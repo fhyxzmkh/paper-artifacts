@@ -1,0 +1,4 @@
+'CorePaper.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.coordinate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.no_leading_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

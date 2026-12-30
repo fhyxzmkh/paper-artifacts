@@ -1,0 +1,357 @@
+FaceRate.lower {ε γ : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        8 ≤ N ∧
+          ∀ (n T : ℕ),
+            N ≤ n →
+              N ≤ T →
+                ∀ (δ : ℝ),
+                  0 ≤ δ →
+                    δ ≤ 1 →
+                      ∀ (Q : Paper.Channel T) (μ : Fin T → ℝ),
+                        Paper.PureLDP Q ε →
+                          Paper.Calibrated Q μ →
+                            Sprint.Faces Q γ → Paper.D Q n ≤ δ → c * Paper.rateTarget n T δ ≤ Paper.jointRisk n Q
+FaceRate.sandwich {ε γ : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∃ N,
+          8 ≤ N ∧
+            ∀ (n T : ℕ),
+              N ≤ n →
+                N ≤ T →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      δ ≤ 1 →
+                        c * Paper.rateTarget n T δ ≤ FaceRate.optimum n T ε γ δ ∧
+                          FaceRate.optimum n T ε γ δ ≤ C * Paper.rateTarget n T δ ∧
+                            ∃ q,
+                              FaceRate.valid q.channel n ε γ δ ∧
+                                Paper.Dfb q n ≤ δ ∧ Paper.jointRisk n q.channel ≤ C * Paper.rateTarget n T δ
+def FaceRate.valid : {T : ℕ} → Paper.Channel T → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun {T} Q n ε γ δ => Paper.PureLDP Q ε ∧ (∃ μ, Paper.Calibrated Q μ) ∧ Sprint.Faces Q γ ∧ Paper.D Q n ≤ δ
+def FaceRate.optimum : ℕ → ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun n T ε γ δ => sInf ((fun Q => Paper.jointRisk n Q) '' {Q | FaceRate.valid Q n ε γ δ})
+def Paper.rateTarget : ℕ → ℕ → ℝ → ℝ :=
+fun n T δ => min 1 (↑T * Paper.momentOrder n T δ / ↑n)
+def Paper.momentOrder : ℕ → ℕ → ℝ → ℝ :=
+fun n T δ => if δ = 0 then ↑T else min (↑T) (Real.log (↑n / δ) / Real.log ↑n)
+'FaceRate.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced.lower {ε γ : ℝ} {t N : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {r : ℝ} {k : ℕ} (he : 0 < ε) (hg : 0 < γ)
+  (hg' : γ ≤ 1) (hk : 0 < k) (ht : ∀ (j : ℕ), 0 < t j) (hn : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (ht' : Filter.Tendsto t Filter.atTop Filter.atTop) (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε)
+  (hc : ∀ (j : ℕ), ∃ m, Paper.Calibrated (p j) m) (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ)
+  (hs : Spectral.S p) (ho : Balanced.Overlap p) (hrp : 0 < r)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds r))
+  (hD : Paper.StaticOrderTarget k N fun j => Paper.D (p j) (N j)) :
+  ↑(Paper.normalMinimax (Paper.gaussianMomentValue ε k / √r) / 4) ≤
+    Filter.liminf (fun j => ↑(Paper.jointRisk (N j) (p j))) Filter.atTop
+Balanced.upper {ε : ℝ} {t N : ℕ → ℕ} {r : ℝ} {k : ℕ} (he : 0 < ε) (hk : 0 < k) (hpos : ∀ (j : ℕ), 0 < N j ∧ 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (ht : Filter.Tendsto t Filter.atTop Filter.atTop) (hrp : 0 < r)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds r)) :
+  ∃ q,
+    (∀ (j : ℕ),
+        Paper.PureLDP (q j).channel ε ∧
+          (∃ m, Paper.Calibrated (q j).channel m) ∧
+            Sprint.Faces (q j).channel 1 ∧ Sprint.fourth (q j).channel ≤ 3 * ↑(t j) ^ 2) ∧
+      (Spectral.S fun j => (q j).channel) ∧
+        (Balanced.Overlap fun j => (q j).channel) ∧
+          (Paper.StaticOrderTarget k N fun j => Paper.D (q j).channel (N j)) ∧
+            (Paper.FeedbackOrderTarget k N fun j => Paper.Dfb (q j) (N j)) ∧
+              Filter.Tendsto (fun j => Paper.jointRisk (N j) (q j).channel) Filter.atTop
+                (nhds (Paper.normalMinimax (Paper.gaussianMomentValue ε k / √r) / 4))
+Balanced.first_two {ε γ : ℝ} {t N : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {r : ℝ} {k : ℕ} (he : 0 < ε) (hg : 0 < γ)
+  (hg' : γ ≤ 1) (hk : k = 1 ∨ k = 2) (ht : ∀ (j : ℕ), 0 < t j) (hn : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (ht' : Filter.Tendsto t Filter.atTop Filter.atTop) (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε)
+  (hc : ∀ (j : ℕ), ∃ m, Paper.Calibrated (p j) m) (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ)
+  (ho : Balanced.Overlap p) (hrp : 0 < r) (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds r)) :
+  ↑(Paper.normalMinimax (Paper.gaussianMomentValue ε k / √r) / 4) ≤
+    Filter.liminf (fun j => ↑(Paper.jointRisk (N j) (p j))) Filter.atTop
+Balanced.construct {ε γ : ℝ} {t N : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {m : (j : ℕ) → Fin (t j) → ℝ} {M r : ℝ}
+  (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) (hm : 0 < M) (ht : ∀ (j : ℕ), 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε)
+  (hc : ∀ (j : ℕ), Paper.Calibrated (p j) (m j)) (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ)
+  (ht' : Filter.Tendsto t Filter.atTop Filter.atTop) (hrp : 0 < r)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds r))
+  (hmr : Filter.Tendsto (fun j => Balanced.momentRatio (p j)) Filter.atTop (nhds 0)) (hgain : High.GainBound p m M) :
+  Comparison.localModels N p ε γ M (Paper.ScaleRegime.boundedInformation r hrp)
+Balanced.realize {T n : ℕ} {Q : Paper.Channel T} {ε h L : ℝ} {μ : Fin T → ℝ} {C u v β G m δ : ℝ}
+  (hp : Paper.PureLDP Q ε) (hc : Paper.Calibrated Q μ) (ht : 0 < T) (hl : 0 ≤ L) (hg : 1 ≤ G)
+  (hG : ↑n * High.omegaN n β ≤ G) (hn : ↑n / ↑T ≤ C) (htail : High.remainder n T β ≤ v)
+  (s : Balanced.Slack ε β L h u v C G m δ) (a : Balanced.Ready Q n ε β L h u v) : Balanced.Accept Q n β m δ
+def Balanced.Overlap : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} p => Filter.Tendsto (fun j => Balanced.momentRatio (p j)) Filter.atTop (nhds 0)
+def Balanced.momentRatio : {T : ℕ} → Paper.Channel T → ℝ :=
+fun {T} Q => Sprint.fourth Q / ↑T ^ 3
+def Sprint.fourth : {T : ℕ} → Paper.Channel T → ℝ :=
+fun {T} Q => ∑ x, Paper.uniformAverage Q x * ∑ y, Paper.uniformAverage Q y * Sprint.dot x y ^ 4
+def Paper.jointRisk : {T : ℕ} → ℕ → Paper.Channel T → ℝ :=
+fun {T} n Q => ⨅ d, ⨆ t, ⨆ x, Paper.loss Q x t (d t)
+def Paper.StaticOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => k = 1 ∨ 2 ≤ k ∧ d =o[Filter.atTop] fun l => ↑(n l) ^ (1 - ↑k / 2)
+def Paper.FeedbackOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => 2 ≤ k → d =O[Filter.atTop] fun l => ↑(n l) ^ ((1 - ↑k) / 2)
+def Sprint.Faces : {T : ℕ} → Paper.Channel T → ℝ → Prop :=
+fun {T} Q γ =>
+  ∃ I _inst π free fixed,
+    (∀ (i : I), 0 ≤ π i) ∧
+      ∑ i, π i = 1 ∧
+        (∀ (y : Paper.Row T), Paper.uniformAverage Q y = ∑ i, π i * Sprint.faceMass (free i) (fixed i) y) ∧
+          ∀ (j : Fin T), γ ≤ ∑ i, if j ∈ free i then π i else 0
+def Spectral.S : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} P =>
+  ∀ (η : ℝ), 0 < η → ∀ᶠ (K : ℝ) in Filter.atTop, ∀ᶠ (j : ℕ) in Filter.atTop, Spectral.tail (P j) K / ↑(t j) ≤ η
+'Balanced.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced.budget_eq: [propext, Classical.choice, Quot.sound]
+Balanced.den_mass: [propext, Classical.choice, Quot.sound]
+Balanced.den_moment: [propext, Classical.choice, Quot.sound]
+Balanced.den_pair: [propext, Classical.choice, Quot.sound]
+Balanced.dominated: [propext, Classical.choice, Quot.sound]
+Balanced.dual_bound: [propext, Classical.choice, Quot.sound]
+Balanced.even_mass: [propext, Classical.choice, Quot.sound]
+Balanced.exp_tail: [propext, Classical.choice, Quot.sound]
+Balanced.g_entry: [propext, Classical.choice, Quot.sound]
+Balanced.gram_bound: [propext, Classical.choice, Quot.sound]
+Balanced.gram_expand: [propext, Classical.choice, Quot.sound]
+Balanced.image_expand: [propext, Classical.choice, Quot.sound]
+Balanced.kernel_cost: [propext, Classical.choice, Quot.sound]
+Balanced.kernel_eq: [propext, Classical.choice, Quot.sound]
+Balanced.kernel_sq: [propext, Classical.choice, Quot.sound]
+Balanced.kernel_trace: [propext, Classical.choice, Quot.sound]
+Balanced.odd_moment: [propext, Classical.choice, Quot.sound]
+Balanced.pair_cs: [propext, Classical.choice, Quot.sound]
+Balanced.pair_mono: [propext, Classical.choice, Quot.sound]
+Balanced.prod_error: [propext, Classical.choice, Quot.sound]
+Balanced.prod_le: [propext, Classical.choice, Quot.sound]
+Balanced.rev_invol: [propext, Quot.sound]
+Balanced.schur: [propext, Classical.choice, Quot.sound]
+Balanced.trace_estimate: [propext, Classical.choice, Quot.sound]
+Balanced.unif_one: [propext, Classical.choice, Quot.sound]
+Balanced.unif_pos: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.centered_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.col_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.coord: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.even_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.odd_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.op: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.rem_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.row_bound: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.sides_bound: [propext, Classical.choice, Quot.sound]
+Balanced.budgetD.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.col.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.den.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.evenD._proof_1: [propext]
+Balanced.even_mass._simp_1_1: [propext, Classical.choice, Quot.sound]
+Balanced.gram.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.kernel.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.kernel_cost._simp_1_1: [propext, Quot.sound]
+Balanced.kernel_cost._simp_1_2: [propext, Quot.sound]
+Balanced.kernel_eq._proof_1_1: [propext, Classical.choice, Quot.sound]
+Balanced.odd_moment._simp_1_1: [propext, Classical.choice, Quot.sound]
+Balanced.pairMean.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.pair_cs._simp_1_1: [propext, Quot.sound]
+Balanced.remGram.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.schur._simp_1_1: [propext, Classical.choice, Quot.sound]
+Balanced.schur._simp_1_2: [propext, Quot.sound]
+Balanced.sqGram.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.unif.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.odd_bound._simp_1_1: []
+Balanced.MatrixBound.rem_bound._simp_1_2: [propext, Quot.sound]
+Balanced.MatrixBound.sides_bound._simp_1_1: [propext, Classical.choice, Quot.sound]
+Balanced.MatrixBound.sides_bound._simp_1_2: [propext, Quot.sound]
+EnergyTools / 57 theorem declarations out of 76.
+Balanced.Jimage: [propext, Classical.choice, Quot.sound]
+Balanced.actual_path: [propext, Classical.choice, Quot.sound]
+Balanced.bD: [propext, Classical.choice, Quot.sound]
+Balanced.bV: [propext, Classical.choice, Quot.sound]
+Balanced.base_report: [propext, Classical.choice, Quot.sound]
+Balanced.cost_budget: [propext, Classical.choice, Quot.sound]
+Balanced.diff_bound: [propext, Classical.choice, Quot.sound]
+Balanced.diff_first: [propext, Classical.choice, Quot.sound]
+Balanced.diff_image: [propext, Classical.choice, Quot.sound]
+Balanced.fix_bounds: [propext, Classical.choice, Quot.sound]
+Balanced.fourth_nn: [propext, Classical.choice, Quot.sound]
+Balanced.level_bound: [propext, Classical.choice, Quot.sound]
+Balanced.level_one: [propext, Classical.choice, Quot.sound]
+Balanced.local_path: [propext, Classical.choice, Quot.sound]
+Balanced.mix_bound: [propext, Classical.choice, Quot.sound]
+Balanced.mix_nn: [propext, Classical.choice, Quot.sound]
+Balanced.model: [propext, Classical.choice, Quot.sound]
+Balanced.moment: [propext, Classical.choice, Quot.sound]
+Balanced.move_eq: [propext, Classical.choice, Quot.sound]
+Balanced.move_le: [propext, Classical.choice, Quot.sound]
+Balanced.mr_nn: [propext, Classical.choice, Quot.sound]
+Balanced.norm_filter: [propext, Classical.choice, Quot.sound]
+Balanced.proxy_fourth: [propext, Classical.choice, Quot.sound]
+Balanced.push_bound: [propext, Classical.choice, Quot.sound]
+Balanced.push_eq: [propext, Classical.choice, Quot.sound]
+Balanced.push_first: [propext, Classical.choice, Quot.sound]
+Balanced.push_image: [propext, Classical.choice, Quot.sound]
+Balanced.push_norm: [propext, Classical.choice, Quot.sound]
+Balanced.realize: [propext, Classical.choice, Quot.sound]
+Balanced.rescaled: [propext, Classical.choice, Quot.sound]
+Balanced.signal_exact: [propext, Classical.choice, Quot.sound]
+Balanced.steady: [propext, Classical.choice, Quot.sound]
+Balanced.tilt_row: [propext, Classical.choice, Quot.sound]
+Balanced.Ready.cert: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.beta: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.close: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.info: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.mean: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.pos: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.posU: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.signal: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.small: [propext, Classical.choice, Quot.sound]
+Balanced.Slack.stable: [propext, Classical.choice, Quot.sound]
+Balanced.baseIn.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.budgetV._proof_1: [propext]
+Balanced.diff.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.evenD.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.model._simp_1_1: [propext, Quot.sound]
+Balanced.oddD.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.proxy_fourth._simp_1_1: [propext]
+Balanced.proxy_fourth._simp_1_2: [propext]
+Balanced.proxy_fourth._simp_1_3: [propext]
+Balanced.proxy_fourth._simp_1_4: [propext]
+Balanced.proxy_fourth._simp_1_5: [propext]
+Balanced.proxy_fourth._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.proxy_fourth._simp_1_7: [propext]
+Balanced.push.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.push_first._simp_1_2: [propext, Quot.sound]
+Balanced.push_image._simp_1_3: [propext, Classical.choice, Quot.sound]
+Balanced.pushedD.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.realize._simp_1_1: [propext]
+Balanced.realize._simp_1_2: [propext]
+Balanced.realize._simp_1_3: [propext]
+Balanced.realize._simp_1_4: [propext]
+Balanced.realize._simp_1_5: [propext]
+Balanced.realize._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.realize._simp_1_7: [propext]
+Balanced.rescaled._simp_1_1: [propext]
+Balanced.rescaled._simp_1_2: [propext]
+Balanced.rescaled._simp_1_3: [propext]
+Balanced.rescaled._simp_1_4: [propext]
+Balanced.rescaled._simp_1_5: [propext]
+Balanced.rescaled._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.rescaled._simp_1_7: [propext]
+Balanced.start.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.tilt.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.tilt_row._simp_1_1: [propext]
+Balanced.tilt_row._simp_1_2: [propext]
+Balanced.tilt_row._simp_1_3: [propext]
+Balanced.tilt_row._simp_1_4: [propext]
+Balanced.tilt_row._simp_1_5: [propext]
+Balanced.tilt_row._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.tilt_row._simp_1_7: [propext]
+Balanced.tilt_row._simp_1_8: [propext, Quot.sound]
+Balanced.tilt_row._simp_1_9: [propext, Quot.sound]
+BoundedModel / 85 theorem declarations out of 111.
+Balanced.assemble: [propext, Classical.choice, Quot.sound]
+Balanced.avg: [propext, Classical.choice, Quot.sound]
+Balanced.new_filter: [propext, Classical.choice, Quot.sound]
+Balanced.parts: [propext, Classical.choice, Quot.sound]
+Balanced.pos_case: [propext, Classical.choice, Quot.sound]
+Balanced.zero_case: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hb: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hc: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hf: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hg: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hk: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hn: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.ho: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hp: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hr: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.ht: [propext, Classical.choice, Quot.sound]
+Balanced.Admiss.hu: [propext, Classical.choice, Quot.sound]
+Balanced.avg._simp_1_1: [propext]
+Balanced.avg._simp_1_2: [propext]
+Balanced.avg._simp_1_3: [propext]
+Balanced.avg._simp_1_4: [propext]
+Balanced.avg._simp_1_5: [propext]
+Balanced.avg._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.avg._simp_1_7: [propext]
+Balanced.cost._proof_1: [propext]
+Balanced.fourthP.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.pos_case._simp_1_1: [propext]
+Balanced.pos_case._simp_1_2: [propext]
+Balanced.pos_case._simp_1_3: [propext]
+Balanced.pos_case._simp_1_4: [propext]
+Balanced.pos_case._simp_1_5: [propext]
+Balanced.pos_case._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.pos_case._simp_1_7: [propext]
+Spectral.Ridge.FilterMap.movement.congr_simp: [propext, Classical.choice, Quot.sound]
+JointChoice / 34 theorem declarations out of 42.
+Balanced.construct: [propext, Classical.choice, Quot.sound]
+Balanced.eventual_candidate: [propext, Classical.choice, Quot.sound]
+Balanced.first_two: [propext, Classical.choice, Quot.sound]
+Balanced.frequent: [propext, Classical.choice, Quot.sound]
+Balanced.lower: [propext, Classical.choice, Quot.sound]
+Balanced.meshes: [propext, Classical.choice, Quot.sound]
+Balanced.outer: [propext, Classical.choice, Quot.sound]
+Balanced.pick_H: [propext, Classical.choice, Quot.sound]
+Balanced.rsmall: [propext, Classical.choice, Quot.sound]
+Balanced.slack: [propext, Classical.choice, Quot.sound]
+Balanced.upper: [propext, Classical.choice, Quot.sound]
+Balanced.vanishing: [propext, Classical.choice, Quot.sound]
+Balanced.construct._simp_1_1: [propext]
+Balanced.construct._simp_1_2: [propext]
+Balanced.construct._simp_1_3: [propext]
+Balanced.construct._simp_1_4: [propext]
+Balanced.construct._simp_1_5: [propext]
+Balanced.construct._simp_1_6: [propext, Classical.choice, Quot.sound]
+Balanced.construct._simp_1_7: [propext]
+Balanced.cost.eq_1: [propext, Classical.choice, Quot.sound]
+Balanced.scoreEnergy.eq_1: [propext, Classical.choice, Quot.sound]
+Bounded / 21 theorem declarations out of 22.
+FaceRate.build: [propext, Classical.choice, Quot.sound]
+FaceRate.endgame: [propext, Classical.choice, Quot.sound]
+FaceRate.finite: [propext, Classical.choice, Quot.sound]
+FaceRate.first: [propext, Classical.choice, Quot.sound]
+FaceRate.hard: [propext, Classical.choice, Quot.sound]
+FaceRate.lower: [propext, Classical.choice, Quot.sound]
+FaceRate.median: [propext, Classical.choice, Quot.sound]
+FaceRate.moderate: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich: [propext, Classical.choice, Quot.sound]
+FaceRate.select_column: [propext, Classical.choice, Quot.sound]
+FaceRate.tails: [propext, Classical.choice, Quot.sound]
+FaceRate.walsh: [propext, Classical.choice, Quot.sound]
+_private.FaceRate.0.FaceRate.largeOrder_leak_small: [propext, Classical.choice, Quot.sound]
+FaceRate.build._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.cap._proof_1: [propext]
+FaceRate.endgame._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.endgame._proof_1_2: [propext, Classical.choice, Quot.sound]
+FaceRate.factor._proof_1: [propext]
+FaceRate.lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_10: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_11: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_12: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_2: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_3: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_4: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_5: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_6: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_7: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_8: [propext, Classical.choice, Quot.sound]
+FaceRate.lower._proof_1_9: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_2: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_3: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_4: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_5: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_6: [propext, Classical.choice, Quot.sound]
+FaceRate.median._proof_1_7: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich._proof_1_2: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich._proof_1_3: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich._proof_1_4: [propext, Classical.choice, Quot.sound]
+FaceRate.sandwich._proof_1_5: [propext, Classical.choice, Quot.sound]
+FaceRate.scale._proof_1: [propext]
+FaceRate.select_column._proof_1_1: [propext, Classical.choice, Quot.sound]
+FaceRate.select_column._proof_1_2: [propext, Classical.choice, Quot.sound]
+Paper.rateBias.eq_1: [propext, Classical.choice, Quot.sound]
+FaceRate / 46 theorem declarations out of 51.
+Checked 243 theorem axiom lists and 302 declarations.

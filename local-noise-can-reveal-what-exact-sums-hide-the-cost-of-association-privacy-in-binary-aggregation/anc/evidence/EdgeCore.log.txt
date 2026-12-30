@@ -1,0 +1,3 @@
+'CorePaper.cubic_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.strict_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.large_inner_product' depends on axioms: [propext, Classical.choice, Quot.sound]

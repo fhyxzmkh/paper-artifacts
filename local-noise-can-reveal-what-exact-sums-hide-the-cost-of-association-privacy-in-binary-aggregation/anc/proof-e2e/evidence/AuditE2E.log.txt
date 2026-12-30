@@ -1,0 +1,1149 @@
+CorePaper.uniform_rates {ε γ : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) :
+  ∃ c C,
+    0 < c ∧
+      c ≤ C ∧
+        ∃ N,
+          8 ≤ N ∧
+            ∀ (n T : ℕ),
+              N ≤ n →
+                N ≤ T →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      δ ≤ 1 →
+                        c * Paper.rateTarget n T δ ≤ FaceRate.optimum n T ε γ δ ∧
+                          c * Paper.rateTarget n T δ ≤ Paper.optimalCoordinateRisk n T ε δ ∧
+                            ∃ q,
+                              FaceRate.valid q.channel n ε γ δ ∧
+                                Paper.Dfb q n ≤ δ ∧
+                                  FaceRate.optimum n T ε γ δ ≤ Paper.jointRisk n q.channel ∧
+                                    Paper.optimalCoordinateRisk n T ε δ ≤ Paper.coordinateRisk n q.channel ∧
+                                      Paper.jointRisk n q.channel ≤ Paper.coordinateRisk n q.channel ∧
+                                        Paper.coordinateRisk n q.channel ≤ C * Paper.rateTarget n T δ
+CorePaper.joint_lower {ε γ : ℝ} {k : ℕ} {n T : ℕ → ℕ} {Q : (i : ℕ) → Paper.Channel (T i)} {s : Paper.ScaleRegime}
+  (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) (hk : 1 ≤ k) (ht : ∀ (i : ℕ), 0 < T i)
+  (hn : Filter.Tendsto n Filter.atTop Filter.atTop) (ht' : Filter.Tendsto T Filter.atTop Filter.atTop)
+  (hs : s.valid n T) (hp : ∀ (i : ℕ), Paper.PureLDP (Q i) ε)
+  (hc : s ≠ Paper.ScaleRegime.saturation → CorePaper.calibrated Q) (ho : CorePaper.output s k Q γ)
+  (hd : CorePaper.leak s k n Q) :
+  ↑(CorePaper.base s ε k) ≤ CorePaper.limitRisk s n T fun i => Paper.jointRisk (n i) (Q i)
+CorePaper.coordinate_lower {ε : ℝ} {k : ℕ} {n T : ℕ → ℕ} {Q : (i : ℕ) → Paper.Channel (T i)} {s : Paper.ScaleRegime}
+  (he : 0 < ε) (hk : 1 ≤ k) (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : s.valid n T) (hp : ∀ (i : ℕ), Paper.PureLDP (Q i) ε)
+  (hc : s ≠ Paper.ScaleRegime.saturation → CorePaper.calibrated Q) (hd : CorePaper.leak s k n Q) :
+  ↑(CorePaper.base s ε k) ≤ CorePaper.limitRisk s n T fun i => Paper.coordinateRisk (n i) (Q i)
+CorePaper.common_mask {ε : ℝ} {k : ℕ} {n T : ℕ → ℕ} {s : Paper.ScaleRegime} (he : 0 < ε) (hk : 1 ≤ k)
+  (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : s.valid n T) : ∃ q, CorePaper.sameMask n T s ε k q
+CorePaper.paired {ε : ℝ} {k : ℕ} {n T : ℕ → ℕ} {s : Paper.ScaleRegime} (he : 0 < ε) (hk : Odd k)
+  (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : s.valid n T) :
+  Paper.gaussianMomentValue ε k = Paper.gaussianMomentValue ε (k + 1) ∧
+    Paper.gaussianMomentValue ε (k + 2) < Paper.gaussianMomentValue ε (k + 1) ∧
+      ∃ q, CorePaper.sameMask n T s ε k q ∧ CorePaper.sameMask n T s ε (k + 1) q
+CorePaper.no_leading_cost {ε : ℝ} {n T : ℕ → ℕ} {s : Paper.ScaleRegime} (he : 0 < ε)
+  (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : s.valid n T) :
+  ∃ q,
+    CorePaper.sameMask n T s ε 2 q ∧
+      Filter.Tendsto (fun i => Paper.D (q i).channel (n i)) Filter.atTop (nhds 0) ∧
+        Filter.Tendsto (fun i => Paper.Dfb (q i) (n i)) Filter.atTop (nhds 0) ∧
+          ∀ (mode : Paper.DecoderMode),
+            Filter.Tendsto (CorePaper.metric s n T fun i => mode.risk (n i) (q i).channel) Filter.atTop
+              (nhds (CorePaper.base s ε 1))
+CorePaper.old_output {γ : ℝ} {k : ℕ} {T : ℕ → ℕ} {Q : (i : ℕ) → Paper.Channel (T i)} {s : Paper.ScaleRegime} {B : ℝ}
+  (hg : 0 ≤ γ) (ht : ∀ (i : ℕ), 0 < T i) (ht' : Filter.Tendsto T Filter.atTop Filter.atTop)
+  (hr : ∀ᶠ (i : ℕ) in Filter.atTop, Paper.Regular (Q i) γ B) : CorePaper.output s k Q γ
+CorePaper.cubic (p : Sprint.Budget) :
+  (∀ (i : ℕ),
+      Paper.PureLDP (Sprint.witness p i) p.eps ∧
+        (Paper.Calibrated (Sprint.witness p i) fun x => p.a / (50 * ↑(Sprint.dim i))) ∧
+          Sprint.Faces (Sprint.witness p i) (1 / 50) ∧
+            (∀ (j k : Fin (Sprint.dim i)),
+                ∑ y, Paper.uniformAverage (Sprint.witness p i) y * (Paper.sign (y j) * Paper.sign (y k)) =
+                  if j = k then 1 else 0) ∧
+              (49 / 50) ^ 2 / 2 ≤ Balanced.momentRatio (Sprint.witness p i) ∧
+                Balanced.momentRatio (Sprint.witness p i) ≤ 1) ∧
+    ¬Balanced.Overlap (Sprint.witness p)
+CorePaper.gap {n : ℕ → ℕ} (p : Sprint.Budget) (hn : ∀ (i : ℕ), 0 < n i)
+  (hr : Filter.Tendsto (Paper.aspectRatio n Sprint.dim) Filter.atTop (nhds 100)) :
+  Filter.limsup (fun i => ↑(Paper.jointRisk (n i) (Sprint.witness p i))) Filter.atTop ≤
+      ↑((1 - 79 / 10000 * p.a ^ 2) / 4) ∧
+    (1 - 79 / 10000 * p.a ^ 2) / 4 + 9 / 40000 * p.a ^ 2 < Sprint.bench p
+CorePaper.strict_edge {γ : ℝ} {n : ℕ → ℕ} (p : Sprint.Budget) (hn : ∀ (i : ℕ), 0 < n i)
+  (hn' : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (hr : Filter.Tendsto (Paper.aspectRatio n Sprint.dim) Filter.atTop (nhds 100)) (hg : 0 < γ) (hg' : γ ≤ 1)
+  (P : (i : ℕ) → Paper.Channel (Sprint.dim i)) (hp : ∀ (i : ℕ), Paper.PureLDP (P i) p.eps) (hc : CorePaper.calibrated P)
+  (hf : ∀ᶠ (i : ℕ) in Filter.atTop, Sprint.Faces (P i) γ) (ho : Balanced.Overlap P) :
+  Filter.limsup (fun i => ↑(Paper.jointRisk (n i) (Sprint.witness p i))) Filter.atTop + ↑(9 / 40000 * p.a ^ 2) <
+    Filter.liminf (fun i => ↑(Paper.jointRisk (n i) (P i))) Filter.atTop
+CorePaper.cubic_required {ε γ r : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) (hr : 0 < r) {d : ℝ} (hd : 0 < d) :
+  ∃ η,
+    0 < η ∧
+      ∃ N,
+        ∀ (n T : ℕ),
+          N ≤ n →
+            N ≤ T →
+              |↑T / ↑n - r| ≤ η →
+                ∀ (Q : Paper.Channel T),
+                  Paper.PureLDP Q ε →
+                    (∃ μ, Paper.Calibrated Q μ) →
+                      Sprint.Faces Q γ →
+                        Paper.jointRisk n Q ≤ Paper.normalMinimax (Paper.gaussianMomentValue ε 1 / √r) / 4 - d →
+                          η * ↑T ^ 3 ≤ Sprint.fourth Q
+CorePaper.large_inner_product {ε γ r : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) (hr : 0 < r) {d : ℝ} (hd : 0 < d) :
+  ∃ η,
+    0 < η ∧
+      ∃ N,
+        ∀ (n T : ℕ),
+          N ≤ n →
+            N ≤ T →
+              |↑T / ↑n - r| ≤ η →
+                ∀ (Q : Paper.Channel T),
+                  Paper.PureLDP Q ε →
+                    (∃ μ, Paper.Calibrated Q μ) →
+                      Sprint.Faces Q γ →
+                        CorePaper.isotropic Q →
+                          Paper.jointRisk n Q ≤ Paper.normalMinimax (Paper.gaussianMomentValue ε 1 / √r) / 4 - d →
+                            η / 2 / ↑T ≤ CorePaper.tailProb Q √(η / 2) ∧ CorePaper.tailProb Q √(η / 2) ≤ 2 / η / ↑T
+CorePaper.prescribed {ε γ : ℝ} {k : ℕ} {n T : ℕ → ℕ} {s : Paper.ScaleRegime} {δ u : ℕ → ℝ} {L : ℝ} (he : 0 < ε)
+  (hg : 0 < γ) (hg' : γ ≤ 1) (hk : Odd k) (hw : CorePaper.window k n δ) (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i)
+  (hn : Filter.Tendsto n Filter.atTop Filter.atTop) (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : s.valid n T)
+  (hL : 3 ≤ L) (hu : Filter.Tendsto u Filter.atTop (nhds 0)) (hcap : ∀ᶠ (i : ℕ) in Filter.atTop, 3 / ↑(T i) ≤ u i) :
+  ∃ q,
+    CorePaper.sameMask n T s ε k q ∧
+      CorePaper.sameMask n T s ε (k + 1) q ∧
+        (∀ᶠ (i : ℕ) in Filter.atTop, Paper.Dfb (q i) (n i) ≤ δ i) ∧
+          ∀ (mode : Paper.DecoderMode),
+            (∀ᶠ (i : ℕ) in Filter.atTop, (q i).channel ∈ CorePaper.family s mode k (n i) (T i) ε γ L (u i) (δ i)) ∧
+              Filter.Tendsto (CorePaper.metric s n T fun i => CorePaper.best s mode k (n i) (T i) ε γ L (u i) (δ i))
+                Filter.atTop (nhds (CorePaper.base s ε k))
+CorePaper.first_window {ε γ : ℝ} {n T : ℕ → ℕ} {δ : ℕ → ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1)
+  (hpos : ∀ (i : ℕ), 0 < n i ∧ 0 < T i) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (ht : Filter.Tendsto T Filter.atTop Filter.atTop) (hs : Filter.Tendsto (Paper.aspectRatio n T) Filter.atTop (nhds 0))
+  (hd : ∀ (i : ℕ), 0 ≤ δ i ∧ δ i ≤ 1) (hw : (fun i => 1 / √↑(n i)) =o[Filter.atTop] δ) :
+  Filter.Tendsto (fun i => ↑(n i) / ↑(T i) * FaceRate.optimum (n i) (T i) ε γ (δ i)) Filter.atTop
+      (nhds (1 / (4 * Paper.gaussianMomentValue ε 1 ^ 2))) ∧
+    Filter.Tendsto (fun i => ↑(n i) / ↑(T i) * Paper.optimalCoordinateRisk (n i) (T i) ε (δ i)) Filter.atTop
+        (nhds (1 / (4 * Paper.gaussianMomentValue ε 1 ^ 2))) ∧
+      ∃ q,
+        CorePaper.sameMask n T Paper.ScaleRegime.highInformation ε 2 q ∧
+          (∀ᶠ (i : ℕ) in Filter.atTop, Paper.Dfb (q i) (n i) ≤ δ i) ∧
+            ∀ (m : Paper.DecoderMode),
+              Filter.Tendsto (fun i => ↑(n i) / ↑(T i) * m.risk (n i) (q i).channel) Filter.atTop
+                (nhds (1 / (4 * Paper.gaussianMomentValue ε 1 ^ 2)))
+CorePaper.universal {ε : ℝ} {k : ℕ} (he : 0 < ε) (hk : Odd k) :
+  ∃ C q m,
+    CorePaper.Design ε (k + 1) C q m ∧
+      ∀ (n T : ℕ → ℕ),
+        (∀ (i : ℕ), 0 < n i ∧ 0 < T i) →
+          Filter.Tendsto n Filter.atTop Filter.atTop →
+            Filter.Tendsto T Filter.atTop Filter.atTop →
+              ∀ (s : Paper.ScaleRegime),
+                s.valid n T →
+                  (CorePaper.sameMask n T s ε k fun i => q (T i)) ∧
+                    (CorePaper.sameMask n T s ε (k + 1) fun i => q (T i)) ∧
+                      ∀ (γ L : ℝ),
+                        0 < γ →
+                          γ ≤ 1 →
+                            3 ≤ L →
+                              ∀ (u δ : ℕ → ℝ),
+                                Filter.Tendsto u Filter.atTop (nhds 0) →
+                                  (∀ᶠ (i : ℕ) in Filter.atTop, 3 / ↑(T i) ≤ u i) →
+                                    CorePaper.fits k C n δ →
+                                      (∀ᶠ (i : ℕ) in Filter.atTop, Paper.Dfb (q (T i)) (n i) ≤ δ i) ∧
+                                        ∀ (mode : Paper.DecoderMode),
+                                          Filter.Tendsto
+                                              (CorePaper.metric s n T fun i =>
+                                                CorePaper.best s mode k (n i) (T i) ε γ L (u i) (δ i))
+                                              Filter.atTop (nhds (CorePaper.base s ε k)) ∧
+                                            Filter.Tendsto
+                                              (CorePaper.metric s n T fun i =>
+                                                CorePaper.feedbackBest mode (n i) (T i) ε (δ i))
+                                              Filter.atTop (nhds (CorePaper.base s ε k))
+CorePaper.power_fits {k : ℕ} {n : ℕ → ℕ} {C a : ℝ} (hC : 0 < C) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (hp : ∀ (i : ℕ), 0 < n i) (ha : 0 ≤ a) (hup : a < ↑k / 2) (hlo : ↑k / 2 - 1 < a) :
+  CorePaper.fits k C n fun i => ↑(n i) ^ (-a)
+CorePaper.exact_form {n T : ℕ} {Q : Paper.Channel T} {μ : Fin T → ℝ} (ht : 0 < T) (hc : Paper.Calibrated Q μ)
+  (hi : Paper.IndependentResponse Q μ) :
+  Sprint.Faces Q 1 ∧
+    Paper.jointRisk n Q = Paper.coordinateRisk n Q ∧ Paper.coordinateRisk n Q = ⨆ i, Paper.ScalarRisk.Rn n (μ i)
+CorePaper.exact_pure {n T : ℕ} {ε : ℝ} (he : 0 < ε) (ht : 0 < T) (hn : 2 ≤ n) :
+  (∀ q ∈ Paper.admissibleChannels n T ε 0,
+      Sprint.Faces q 1 ∧
+        Paper.jointRisk n q = Paper.coordinateRisk n q ∧
+          Paper.ScalarRisk.Rn n (Real.tanh (ε / (2 * ↑T))) ≤ Paper.jointRisk n q) ∧
+    ∃ q,
+      q.channel ∈ Paper.admissibleChannels n T ε 0 ∧
+        Paper.Dfb q n = 0 ∧
+          Paper.jointRisk n q.channel = Paper.ScalarRisk.Rn n (Real.tanh (ε / (2 * ↑T))) ∧
+            Paper.coordinateRisk n q.channel = Paper.ScalarRisk.Rn n (Real.tanh (ε / (2 * ↑T)))
+CorePaper.exact_approx {n T : ℕ} {ε δ₀ : ℝ} (he : 0 < ε) (ht : 0 < T) (hn : 2 ≤ n) (hd : 0 ≤ δ₀) (hd' : δ₀ < 1) :
+  (∀ (q : Paper.Channel T) (m : Fin T → ℝ),
+      Paper.Calibrated q m →
+        Paper.ApproxLDP q ε δ₀ →
+          Paper.D q n = 0 →
+            Sprint.Faces q 1 ∧
+              Paper.jointRisk n q = Paper.coordinateRisk n q ∧
+                Paper.ScalarRisk.Rn n (Paper.approxOptimalGain T ε δ₀) ≤ Paper.jointRisk n q) ∧
+    ∃ q,
+      (Paper.Calibrated q.channel fun x => Paper.approxOptimalGain T ε δ₀) ∧
+        Paper.ApproxLDP q.channel ε δ₀ ∧
+          Paper.D q.channel n = 0 ∧
+            Paper.Dfb q n = 0 ∧
+              Paper.jointRisk n q.channel = Paper.ScalarRisk.Rn n (Paper.approxOptimalGain T ε δ₀) ∧
+                Paper.coordinateRisk n q.channel = Paper.ScalarRisk.Rn n (Paper.approxOptimalGain T ε δ₀)
+Paper.halfCube_constantLeakage {ε : ℝ} (hε : 0 < ε) :
+  (∀ (T n : ℕ → ℕ),
+      Filter.Tendsto T Filter.atTop Filter.atTop →
+        Filter.Tendsto n Filter.atTop Filter.atTop →
+          ∀ (hOdd : ∀ (j : ℕ), Odd (T j)),
+            (∀ (j : ℕ), Even (n j)) →
+              ↑(2 / Real.pi * Real.arcsin (Paper.halfCubeKappa ε ^ 2 / (Real.pi - Paper.halfCubeKappa ε ^ 2))) ≤
+                Filter.liminf (fun j => ↑(Paper.D (Paper.halfCubeMask ⋯ ⋯).channel (n j))) Filter.atTop) ∧
+    0 < 2 / Real.pi * Real.arcsin (Paper.halfCubeKappa ε ^ 2 / (Real.pi - Paper.halfCubeKappa ε ^ 2)) ∧
+      ∀ (T : ℕ) (hT : Odd T),
+        3 ≤ T → 0 < Filter.liminf (fun n => ↑(Paper.D (Paper.halfCubeMask ⋯ hT).channel n)) Filter.atTop
+Paper.proposition4_baselines {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∃ N,
+        2 ≤ N ∧
+          ∀ (T n : ℕ),
+            0 < T →
+              N ≤ n →
+                (∀ (δ : ℝ),
+                    0 < δ ∧ δ ≤ 1 →
+                      ∃ q,
+                        (∃ g, 0 < g ∧ Paper.Calibrated q.channel fun x => g) ∧
+                          Paper.PureLDP q.channel ε ∧
+                            Paper.Dfb q n ≤ δ ∧ Paper.jointRisk n q.channel ≤ C * min 1 (↑T * Real.log (↑n / δ) / ↑n)) ∧
+                  ∀ (δ₀ : ℝ),
+                    0 < δ₀ ∧ δ₀ ≤ 1 / 2 →
+                      ∃ g,
+                        ∃ (hg : 0 ≤ g ∧ g ≤ 1),
+                          have q := Paper.productMask (fun x => g) ⋯;
+                          (Paper.Calibrated q.channel fun x => g) ∧
+                            Paper.ApproxLDP q.channel ε δ₀ ∧
+                              Paper.Dfb q n = 0 ∧ Paper.jointRisk n q.channel ≤ C * (↑T * Real.log (1 / δ₀) / ↑n)
+Paper.D_eq_zero_iff_independentResponse {n T : ℕ} {Q : Paper.Channel T} {μ : Fin T → ℝ} {ε : ℝ} (hn : 2 ≤ n)
+  (hCal : Paper.Calibrated Q μ) (hPriv : Paper.PureLDP Q ε) : Paper.D Q n = 0 ↔ Paper.IndependentResponse Q μ
+Paper.D_eq_zero_iff_independentResponse_of_approxLDP {T n : ℕ} {Q : Paper.Channel T} {μ : Fin T → ℝ} {ε δ : ℝ}
+  (hn : 2 ≤ n) (hCal : Paper.Calibrated Q μ) (hPriv : Paper.ApproxLDP Q ε δ) (hδ : δ < 1) :
+  Paper.D Q n = 0 ↔ Paper.IndependentResponse Q μ
+Paper.gaussianMomentValue_adjacent_orders {ε : ℝ} (hε : 0 < ε) {k : ℕ} (hk : Odd k) :
+  Paper.gaussianMomentValue ε k = Paper.gaussianMomentValue ε (k + 1) ∧
+    Paper.gaussianMomentValue ε (k + 2) < Paper.gaussianMomentValue ε (k + 1)
+Paper.gaussianMomentValue_positive_attained {ε : ℝ} (hε : 0 < ε) {k : ℕ} (hk : 0 < k) :
+  0 < Paper.gaussianMomentValue ε k ∧ Paper.GaussianMomentFeasible ε k (Paper.gaussianMomentValue ε k)
+Paper.saturation_risk_limit {n T : ℕ → ℕ} (Q : (j : ℕ) → Paper.Channel (T j)) {ε : ℝ}
+  (hQ : ∀ (j : ℕ), Paper.PureLDP (Q j) ε) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (hT : Filter.Tendsto T Filter.atTop Filter.atTop)
+  (hratio : Filter.Tendsto (Paper.aspectRatio n T) Filter.atTop Filter.atTop) (mode : Paper.DecoderMode) :
+  Filter.Tendsto (fun j => mode.risk (n j) (Q j)) Filter.atTop (nhds (1 / 4))
+def Paper.PureLDP : {T : ℕ} → Paper.Channel T → ℝ → Prop :=
+fun {T} Q ε => ∀ (x x' y : Paper.Row T), Q.weight x y ≤ Real.exp ε * Q.weight x' y
+def Paper.Calibrated : {T : ℕ} → Paper.Channel T → (Fin T → ℝ) → Prop :=
+fun {T} Q μ =>
+  ∀ (t : Fin T), 0 < μ t ∧ ∀ (x : Paper.Row T), ∑ y, Q.weight x y * Paper.sign (y t) = μ t * Paper.sign (x t)
+def Paper.D : {T : ℕ} → Paper.Channel T → ℕ → ℝ :=
+fun {T} Q n => sSup (Paper.sameTotalsTV Q n)
+def Paper.Dfb : {T : ℕ} → Paper.MaskLaw T → ℕ → ℝ :=
+fun {T} q n => sSup (Paper.samePrefixTV q n)
+def Paper.jointRisk : {T : ℕ} → ℕ → Paper.Channel T → ℝ :=
+fun {T} n Q => ⨅ d, ⨆ t, ⨆ x, Paper.loss Q x t (d t)
+def Paper.coordinateRisk : {T : ℕ} → ℕ → Paper.Channel T → ℝ :=
+fun {T} n Q => ⨅ d, ⨆ t, ⨆ x, Paper.loss Q x t fun k => d t (k t)
+def Paper.rateTarget : ℕ → ℕ → ℝ → ℝ :=
+fun n T δ => min 1 (↑T * Paper.momentOrder n T δ / ↑n)
+def Paper.momentOrder : ℕ → ℕ → ℝ → ℝ :=
+fun n T δ => if δ = 0 then ↑T else min (↑T) (Real.log (↑n / δ) / Real.log ↑n)
+def Paper.normalMinimax : ℝ → ℝ :=
+fun b => (⨅ d, ⨆ θ, ∫⁻ (z : ℝ), ENNReal.ofReal ((↑d z - ↑θ) ^ 2) ∂ProbabilityTheory.gaussianReal (b * ↑θ) 1).toReal
+def Paper.GaussianMomentFeasible : ℝ → ℕ → ℝ → Prop :=
+fun ε k m =>
+  0 ≤ m ∧
+    ∃ w,
+      Measurable w ∧
+        (∀ (z : ℝ), 1 ≤ w z ∧ w z ≤ Real.exp ε) ∧
+          ∀ (j : ℕ),
+            1 ≤ j →
+              j ≤ k →
+                (∫ (z : ℝ), w z * z ^ j ∂ProbabilityTheory.gaussianReal 0 1) /
+                    ∫ (z : ℝ), w z ∂ProbabilityTheory.gaussianReal 0 1 =
+                  ∫ (z : ℝ), z ^ j ∂ProbabilityTheory.gaussianReal m 1
+def Paper.StaticOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => k = 1 ∨ 2 ≤ k ∧ d =o[Filter.atTop] fun l => ↑(n l) ^ (1 - ↑k / 2)
+def Paper.FeedbackOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => 2 ≤ k → d =O[Filter.atTop] fun l => ↑(n l) ^ ((1 - ↑k) / 2)
+def Paper.ScaleRegime.valid : Paper.ScaleRegime → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun s n T =>
+  match s with
+  | Paper.ScaleRegime.highInformation => Filter.Tendsto (Paper.aspectRatio n T) Filter.atTop (nhds 0)
+  | Paper.ScaleRegime.boundedInformation ratio hpos => Filter.Tendsto (Paper.aspectRatio n T) Filter.atTop (nhds ratio)
+  | Paper.ScaleRegime.saturation => Filter.Tendsto (Paper.aspectRatio n T) Filter.atTop Filter.atTop
+def Paper.ScaleRegime.metric : Paper.ScaleRegime → ℕ → ℕ → ℝ → ℝ :=
+fun s n T r =>
+  match s with
+  | Paper.ScaleRegime.highInformation => ↑n / ↑T * r
+  | Paper.ScaleRegime.boundedInformation ratio hpos => r
+  | Paper.ScaleRegime.saturation => r
+def Paper.ScaleRegime.value : Paper.ScaleRegime → ℝ → ℝ :=
+fun s m =>
+  match s with
+  | Paper.ScaleRegime.highInformation => 1 / (4 * m ^ 2)
+  | Paper.ScaleRegime.boundedInformation ratio hpos => Paper.normalMinimax (m / √ratio) / 4
+  | Paper.ScaleRegime.saturation => 1 / 4
+def Sprint.Faces : {T : ℕ} → Paper.Channel T → ℝ → Prop :=
+fun {T} Q γ =>
+  ∃ I _inst π free fixed,
+    (∀ (i : I), 0 ≤ π i) ∧
+      ∑ i, π i = 1 ∧
+        (∀ (y : Paper.Row T), Paper.uniformAverage Q y = ∑ i, π i * Sprint.faceMass (free i) (fixed i) y) ∧
+          ∀ (j : Fin T), γ ≤ ∑ i, if j ∈ free i then π i else 0
+def Spectral.S : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} P =>
+  ∀ (η : ℝ), 0 < η → ∀ᶠ (K : ℝ) in Filter.atTop, ∀ᶠ (j : ℕ) in Filter.atTop, Spectral.tail (P j) K / ↑(t j) ≤ η
+def Balanced.Overlap : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} p => Filter.Tendsto (fun j => Balanced.momentRatio (p j)) Filter.atTop (nhds 0)
+def Balanced.momentRatio : {T : ℕ} → Paper.Channel T → ℝ :=
+fun {T} Q => Sprint.fourth Q / ↑T ^ 3
+def Sprint.fourth : {T : ℕ} → Paper.Channel T → ℝ :=
+fun {T} Q => ∑ x, Paper.uniformAverage Q x * ∑ y, Paper.uniformAverage Q y * Sprint.dot x y ^ 4
+def FaceRate.valid : {T : ℕ} → Paper.Channel T → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun {T} Q n ε γ δ => Paper.PureLDP Q ε ∧ (∃ μ, Paper.Calibrated Q μ) ∧ Sprint.Faces Q γ ∧ Paper.D Q n ≤ δ
+def FaceRate.optimum : ℕ → ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun n T ε γ δ => sInf ((fun Q => Paper.jointRisk n Q) '' {Q | FaceRate.valid Q n ε γ δ})
+def CorePaper.metric : Paper.ScaleRegime → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ :=
+fun s n T x i => s.metric (n i) (T i) (x i)
+def CorePaper.limitRisk : Paper.ScaleRegime → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℝ) → EReal :=
+fun s n T x => Filter.liminf (fun i => ↑(CorePaper.metric s n T x i)) Filter.atTop
+def CorePaper.base : Paper.ScaleRegime → ℝ → ℕ → ℝ :=
+fun s ε k => s.value (Paper.gaussianMomentValue ε k)
+def CorePaper.output : {T : ℕ → ℕ} → Paper.ScaleRegime → ℕ → ((i : ℕ) → Paper.Channel (T i)) → ℝ → Prop :=
+fun {T} s k Q γ =>
+  match s with
+  | Paper.ScaleRegime.highInformation => (∀ᶠ (i : ℕ) in Filter.atTop, Sprint.Faces (Q i) γ) ∧ (3 ≤ k → Spectral.S Q)
+  | Paper.ScaleRegime.boundedInformation ratio hpos =>
+    (∀ᶠ (i : ℕ) in Filter.atTop, Sprint.Faces (Q i) γ) ∧ Balanced.Overlap Q ∧ (3 ≤ k → Spectral.S Q)
+  | Paper.ScaleRegime.saturation => True
+def CorePaper.leak : {T : ℕ → ℕ} → Paper.ScaleRegime → ℕ → (ℕ → ℕ) → ((i : ℕ) → Paper.Channel (T i)) → Prop :=
+fun {T} s k n Q => s ≠ Paper.ScaleRegime.saturation → 3 ≤ k → Paper.StaticOrderTarget k n fun i => Paper.D (Q i) (n i)
+def CorePaper.sameMask : (ℕ → ℕ) → (T : ℕ → ℕ) → Paper.ScaleRegime → ℝ → ℕ → ((i : ℕ) → Paper.MaskLaw (T i)) → Prop :=
+fun n T s ε k q =>
+  (∀ (i : ℕ),
+      Paper.PureLDP (q i).channel ε ∧
+        (∃ μ, Paper.Calibrated (q i).channel μ) ∧
+          Sprint.Faces (q i).channel 1 ∧ Sprint.fourth (q i).channel ≤ 3 * ↑(T i) ^ 2) ∧
+    (Spectral.S fun i => (q i).channel) ∧
+      (Balanced.Overlap fun i => (q i).channel) ∧
+        (Paper.StaticOrderTarget k n fun i => Paper.D (q i).channel (n i)) ∧
+          (Paper.FeedbackOrderTarget k n fun i => Paper.Dfb (q i) (n i)) ∧
+            ∀ (mode : Paper.DecoderMode),
+              Filter.Tendsto (CorePaper.metric s n T fun i => mode.risk (n i) (q i).channel) Filter.atTop
+                (nhds (CorePaper.base s ε k))
+def CorePaper.isotropic : {t : ℕ} → Paper.Channel t → Prop :=
+fun {t} q =>
+  ∀ (i j : Fin t), ∑ y, Paper.uniformAverage q y * (Paper.sign (y i) * Paper.sign (y j)) = if i = j then 1 else 0
+def CorePaper.tailProb : {t : ℕ} → Paper.Channel t → ℝ → ℝ :=
+fun {t} q a =>
+  ∑ x, Paper.uniformAverage q x * ∑ y, Paper.uniformAverage q y * if a * ↑t ≤ |Sprint.dot x y| then 1 else 0
+def CorePaper.window : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n δ =>
+  (∀ (i : ℕ), 0 ≤ δ i ∧ δ i ≤ 1) ∧
+    (fun i => ↑(n i) ^ (-↑k / 2)) =o[Filter.atTop] δ ∧ (3 ≤ k → δ =o[Filter.atTop] fun i => ↑(n i) ^ (1 - ↑k / 2))
+def CorePaper.family : Paper.ScaleRegime →
+  Paper.DecoderMode → ℕ → ℕ → (t : ℕ) → ℝ → ℝ → ℝ → ℝ → ℝ → Set (Paper.Channel t) :=
+fun s mode k n t ε γ L u δ =>
+  {q |
+    q ∈ Paper.admissibleChannels n t ε δ ∧
+      (mode = Paper.DecoderMode.joint →
+        s ≠ Paper.ScaleRegime.saturation →
+          Sprint.Faces q γ ∧
+            (3 ≤ k → Sprint.fourth q ≤ L * ↑t ^ 2) ∧
+              ∀ (r : ℝ) (hr : 0 < r), s = Paper.ScaleRegime.boundedInformation r hr → Balanced.momentRatio q ≤ u)}
+def CorePaper.best : Paper.ScaleRegime → Paper.DecoderMode → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun s mode k n t ε γ L u δ => sInf (mode.risk n '' CorePaper.family s mode k n t ε γ L u δ)
+structure CorePaper.Design (ε : ℝ) (k : ℕ) (C : ℝ) (q : (t : ℕ) → Paper.MaskLaw t) (m : ℕ → ℝ) : Prop
+number of parameters: 5
+fields:
+  CorePaper.Design.pos : 0 < C
+  CorePaper.Design.gain : Filter.Tendsto m Filter.atTop (nhds (Paper.gaussianMomentValue ε k))
+  CorePaper.Design.priv : ∀ (t : ℕ), 0 < t → Paper.PureLDP (q t).channel ε
+  CorePaper.Design.cal : ∀ (t : ℕ), 0 < t → Paper.Calibrated (q t).channel fun x => m t / √↑t
+  CorePaper.Design.moments : ∀ (t : ℕ),
+      0 < t → ∀ (I : Finset (Fin t)), I.card ≤ k → (q t).moment I = (m t / √↑t) ^ I.card
+  CorePaper.Design.bound : ∀ (n t : ℕ), 2 ≤ n → 0 < t → Paper.Dfb (q t) n ≤ C * ↑n ^ ((1 - ↑k) / 2)
+constructor:
+  CorePaper.Design.mk {ε : ℝ} {k : ℕ} {C : ℝ} {q : (t : ℕ) → Paper.MaskLaw t} {m : ℕ → ℝ} (pos : 0 < C)
+    (gain : Filter.Tendsto m Filter.atTop (nhds (Paper.gaussianMomentValue ε k)))
+    (priv : ∀ (t : ℕ), 0 < t → Paper.PureLDP (q t).channel ε)
+    (cal : ∀ (t : ℕ), 0 < t → Paper.Calibrated (q t).channel fun x => m t / √↑t)
+    (moments : ∀ (t : ℕ), 0 < t → ∀ (I : Finset (Fin t)), I.card ≤ k → (q t).moment I = (m t / √↑t) ^ I.card)
+    (bound : ∀ (n t : ℕ), 2 ≤ n → 0 < t → Paper.Dfb (q t) n ≤ C * ↑n ^ ((1 - ↑k) / 2)) : CorePaper.Design ε k C q m
+def CorePaper.fits : ℕ → ℝ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k C n δ =>
+  (∀ (i : ℕ), 0 ≤ δ i ∧ δ i ≤ 1) ∧
+    (∀ᶠ (i : ℕ) in Filter.atTop, C * ↑(n i) ^ (-↑k / 2) ≤ δ i) ∧
+      (3 ≤ k → δ =o[Filter.atTop] fun i => ↑(n i) ^ (1 - ↑k / 2))
+def CorePaper.feedbackBest : Paper.DecoderMode → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun mode n t ε δ =>
+  sInf
+    ((fun q => mode.risk n q.channel) ''
+      {q | Paper.PureLDP q.channel ε ∧ (∃ μ, Paper.Calibrated q.channel μ) ∧ Paper.Dfb q n ≤ δ})
+'CorePaper.uniform_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.coordinate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.common_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.no_leading_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.old_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.strict_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.cubic_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.large_inner_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.first_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.power_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.exact_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.exact_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.exact_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.halfCube_constantLeakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.proposition4_baselines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.D_eq_zero_iff_independentResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.D_eq_zero_iff_independentResponse_of_approxLDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.gaussianMomentValue_adjacent_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.gaussianMomentValue_positive_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.saturation_risk_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.simulation {T : ℕ} (Q : Paper.Channel T) (n : ℕ) :
+  Paper.D Q n / 2 ≤ Preprint.bestSimulation Q n ∧ Preprint.bestSimulation Q n ≤ Paper.D Q n
+'Preprint.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding {T n : ℕ} (x y : Paper.Matrix n T) :
+  ((fun i => ↑(Paper.signSums x i)) = fun i => ↑(Paper.signSums y i)) ↔ Paper.counts x = Paper.counts y
+'Preprint.signEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.privateSum {T n : ℕ} {Q : Paper.Channel T} {ε : ℝ} (hp : Paper.PureLDP Q ε) {x x' : Paper.Matrix n T}
+  (i : Fin n) (hs : ∀ (j : Fin n), j ≠ i → x j = x' j) (a : Paper.Counts n T → ℝ)
+  (ha : ∀ (z : Paper.Counts n T), 0 ≤ a z) : Paper.expect Q x a ≤ Real.exp ε * Paper.expect Q x' a
+'Preprint.privateSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.recoveryFloor {T n : ℕ} {Q : Paper.Channel T} {ε η : ℝ} (hp : Paper.PureLDP Q ε) (hn : 0 < n) (ht : 0 < T)
+  (d : Preprint.Decoder n T)
+  (hsuccess : ∀ (x : Paper.Matrix n T), 1 - η ≤ Paper.expect Q x fun z => d.w z (Paper.counts x)) :
+  1 / (1 + Real.exp ε) ≤ η
+'Preprint.recoveryFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Two.optimalGain {R : ℝ} (h : 1 < R) (Q : Paper.Channel 2) (μ : Fin 2 → ℝ) (hp : Paper.PureLDP Q (Real.log R))
+  (hc : Paper.Calibrated Q μ) : min (μ 0) (μ 1) ≤ Preprint.Two.g R
+'Preprint.Two.optimalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Two.optimalInversion {R : ℝ} (h : 1 < R) {n : ℕ} (hn : 0 < n) (Q : Paper.Channel 2) (μ : Fin 2 → ℝ)
+  (hp : Paper.PureLDP Q (Real.log R)) (hc : Paper.Calibrated Q μ) :
+  Paper.worstLoss (Preprint.Two.rr h) (Preprint.Two.direct n fun x => Preprint.Two.g R) ≤
+    Paper.worstLoss Q (Preprint.Two.direct n μ)
+'Preprint.Two.optimalInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Two.exactTV {R : ℝ} (h : 1 < R) :
+  Paper.TV (Paper.releaseMass (Preprint.Two.rr h) Preprint.Two.A)
+      (Paper.releaseMass (Preprint.Two.rr h) Preprint.Two.B) =
+    2 * (R - 1) / (R + 3) ^ 2
+'Preprint.Two.exactTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Two.headline :
+  have q := Preprint.Two.rr ⋯;
+  have p := Paper.releaseMass q Preprint.Two.A;
+  have r := Paper.releaseMass q Preprint.Two.B;
+  Paper.PureLDP q (Real.log 4) ∧
+    (Paper.Calibrated q fun x => 3 / 7) ∧
+      Paper.counts Preprint.Two.A = Paper.counts Preprint.Two.B ∧
+        Paper.TV p r = 6 / 49 ∧
+          6 / 49 ≤ Paper.D q 2 ∧
+            (∀ (a : Paper.Counts 2 2 → ℝ),
+                (∀ (z : Paper.Counts 2 2), a z ∈ Set.Icc 0 1) → Paper.equalPriorAccuracy p r a ≤ 55 / 98) ∧
+              (∃ a, (Paper.equalPriorAccuracy p r fun z => if a z = true then 1 else 0) = 55 / 98) ∧
+                56.115 < 100 * (55 / 98) ∧ 100 * (55 / 98) < 56.125
+'Preprint.Two.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.odds {R : ℝ} (hr : 1 < R) (p q z : ℝ) (hq : q = 1 - Paper.gaussianSurvival z) (h0 : 0 < q)
+  (h1 : q < 1) (he : p * q = R * ((1 - p) * (1 - q))) :
+  Paper.standardGaussianDensity z * (p / (1 - q) - (1 - p) / q) = Preprint.Gaussian.h R z
+'Preprint.Gaussian.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.root {ε : ℝ} (he : 0 < ε) (z : ℝ) :
+  Preprint.Gaussian.h (Real.exp ε) z = z ↔ z = Paper.gaussianMomentValue ε 1
+'Preprint.Gaussian.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.optimum {ε : ℝ} (he : 0 < ε) (z : ℝ) (hne : z ≠ Paper.gaussianMomentValue ε 1) :
+  Preprint.Gaussian.h (Real.exp ε) z < Paper.gaussianMomentValue ε 1
+'Preprint.Gaussian.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.tails_both {R : ℝ} (hr : 1 < R) :
+  Filter.Tendsto (Preprint.Gaussian.h R) Filter.atBot (nhds 0) ∧
+    Filter.Tendsto (Preprint.Gaussian.h R) Filter.atTop (nhds 0)
+'Preprint.Gaussian.tails_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.rawSecond {R : ℝ} (hr : 1 < R) (z : ℝ) :
+  (∫ (x : ℝ), x ^ 2 * Paper.gaussianThresholdWeight R (Polynomial.X - Polynomial.C z) x ∂Paper.standardGaussian) /
+      ∫ (x : ℝ), Paper.gaussianThresholdWeight R (Polynomial.X - Polynomial.C z) x ∂Paper.standardGaussian =
+    1 + z * Preprint.Gaussian.h R z
+'Preprint.Gaussian.rawSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.mass {α : Type} {p : α → ℝ} {a : ℝ} (hp : HasSum p a) (n : ℕ) : HasSum (Preprint.Lattice.iid p) (a ^ n)
+'Preprint.Lattice.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.oneMoment {α : Type} {p f : α → ℝ} {a c : ℝ} (hp : HasSum p a)
+  (hf : HasSum (fun x => p x * f x) (a * c)) (n : ℕ) (t : Fin n) :
+  HasSum (fun x => Preprint.Lattice.iid p x * f (x t)) (a ^ n * c)
+'Preprint.Lattice.oneMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.moments {α : Type} {p f : α → ℝ} {b : ℝ} (hp : HasSum p 1) (h1 : HasSum (fun x => p x * f x) 0)
+  (h2 : HasSum (fun x => p x * f x ^ 2) b) (n : ℕ) :
+  HasSum (fun x => Preprint.Lattice.iid p x * Preprint.Lattice.total f x) 0 ∧
+    HasSum (fun x => Preprint.Lattice.iid p x * Preprint.Lattice.total f x ^ 2) (↑n * b)
+'Preprint.Lattice.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass (r : ℕ) : HasSum (Preprint.Lattice.box r) (Preprint.Lattice.width r)
+'Preprint.Lattice.boxMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond (r : ℕ) :
+  HasSum (fun k => Preprint.Lattice.box r k * ↑k ^ 2) (Preprint.Lattice.width r * (↑r * (↑r + 1) / 3))
+'Preprint.Lattice.boxSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.series {q : ℝ} (m : ℕ) (h : 0 < q) (l : q < 1) :
+  HasSum (fun r => Preprint.Lattice.width r ^ m * q ^ r) (Preprint.Lattice.A m q)
+'Preprint.Lattice.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.mix {T : ℕ} {q : ℝ} (hq : 0 < q) (hl : q < 1) (f : Preprint.Lattice.Point T → ℝ)
+  (hf : ∀ (z : Preprint.Lattice.Point T), 0 ≤ f z) (v : ℕ → ℝ)
+  (hv : ∀ (r : ℕ), HasSum (fun z => Preprint.Lattice.iid (Preprint.Lattice.box r) z * f z) (v r)) {a : ℝ}
+  (ha : HasSum (fun r => v r * q ^ r) a) : HasSum (fun z => Preprint.Lattice.weight q z * f z) a
+'Preprint.Lattice.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.partition {T : ℕ} {q : ℝ} (hq : 0 < q) (hl : q < 1) :
+  HasSum (Preprint.Lattice.weight q) (Preprint.Lattice.A T q)
+'Preprint.Lattice.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.normalized {T : ℕ} {q : ℝ} (hq : 0 < q) (hl : q < 1) : HasSum (Preprint.Lattice.law q) 1
+'Preprint.Lattice.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.centered {T : ℕ} {q : ℝ} (hq : 0 < q) (hl : q < 1) (t : Fin T) :
+  HasSum (fun z => Preprint.Lattice.law q z * ↑(z t)) 0
+'Preprint.Lattice.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.second {T : ℕ} {q : ℝ} (hq : 0 < q) (hl : q < 1) (t : Fin T) :
+  HasSum (fun z => Preprint.Lattice.law q z * ↑(z t) ^ 2)
+    ((Preprint.Lattice.A (T + 2) q / Preprint.Lattice.A T q - 1) / 12)
+'Preprint.Lattice.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.integerBaseline {n : ℕ} {ε : ℝ} (he : 0 < ε) (hn : 0 < n) (T : ℕ) :
+  have q := Real.exp (-ε / 2);
+  (∀ (x : Paper.Row T), HasSum (Preprint.Lattice.channel ε x) 1) ∧
+    (∀ (x x' : Paper.Row T) (y : Preprint.Lattice.Point T),
+        0 < Preprint.Lattice.channel ε x y ∧
+          Preprint.Lattice.channel ε x y ≤ Real.exp ε * Preprint.Lattice.channel ε x' y) ∧
+      HasSum (Preprint.Lattice.iid (Preprint.Lattice.law q)) 1 ∧
+        (∀ (x x' : Paper.Matrix n T),
+            Paper.counts x = Paper.counts x' → Preprint.Lattice.release x = Preprint.Lattice.release x') ∧
+          ∀ (x : Paper.Matrix n T) (t : Fin T),
+            HasSum
+              (fun z =>
+                Preprint.Lattice.iid (Preprint.Lattice.law q) z *
+                  (Preprint.Lattice.estimate n (Preprint.Lattice.release x z) t - Paper.fractionPos x t) ^ 2)
+              ((Preprint.Lattice.A (T + 2) q / Preprint.Lattice.A T q - 1) / (48 * ↑n))
+'Preprint.Lattice.integerBaseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.upperTail (m a b N : ℕ) (hb : 0 < b) (h : 5 * (2 * N + 3) ^ m * a ≤ 4 * (2 * N + 1) ^ m * b) {q : ℝ}
+  (hq : 0 < q) (hl : q < 1) (hu : q ≤ ↑a / ↑b) :
+  ↑b ^ N * Preprint.Lattice.A m q ≤ ↑(Preprint.Lattice.partialNum m a b N) + 4 * ↑(Preprint.Lattice.term m a N)
+'Preprint.Lattice.upperTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.certified {T n a b N u : ℕ} (hn : 0 < n) (hb : 0 < b) {q : ℝ} (hq : 0 < q) (hl : q < 1)
+  (h : ↑a / ↑b ≤ q ∧ q ≤ ↑(a + 1) / ↑b) (c : Preprint.Lattice.Cert T n a b N u) :
+  (Preprint.Lattice.A (T + 2) q / Preprint.Lattice.A T q - 1) / (48 * ↑n) ≤ ↑u / 10 ^ 6
+'Preprint.Lattice.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row1 : Preprint.Lattice.Upper 4 256 65536 21078
+'Preprint.Lattice.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row2 : Preprint.Lattice.Upper 4 512 262144 20956
+'Preprint.Lattice.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row3 : Preprint.Lattice.Upper 4 1024 1048576 20895
+'Preprint.Lattice.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row4 : Preprint.Lattice.Upper 1 256 1048576 21079
+'Preprint.Lattice.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row5 : Preprint.Lattice.Upper 2 256 1048576 5270
+'Preprint.Lattice.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row6 : Preprint.Lattice.Upper 4 256 1048576 1318
+'Preprint.Lattice.row6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.independentExample (n : ℕ) :
+  ∃ Q,
+    Paper.PureLDP Q (Real.log 4) ∧
+      (Paper.Calibrated Q fun x => 1 / 3) ∧
+        (Paper.IndependentResponse Q fun x => 1 / 3) ∧ Paper.D Q n = 0 ∧ 1 / 3 < 3 / 7
+'Preprint.independentExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.finiteComparison :
+  ∃ q,
+    Paper.PureLDP q.channel 4 ∧
+      (Paper.Calibrated q.channel fun x => 987 / 25600) ∧
+        Paper.Dfb q 65536 ≤ (2 ^ 40)⁻¹ ∧
+          Paper.D q.channel 65536 ≤ (2 ^ 40)⁻¹ ∧
+            Paper.worstLoss q.channel
+                  (Paper.coordinateAsJoint fun x => Paper.ScalarRisk.invertGain 65536 (987 / 25600)) ≤
+                257 / 10 ^ 5 ∧
+              ∀ (Q : Paper.Channel 256) (μ : Fin 256 → ℝ),
+                Paper.Calibrated Q μ → Paper.PureLDP Q 4 → Paper.D Q 65536 = 0 → 175 / 10 ^ 4 ≤ Paper.jointRisk 65536 Q
+'Preprint.finiteComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.leakage_eq {T : ℕ} (Q : Paper.Channel T) (n : ℕ) : Preprint.Signed.leakage Q n = Paper.D Q n
+'Preprint.Signed.leakage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.coord_eq {T : ℕ} (Q : Paper.Channel T) (n : ℕ) : Preprint.Signed.coord n Q = Paper.coordinateRisk n Q
+'Preprint.Signed.coord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.joint_eq {T : ℕ} (Q : Paper.Channel T) (n : ℕ) : Preprint.Signed.joint n Q = Paper.jointRisk n Q
+'Preprint.Signed.joint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.minimax {ε γ : ℝ} (he : 0 < ε) (hg : 0 < γ) (hg' : γ ≤ 1) :
+  ∃ c C,
+    0 < c ∧
+      c ≤ C ∧
+        ∃ N,
+          8 ≤ N ∧
+            ∀ (n T : ℕ),
+              N ≤ n →
+                N ≤ T →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      δ ≤ 1 →
+                        c * Paper.rateTarget n T δ ≤ Preprint.Signed.full n T ε γ δ ∧
+                          c * Paper.rateTarget n T δ ≤ Preprint.Signed.separate n T ε δ ∧
+                            ∃ q,
+                              Preprint.Signed.feasible q.channel n ε δ ∧
+                                Sprint.Faces q.channel γ ∧
+                                  Paper.Dfb q n ≤ δ ∧
+                                    Preprint.Signed.full n T ε γ δ ≤ Preprint.Signed.joint n q.channel ∧
+                                      Preprint.Signed.separate n T ε δ ≤ Preprint.Signed.coord n q.channel ∧
+                                        Preprint.Signed.joint n q.channel ≤ Preprint.Signed.coord n q.channel ∧
+                                          Preprint.Signed.coord n q.channel ≤ C * Paper.rateTarget n T δ
+'Preprint.Signed.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.covariance :
+  ∑ y, Preprint.Triple.allowed y = 6 ∧
+    (∀ (i j : Fin 3), Preprint.Triple.cov6 i j = if i = j then 6 else -2) ∧
+      (∀ (i : Fin 3), ∑ j, Preprint.Triple.inv4 i j = 12) ∧
+        ∀ (i j : Fin 3), ∑ k, Preprint.Triple.cov6 i k * Preprint.Triple.inv4 k j = if i = j then 24 else 0
+'Preprint.Triple.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.kernel :
+  (∀ (z y : Preprint.Triple.X),
+      |Preprint.Triple.inner4 z y| ≤ 36 ∧
+        0 ≤ Preprint.Triple.num z y ∧
+          3 * Preprint.Triple.num z y = Preprint.Triple.allowed y * (36 + Preprint.Triple.inner4 z y)) ∧
+    (∀ (z : Preprint.Triple.X), ∑ y, Preprint.Triple.num z y = 72) ∧
+      (∀ (z : Preprint.Triple.X) (i : Fin 3),
+          ∑ y, Preprint.Triple.num z y * Preprint.Triple.s y i = 8 * Preprint.Triple.s z i) ∧
+        (∀ (y : Preprint.Triple.X), ∑ z, Preprint.Triple.num z y = 96 * Preprint.Triple.allowed y) ∧
+          ∀ (y : Preprint.Triple.X),
+            (∑ j, if ∑ i, Preprint.Triple.s y i - Preprint.Triple.s y j = 0 then 1 else 0) =
+              2 * Preprint.Triple.allowed y
+'Preprint.Triple.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.formula (z y : Preprint.Triple.X) :
+  Preprint.Triple.transition.weight z y = ↑(Preprint.Triple.allowed y) / 6 * (1 + ↑(Preprint.Triple.inner4 z y) / 4 / 9)
+'Preprint.Triple.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.gain : Paper.Calibrated Preprint.Triple.transition fun x => 1 / 9
+'Preprint.Triple.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.marginal (y : Preprint.Triple.X) :
+  Paper.uniformAverage Preprint.Triple.transition y = ↑(Preprint.Triple.allowed y) / 6
+'Preprint.Triple.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.postPrivate {m : ℕ} (q : Paper.MaskLaw (m * 3)) {ε : ℝ} (hp : Paper.PureLDP q.channel ε) :
+  Paper.PureLDP (Preprint.Triple.processed q) ε
+'Preprint.Triple.postPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.postGain {m : ℕ} (q : Paper.MaskLaw (m * 3)) {μ : Fin (m * 3) → ℝ} (hc : Paper.Calibrated q.channel μ) :
+  Paper.Calibrated (Preprint.Triple.processed q) fun i => μ i / 9
+'Preprint.Triple.postGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.productLaw {m : ℕ} (q : Paper.MaskLaw (m * 3)) (y : Paper.Row (m * 3)) :
+  Paper.uniformAverage (Preprint.Triple.processed q) y = ∏ i, Preprint.Triple.prob ((Preprint.Triple.blocks m) y i)
+'Preprint.Triple.productLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseFaces {m : ℕ} (q : Paper.MaskLaw (m * 3)) : Sprint.Faces (Preprint.Triple.processed q) (1 / 3)
+'Preprint.Triple.sparseFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.fourthBound {m : ℕ} (q : Paper.MaskLaw (m * 3)) :
+  Sprint.fourth (Preprint.Triple.processed q) ≤ 81 * (3 * ↑m ^ 2 - 2 * ↑m)
+'Preprint.Triple.fourthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.conditions {b : ℕ → ℕ} (q : (j : ℕ) → Paper.MaskLaw (b j * 3)) (hp : ∀ (j : ℕ), 0 < b j * 3)
+  (ht : Filter.Tendsto (fun j => b j * 3) Filter.atTop Filter.atTop) :
+  (Spectral.S fun j => Preprint.Triple.processed (q j)) ∧ Balanced.Overlap fun j => Preprint.Triple.processed (q j)
+'Preprint.Triple.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseSupport {m : ℕ} (q : Paper.MaskLaw (m * 3)) :
+  have U := {y | Paper.uniformAverage (Preprint.Triple.processed q) y ≠ 0};
+  ↑U.card / ↑(Fintype.card (Paper.Row (m * 3))) = (3 / 4) ^ m ∧
+    Paper.densityL2 (Preprint.Triple.processed q) ^ 2 = (4 / 3) ^ m
+'Preprint.Triple.sparseSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.risk {m : ℕ} (q : Paper.MaskLaw (m * 3)) [Nonempty (Fin (m * 3))] {n : ℕ} (hn : 0 < n) {g : ℝ}
+  (hg : 0 < g) (hc : Paper.Calibrated q.channel fun x => g) :
+  Paper.worstLoss (Preprint.Triple.processed q)
+      (Paper.coordinateAsJoint fun x => Paper.ScalarRisk.invertGain n (g / 9)) =
+    (81 - g ^ 2) / (4 * ↑n * g ^ 2)
+'Preprint.Triple.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Review.displayed_range :
+  (∀ (i : Fin 6), 503 ≤ D1Review.milli (D1Review.accuracy i) ∧ D1Review.milli (D1Review.accuracy i) ≤ 530) ∧
+    D1Review.milli (D1Review.accuracy 3) = 503 ∧ D1Review.milli (D1Review.accuracy 1) = 530
+'D1Review.displayed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.table1Threshold129Budget1_below_exact_display_lower :
+  have accuracy :=
+    Paper.originalTable1Accuracy (Paper.integerThresholdMask 129 (Real.exp ↑1) ⋯ 67) (1000 / 2)
+      (Paper.table1TypicalLeft 129) (Paper.table1TypicalRight 129);
+  accuracy < 503 / 1000
+'Paper.table1Threshold129Budget1_below_exact_display_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.initial {q : ℝ} (hq : 0 < q) (hl : q < 1) : Preprint.Lattice.B 0 q = 1
+'Preprint.Lattice.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.derivativeA {q : ℝ} (m : ℕ) (hq : 0 < q) (hl : q < 1) :
+  HasDerivAt (Preprint.Lattice.A m) ((Preprint.Lattice.A (m + 1) q - Preprint.Lattice.A m q) / (2 * q)) q
+'Preprint.Lattice.derivativeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.recurrence {q : ℝ} (m : ℕ) (hq : 0 < q) (hl : q < 1) :
+  Preprint.Lattice.B (m + 1) q =
+    (1 + (2 * ↑m + 1) * q) * Preprint.Lattice.B m q + 2 * q * (1 - q) * deriv (Preprint.Lattice.B m) q
+'Preprint.Lattice.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.contribution {q : ℝ} (m i : ℕ) (hi : i ≤ m) :
+  0 ≤ 2 * ↑m + 1 - 2 * ↑i ∧
+    (1 + (2 * ↑m + 1) * q) * q ^ i + 2 * q * (1 - q) * (↑i * q ^ (i - 1)) =
+      (2 * ↑i + 1) * q ^ i + (2 * ↑m + 1 - 2 * ↑i) * q ^ (i + 1)
+'Preprint.Lattice.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row1 : Preprint.Comparison.RowClaim 4 256 65536 1750 6562 21078 15779 2563 423
+'Preprint.Comparison.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row2 : Preprint.Comparison.RowClaim 4 512 262144 1776 3901 20956 8370 1269 212
+'Preprint.Comparison.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row3 : Preprint.Comparison.RowClaim 4 1024 1048576 1789 2154 20895 4392 436 107
+'Preprint.Comparison.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row4 : Preprint.Comparison.RowClaim 1 256 1048576 1789 6135 21079 16437 1616 387
+'Preprint.Comparison.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row5 : Preprint.Comparison.RowClaim 2 256 1048576 956 1965 5270 4152 398 99
+'Preprint.Comparison.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row6 : Preprint.Comparison.RowClaim 4 256 1048576 332 553 1318 1065 108 27
+'Preprint.Comparison.row6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.entry {m : ℕ} (q : Paper.MaskLaw (m * 3)) (i l : Fin m) (j k : Fin 3) :
+  Spectral.cov (Preprint.Triple.processed q) (finProdFinEquiv (i, j)) (finProdFinEquiv (l, k)) =
+    if l = i then (if k = j then 4 / 3 else 0) - 1 / 3 else 0
+'Preprint.Triple.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.alternatives {m : ℕ} (q : Paper.MaskLaw (m * 3)) (a : Fin (m * 3)) :
+  Spectral.ev (Preprint.Triple.processed q) a = 4 / 3 ∨ Spectral.ev (Preprint.Triple.processed q) a = 1 / 3
+'Preprint.Triple.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.largest {m : ℕ} (q : Paper.MaskLaw (m * 3)) (hm : 0 < m) :
+  IsGreatest (Set.range (Spectral.ev (Preprint.Triple.processed q))) (4 / 3)
+'Preprint.Triple.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_2: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_3: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_4: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_5: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_6: [propext, Classical.choice, Quot.sound]
+CorePaper.uniform_rates._proof_1_7: [propext, Classical.choice, Quot.sound]
+RatesCore / 8 theorem declarations out of 8.
+CorePaper.common_mask: [propext, Classical.choice, Quot.sound]
+CorePaper.coordinate_lower: [propext, Classical.choice, Quot.sound]
+CorePaper.exponents: [propext, Classical.choice, Quot.sound]
+CorePaper.joint_lower: [propext, Classical.choice, Quot.sound]
+CorePaper.no_leading_cost: [propext, Classical.choice, Quot.sound]
+CorePaper.old_output: [propext, Classical.choice, Quot.sound]
+CorePaper.overlap_of_fourth: [propext, Classical.choice, Quot.sound]
+CorePaper.pair_step: [propext, Classical.choice, Quot.sound]
+CorePaper.paired: [propext, Classical.choice, Quot.sound]
+CorePaper.saturation: [propext, Classical.choice, Quot.sound]
+CorePaper.upper_lower_squeeze: [propext, Classical.choice, Quot.sound]
+CorePaper.coordinate_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.joint_lower._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.overlap_of_fourth._simp_1_1: [propext]
+CorePaper.overlap_of_fourth._simp_1_2: [propext]
+CorePaper.overlap_of_fourth._simp_1_3: [propext]
+CorePaper.overlap_of_fourth._simp_1_4: [propext]
+CorePaper.overlap_of_fourth._simp_1_5: [propext]
+CorePaper.overlap_of_fourth._simp_1_6: [propext, Classical.choice, Quot.sound]
+CorePaper.overlap_of_fourth._simp_1_7: [propext]
+CorePaper.pair_step._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.pair_step._proof_1_2: [propext, Classical.choice, Quot.sound]
+CorePaper.pair_step._proof_1_3: [propext, Classical.choice, Quot.sound]
+CorePaper.paired._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.sameMask._proof_1: [propext]
+SharpCore / 25 theorem declarations out of 33.
+CorePaper.cubic: [propext, Classical.choice, Quot.sound]
+CorePaper.cubic_required: [propext, Classical.choice, Quot.sound]
+CorePaper.gap: [propext, Classical.choice, Quot.sound]
+CorePaper.large_inner_product: [propext, Classical.choice, Quot.sound]
+CorePaper.row_second: [propext, Classical.choice, Quot.sound]
+CorePaper.strict_edge: [propext, Classical.choice, Quot.sound]
+CorePaper.tail_cap: [propext, Classical.choice, Quot.sound]
+CorePaper.tail_floor: [propext, Classical.choice, Quot.sound]
+CorePaper.tails_control: [propext, Classical.choice, Quot.sound]
+CorePaper.large_inner_product._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.large_inner_product._proof_1_2: [propext, Classical.choice, Quot.sound]
+CorePaper.large_inner_product._proof_1_3: [propext, Classical.choice, Quot.sound]
+CorePaper.row_second._simp_1_1: [propext, Quot.sound]
+CorePaper.tail_cap._simp_1_1: [propext, Quot.sound]
+CorePaper.tails_control._simp_1_1: [propext, Quot.sound]
+EdgeCore / 15 theorem declarations out of 17.
+CorePaper.coord_family: [propext, Classical.choice, Quot.sound]
+CorePaper.feedback_fits: [propext, Classical.choice, Quot.sound]
+CorePaper.first_family: [propext, Classical.choice, Quot.sound]
+CorePaper.first_window: [propext, Classical.choice, Quot.sound]
+CorePaper.inf_bound: [propext, Classical.choice, Quot.sound]
+CorePaper.inf_limit: [propext, Classical.choice, Quot.sound]
+CorePaper.inf_upper: [propext, Classical.choice, Quot.sound]
+CorePaper.mask_mem: [propext, Classical.choice, Quot.sound]
+CorePaper.metric_mono: [propext, Classical.choice, Quot.sound]
+CorePaper.prescribed: [propext, Classical.choice, Quot.sound]
+CorePaper.sequence_lower_envelope: [propext, Classical.choice, Quot.sound]
+CorePaper.family.eq_1: [propext, Classical.choice, Quot.sound]
+CorePaper.feedback_fits._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.first_family._simp_1_4: [propext]
+CorePaper.first_family._simp_1_5: [propext]
+CorePaper.first_family._simp_1_6: [propext]
+CorePaper.first_window._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.sequence_lower_envelope._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.window._proof_1: [propext]
+WindowsCore / 19 theorem declarations out of 22.
+CorePaper.exists_design: [propext, Classical.choice, Quot.sound]
+CorePaper.feedback_gap: [propext, Classical.choice, Quot.sound]
+CorePaper.power_fits: [propext, Classical.choice, Quot.sound]
+CorePaper.strict_power: [propext, Classical.choice, Quot.sound]
+CorePaper.universal: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.bound: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.cal: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.feasible: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.gain: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.moments: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.optimal: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.pos: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.priv: [propext, Classical.choice, Quot.sound]
+CorePaper.byDim._proof_1: [propext, Classical.choice, Quot.sound]
+CorePaper.exists_design._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.exists_design._proof_1_2: [propext, Classical.choice, Quot.sound]
+CorePaper.fits._proof_1: [propext]
+CorePaper.universal._proof_1_1: [propext, Classical.choice, Quot.sound]
+CorePaper.Design.optimal._proof_1_1: [propext, Classical.choice, Quot.sound]
+DesignCore / 19 theorem declarations out of 29.
+CorePaper.exact_approx: [propext, Classical.choice, Quot.sound]
+CorePaper.exact_form: [propext, Classical.choice, Quot.sound]
+CorePaper.exact_pure: [propext, Classical.choice, Quot.sound]
+EndpointCore / 3 theorem declarations out of 3.
+Preprint.privateReportVector: [propext, Classical.choice, Quot.sound]
+Preprint.privateSum: [propext, Classical.choice, Quot.sound]
+Preprint.recoveryFloor: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding: [propext, Classical.choice, Quot.sound]
+Preprint.simulation: [propext, Classical.choice, Quot.sound]
+Preprint.Decoder.mass: [propext, Classical.choice, Quot.sound]
+Preprint.Decoder.positive: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding._proof_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding._proof_1_4: [propext, Classical.choice, Quot.sound]
+Preprint.signEmbedding._simp_1_1: [propext]
+Preprint.signEmbedding._simp_1_5: [propext, Classical.choice, Quot.sound]
+Preprint.Decoder.mk.inj: [propext, Classical.choice, Quot.sound]
+Preprint.Decoder.mk.injEq: [propext, Classical.choice, Quot.sound]
+Preprint.Decoder.mk.sizeOf_spec: [propext, Classical.choice, Quot.sound]
+Simulation / 15 theorem declarations out of 30.
+Preprint.Two.calibration: [propext, Classical.choice, Quot.sound]
+Preprint.Two.exactTV: [propext, Classical.choice, Quot.sound]
+Preprint.Two.gap: [propext, Classical.choice, Quot.sound]
+Preprint.Two.headline: [propext, Classical.choice, Quot.sound]
+Preprint.Two.mass: [propext, Classical.choice, Quot.sound]
+Preprint.Two.optimalGain: [propext, Classical.choice, Quot.sound]
+Preprint.Two.optimalInversion: [propext, Classical.choice, Quot.sound]
+Preprint.Two.pure: [propext, Classical.choice, Quot.sound]
+_private.TwoBit.0.Preprint.Two.factors: [propext, Classical.choice, Quot.sound]
+_private.TwoBit.0.Preprint.Two.total: [propext, Classical.choice, Quot.sound]
+Preprint.Two.bucket._proof_1: [propext]
+Preprint.Two.calibration._simp_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Two.exactTV._simp_1_1: [propext, Quot.sound]
+Preprint.Two.g._proof_1: [propext]
+Preprint.Two.g.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Two.mass._simp_1_2: [propext, Quot.sound]
+Preprint.Two.pure._simp_1_2: []
+Preprint.Two.rr._proof_1: [propext, Classical.choice, Quot.sound]
+Preprint.Two.rr._proof_2: [propext, Classical.choice, Quot.sound]
+Preprint.Two.rr._simp_1: [propext, Classical.choice, Quot.sound]
+Preprint.Two.rr.congr_simp: [propext, Classical.choice, Quot.sound]
+Preprint.Two.rr.eq_1: [propext, Classical.choice, Quot.sound]
+_private.TwoBit.0.Preprint.Two.factors._proof_1_1: [propext, Classical.choice, Quot.sound]
+_private.TwoBit.0.Preprint.Two.total._proof_1_1: [propext, Classical.choice, Quot.sound]
+TwoBit / 24 theorem declarations out of 31.
+Preprint.Gaussian.derivative: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.mass_ge: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.odds: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.optimum: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.positive: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.rawSecond: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.rescale: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.residual_decreases: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.root: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.tails: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.tails_both: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.derivative._simp_1_1: [propext]
+Preprint.Gaussian.derivative._simp_1_2: [propext]
+Preprint.Gaussian.derivative._simp_1_3: [propext]
+Preprint.Gaussian.derivative._simp_1_4: [propext]
+Preprint.Gaussian.derivative._simp_1_5: [propext]
+Preprint.Gaussian.derivative._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.derivative._simp_1_7: [propext]
+Preprint.Gaussian.h.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.odds._simp_1_1: [propext]
+Preprint.Gaussian.odds._simp_1_2: [propext]
+Preprint.Gaussian.odds._simp_1_3: [propext]
+Preprint.Gaussian.odds._simp_1_4: [propext]
+Preprint.Gaussian.odds._simp_1_5: [propext]
+Preprint.Gaussian.odds._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.odds._simp_1_7: [propext]
+Preprint.Gaussian.rescale._simp_1_1: [propext]
+Preprint.Gaussian.rescale._simp_1_2: [propext]
+Preprint.Gaussian.rescale._simp_1_3: [propext]
+Preprint.Gaussian.rescale._simp_1_4: [propext]
+Preprint.Gaussian.rescale._simp_1_5: [propext]
+Preprint.Gaussian.rescale._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Gaussian.rescale._simp_1_7: [propext]
+GaussianLink / 33 theorem declarations out of 35.
+Fin.consEquiv.eq_1: [propext, Quot.sound]
+Preprint.Lattice.mass: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.moments: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.oneMoment: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.tensor: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.iid.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.total.eq_1: [propext, Classical.choice, Quot.sound]
+CountableIID / 7 theorem declarations out of 9.
+Preprint.Lattice.Apos: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.cube: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.series: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.box.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass._proof_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass._proof_1_5: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxMass._simp_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_10: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_11: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_12: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_13: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_14: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_4: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_5: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_7: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_8: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.boxSecond._proof_1_9: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.cube._simp_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.cube._simp_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.cube._simp_1_4: [propext]
+Preprint.Lattice.rad.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.width._proof_1: [propext]
+Preprint.Lattice.width.eq_1: [propext, Classical.choice, Quot.sound]
+IntegerCube / 29 theorem declarations out of 34.
+Preprint.Lattice.centered: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.mix: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.normalized: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.partition: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.positive: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.second: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.law.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.second._simp_1_1: [propext]
+Preprint.Lattice.second._simp_1_2: [propext]
+Preprint.Lattice.second._simp_1_3: [propext]
+Preprint.Lattice.second._simp_1_4: [propext]
+Preprint.Lattice.second._simp_1_5: [propext]
+Preprint.Lattice.second._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.second._simp_1_7: [propext]
+Preprint.Lattice.weight.eq_1: [propext, Classical.choice, Quot.sound]
+LatticeLaw / 15 theorem declarations out of 17.
+Preprint.Lattice.channelMass: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.exactHiding: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.integerBaseline: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.mse: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.privateRow: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.sensitivity: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.shift: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.channel._proof_1: [propext]
+Preprint.Lattice.encode.eq_1: []
+Preprint.Lattice.mse._simp_1_1: [propext]
+Preprint.Lattice.mse._simp_1_2: [propext]
+Preprint.Lattice.mse._simp_1_3: [propext]
+Preprint.Lattice.mse._simp_1_4: [propext]
+Preprint.Lattice.mse._simp_1_5: [propext]
+Preprint.Lattice.mse._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.mse._simp_1_7: [propext]
+Preprint.Lattice.release.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.sensitivity._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.sensitivity._proof_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.sensitivity._proof_1_4: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.sensitivity._proof_1_5: [propext, Classical.choice, Quot.sound]
+IntegerBaseline / 21 theorem declarations out of 25.
+Preprint.Lattice.certified: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.scale: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.scalePartial: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.tailRatio: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.upperTail: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.level.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.partialNum.eq_1: [propext]
+Preprint.Lattice.partialNum.eq_2: [propext]
+Preprint.Lattice.partialNum.eq_def: [propext]
+Preprint.Lattice.scale._simp_1_1: [propext]
+Preprint.Lattice.scale._simp_1_2: [propext]
+Preprint.Lattice.scale._simp_1_3: [propext]
+Preprint.Lattice.scale._simp_1_4: [propext]
+Preprint.Lattice.scale._simp_1_5: [propext]
+Preprint.Lattice.scale._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.scale._simp_1_7: [propext]
+Preprint.Lattice.upperTail._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.upperTail._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.partialNum.match_1.congr_eq_1: []
+Preprint.Lattice.partialNum.match_1.congr_eq_2: []
+_private.LatticeBounds.0.Preprint.Lattice.partialNum.match_1.eq_1: []
+_private.LatticeBounds.0.Preprint.Lattice.partialNum.match_1.eq_2: []
+LatticeBounds / 22 theorem declarations out of 32.
+Preprint.Lattice.fromCert: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row2: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row3: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row4: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row5: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row6: [propext, Classical.choice, Quot.sound]
+_private.IntegerTable.0.Preprint.Lattice.q1: [propext, Classical.choice, Quot.sound]
+_private.IntegerTable.0.Preprint.Lattice.q2: [propext, Classical.choice, Quot.sound]
+_private.IntegerTable.0.Preprint.Lattice.q4: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.Upper._proof_1: [propext]
+Preprint.Lattice.bracket._proof_1: [propext]
+Preprint.Lattice.bracket._proof_2: [propext]
+Preprint.Lattice.bracket.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.row1._proof_1_1: [propext]
+Preprint.Lattice.row2._proof_1_1: [propext]
+Preprint.Lattice.row3._proof_1_1: [propext]
+Preprint.Lattice.row4._proof_1_1: [propext]
+Preprint.Lattice.row5._proof_1_1: [propext]
+Preprint.Lattice.row6._proof_1_1: [propext]
+IntegerTable / 20 theorem declarations out of 22.
+Preprint.finiteComparison: [propext, Classical.choice, Quot.sound]
+Preprint.independentExample: [propext, Classical.choice, Quot.sound]
+Endpoints / 2 theorem declarations out of 2.
+FaceRate.optimum.eq_1: [propext, Classical.choice, Quot.sound]
+FaceRate.valid.eq_1: [propext, Classical.choice, Quot.sound]
+Paper.D.eq_1: [propext, Classical.choice, Quot.sound]
+Paper.admissibleChannels.eq_1: [propext, Classical.choice, Quot.sound]
+Paper.optimalCoordinateRisk.eq_1: [propext, Classical.choice, Quot.sound]
+Paper.sameTotalsTV.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.allDecoders: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.coord_eq: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.inj: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.joint_eq: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.leakage_eq: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.minimax: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.observed: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.onImage: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.pull: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.tv: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.vectorInj: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.coord.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.feasible.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.full.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.inj._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.joint.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.leakage._proof_1: [propext]
+Preprint.Signed.leakage.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.leakage_eq._simp_1_4: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.pmf.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.risk.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Signed.separate.eq_1: [propext, Classical.choice, Quot.sound]
+SignedRates / 28 theorem declarations out of 39.
+Preprint.Triple.covariance: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.formula: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.gain: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.kernel: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.marginal: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.covariance._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.gain._simp_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.gain._simp_1_4: [propext, Quot.sound]
+Preprint.Triple.gain._simp_1_5: [propext, Quot.sound]
+Preprint.Triple.kernel._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.marginal._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.marginal._simp_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.marginal._simp_1_3: [propext, Quot.sound]
+Preprint.Triple.s.eq_1: []
+Preprint.Triple.transition._proof_1: [propext]
+Preprint.Triple.transition._proof_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.transition._proof_3: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.transition.eq_1: [propext, Classical.choice, Quot.sound]
+Triples / 18 theorem declarations out of 26.
+Preprint.Triple.factor: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.postGain: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.postPrivate: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.productLaw: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.rotateGain: [propext, Classical.choice, Quot.sound]
+Paper.MaskLaw.channel.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.blocks._proof_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.blocks._proof_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.prob._proof_1: [propext]
+Preprint.Triple.processed._proof_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.processed._proof_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.processed._simp_1: [propext, Quot.sound]
+Preprint.Triple.processed.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.productLaw._proof_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.productLaw._simp_1_10: [propext]
+Preprint.Triple.productLaw._simp_1_3: [propext, Quot.sound]
+Preprint.Triple.productLaw._simp_1_4: [propext]
+Preprint.Triple.productLaw._simp_1_5: [propext]
+Preprint.Triple.productLaw._simp_1_6: [propext]
+Preprint.Triple.productLaw._simp_1_7: [propext]
+Preprint.Triple.productLaw._simp_1_8: [propext]
+Preprint.Triple.productLaw._simp_1_9: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.rotate._proof_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.rotate._proof_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.rotateGain._simp_1_1: [propext, Classical.choice, Quot.sound]
+BlockChannel / 25 theorem declarations out of 29.
+Preprint.Triple.countModes: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.priorMass: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseFaces: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.splitFace: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.countModes._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.fill._proof_1: [propext]
+Preprint.Triple.free.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.prior.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.prob.eq_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseFaces._simp_1_2: [propext, Quot.sound]
+Preprint.Triple.sparseFaces._simp_1_5: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseFaces._simp_1_6: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseFaces._simp_1_7: [propext, Quot.sound]
+Preprint.Triple.splitFace._simp_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.splitFace._simp_1_3: [propext, Classical.choice, Quot.sound]
+SparseFaces / 15 theorem declarations out of 21.
+Preprint.Triple.basic: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.blockMoment: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.conditions: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.dotBound: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.fourthBound: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.probNonneg: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.probSum: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.step: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.basic._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.blockMoment._simp_1_2: []
+Preprint.Triple.blockMoment._simp_1_3: [propext, Quot.sound]
+Preprint.Triple.bound._proof_1: [propext]
+Preprint.Triple.bound._proof_2: [propext]
+Preprint.Triple.bound._proof_3: [propext]
+Preprint.Triple.bound._proof_4: [propext]
+Preprint.Triple.bound.eq_1: [propext, Classical.choice, Quot.sound]
+SparseMoments / 16 theorem declarations out of 17.
+Preprint.Triple.risk: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.sparseSupport: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.uniformOnSupport: [propext, Classical.choice, Quot.sound]
+SparseSupport / 3 theorem declarations out of 3.
+Preprint.Lattice.contribution: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.derivativeA: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.initial: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.recurrence: [propext, Classical.choice, Quot.sound]
+Preprint.Lattice.B.eq_1: [propext, Classical.choice, Quot.sound]
+LatticeRecurrence / 5 theorem declarations out of 6.
+Paper.Table2ClippedCertificate.congr_simp: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row1: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row2: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row3: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row4: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row5: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.row6: [propext, Classical.choice, Quot.sound]
+Preprint.Comparison.RowClaim._proof_1: [propext]
+Preprint.Comparison.RowClaim._proof_2: [propext]
+TableComparison / 9 theorem declarations out of 10.
+Preprint.Triple.alternatives: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.component: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.entry: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.first: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.largest: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.second: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.entry._simp_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.first._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.first._simp_1_1: [propext, Quot.sound]
+Preprint.Triple.first._simp_1_2: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.first._simp_1_3: [propext, Quot.sound]
+Preprint.Triple.largest._proof_1_1: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.largest._simp_1_2: [propext, Quot.sound]
+Preprint.Triple.second._simp_1_1: []
+Preprint.Triple.second._simp_1_2: [propext, Quot.sound]
+Preprint.Triple.second._simp_1_3: [propext, Classical.choice, Quot.sound]
+Preprint.Triple.second._simp_1_4: [propext, Quot.sound]
+SparseSpectrum / 17 theorem declarations out of 17.
+D1Review.all_six: [propext, Classical.choice, Quot.sound]
+D1Review.displayed_range: [propext, Classical.choice, Quot.sound]
+_private.D1.0.D1Review.display: [propext, Classical.choice, Quot.sound]
+_private.D1.0.D1Review.high_display: [propext, Classical.choice, Quot.sound]
+_private.D1.0.D1Review.low_display: [propext, Classical.choice, Quot.sound]
+_private.D1.0.D1Review.widen: [propext, Classical.choice, Quot.sound]
+D1Review.milli._proof_1: [propext]
+D1Review.milli._proof_2: [propext]
+_private.D1.0.D1Review.display._proof_1_1: [propext, Classical.choice, Quot.sound]
+D1 / 9 theorem declarations out of 11.
+Checked 422 theorem axiom lists and 528 declarations.

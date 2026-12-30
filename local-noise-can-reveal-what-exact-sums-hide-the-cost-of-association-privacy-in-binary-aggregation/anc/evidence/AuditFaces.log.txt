@@ -1,0 +1,139 @@
+FaceSharp.lower {γ ε : ℝ} {t N : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {k : ℕ} (he : 0 < ε) (hg : 0 < γ)
+  (hg' : γ ≤ 1) (hk : k = 1 ∨ k = 2) (ht : ∀ (j : ℕ), 0 < t j) (hn : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (ht' : Filter.Tendsto t Filter.atTop Filter.atTop) (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε)
+  (hc : ∀ (j : ℕ), ∃ m, Paper.Calibrated (p j) m) (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0)) :
+  ↑(1 / (4 * Paper.gaussianMomentValue ε k ^ 2)) ≤
+    Filter.liminf (fun j => ↑(↑(N j) / ↑(t j) * Paper.jointRisk (N j) (p j))) Filter.atTop
+FaceSharp.attain {ε : ℝ} {t N : ℕ → ℕ} {k : ℕ} (he : 0 < ε) (hk : k = 1 ∨ k = 2) (hpos : ∀ (j : ℕ), 0 < N j ∧ 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (ht : Filter.Tendsto t Filter.atTop Filter.atTop)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0)) :
+  ∃ q,
+    (∀ (j : ℕ),
+        Paper.PureLDP (q j).channel ε ∧ (∃ m, Paper.Calibrated (q j).channel m) ∧ Sprint.Faces (q j).channel 1) ∧
+      Filter.Tendsto (fun j => Paper.D (q j).channel (N j)) Filter.atTop (nhds 0) ∧
+        Filter.Tendsto (fun j => Paper.Dfb (q j) (N j)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun j => ↑(N j) / ↑(t j) * Paper.jointRisk (N j) (q j).channel) Filter.atTop
+            (nhds (1 / (4 * Paper.gaussianMomentValue ε k ^ 2)))
+FaceSharp.upper {ε : ℝ} {t N : ℕ → ℕ} {k : ℕ} (he : 0 < ε) (hk : k = 1 ∨ k = 2) (hpos : ∀ (j : ℕ), 0 < N j ∧ 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (ht : Filter.Tendsto t Filter.atTop Filter.atTop)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0)) :
+  ∃ q,
+    (∀ (j : ℕ),
+        Paper.PureLDP (q j).channel ε ∧ (∃ m, Paper.Calibrated (q j).channel m) ∧ Sprint.Faces (q j).channel 1) ∧
+      (Paper.StaticOrderTarget 2 N fun j => Paper.D (q j).channel (N j)) ∧
+        (Paper.FeedbackOrderTarget 2 N fun j => Paper.Dfb (q j) (N j)) ∧
+          Filter.Tendsto (fun j => ↑(N j) / ↑(t j) * Paper.jointRisk (N j) (q j).channel) Filter.atTop
+            (nhds (1 / (4 * Paper.gaussianMomentValue ε k ^ 2)))
+FaceSharp.normalized_one {γ ε : ℝ} {t : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {m : (j : ℕ) → Fin (t j) → ℝ}
+  (he : 0 < ε) (hg : 0 < γ) (ht : ∀ (j : ℕ), 0 < t j) (ht' : Filter.Tendsto t Filter.atTop Filter.atTop)
+  (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε) (hc : ∀ (j : ℕ), Paper.Calibrated (p j) (m j))
+  (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ) : High.GainBound p m (Paper.gaussianMomentValue ε 1)
+FaceSharp.explicit_bound {T : ℕ} {Q : Paper.Channel T} {γ ε K : ℝ} {μ : Fin T → ℝ} (he : 0 < ε) (hp : Paper.PureLDP Q ε)
+  (hc : Paper.Calibrated Q μ) (hf : Sprint.Faces Q γ) (hg : 0 < γ) (hk : 2 ≤ K) (ht : 0 < T) :
+  have M := Paper.gaussianMomentValue ε 1;
+  (1 - 1 / K) * ((∑ i, Spectral.q Q K μ i) / ↑T) ≤ M + 2 * √(M * (Real.exp ε - 1) * FaceSharp.mesh T γ K)
+FaceSharp.strict_two {ε : ℝ} {t N : ℕ → ℕ} (he : 0 < ε) (hpos : ∀ (j : ℕ), 0 < N j ∧ 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (ht : Filter.Tendsto t Filter.atTop Filter.atTop)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0)) :
+  ∃ p,
+    (∀ (j : ℕ), Paper.PureLDP (p j) ε ∧ (∃ m, Paper.Calibrated (p j) m) ∧ Sprint.Faces (p j) (1 / 2)) ∧
+      ¬Spectral.S p ∧
+        (Paper.StaticOrderTarget 2 N fun j => Paper.D (p j) (N j)) ∧
+          ↑(1 / (4 * Paper.gaussianMomentValue ε 2 ^ 2)) ≤
+            Filter.liminf (fun j => ↑(↑(N j) / ↑(t j) * Paper.jointRisk (N j) (p j))) Filter.atTop
+def Paper.jointRisk : {T : ℕ} → ℕ → Paper.Channel T → ℝ :=
+fun {T} n Q => ⨅ d, ⨆ t, ⨆ x, Paper.loss Q x t (d t)
+def Paper.StaticOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => k = 1 ∨ 2 ≤ k ∧ d =o[Filter.atTop] fun l => ↑(n l) ^ (1 - ↑k / 2)
+def Paper.FeedbackOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => 2 ≤ k → d =O[Filter.atTop] fun l => ↑(n l) ^ ((1 - ↑k) / 2)
+def Sprint.Faces : {T : ℕ} → Paper.Channel T → ℝ → Prop :=
+fun {T} Q γ =>
+  ∃ I _inst π free fixed,
+    (∀ (i : I), 0 ≤ π i) ∧
+      ∑ i, π i = 1 ∧
+        (∀ (y : Paper.Row T), Paper.uniformAverage Q y = ∑ i, π i * Sprint.faceMass (free i) (fixed i) y) ∧
+          ∀ (j : Fin T), γ ≤ ∑ i, if j ∈ free i then π i else 0
+def Spectral.S : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} P =>
+  ∀ (η : ℝ), 0 < η → ∀ᶠ (K : ℝ) in Filter.atTop, ∀ᶠ (j : ℕ) in Filter.atTop, Spectral.tail (P j) K / ↑(t j) ≤ η
+'FaceSharp.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSharp.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSharp.strict_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FaceSharp.average_energy: [propext, Classical.choice, Quot.sound]
+FaceSharp.average_rate: [propext, Classical.choice, Quot.sound]
+FaceSharp.average_scale: [propext, Classical.choice, Quot.sound]
+FaceSharp.bracket: [propext, Classical.choice, Quot.sound]
+FaceSharp.derivative_bound: [propext, Classical.choice, Quot.sound]
+FaceSharp.flip_error: [propext, Classical.choice, Quot.sound]
+FaceSharp.flipped: [propext, Classical.choice, Quot.sound]
+FaceSharp.heat_deriv: [propext, Classical.choice, Quot.sound]
+FaceSharp.heat_major: [propext, Classical.choice, Quot.sound]
+FaceSharp.lin_zero: [propext, Classical.choice, Quot.sound]
+FaceSharp.lower: [propext, Classical.choice, Quot.sound]
+FaceSharp.mesh_limits: [propext, Classical.choice, Quot.sound]
+FaceSharp.normalized_finite: [propext, Classical.choice, Quot.sound]
+FaceSharp.normalized_one: [propext, Classical.choice, Quot.sound]
+FaceSharp.paired: [propext, Classical.choice, Quot.sound]
+FaceSharp.path_deriv: [propext, Classical.choice, Quot.sound]
+FaceSharp.positive_part: [propext, Classical.choice, Quot.sound]
+FaceSharp.posterior: [propext, Classical.choice, Quot.sound]
+FaceSharp.projected_identity: [propext, Classical.choice, Quot.sound]
+FaceSharp.projected_upper: [propext, Classical.choice, Quot.sound]
+FaceSharp.rate_le: [propext, Classical.choice, Quot.sound]
+FaceSharp.raw_envelope: [propext, Classical.choice, Quot.sound]
+FaceSharp.room: [propext, Classical.choice, Quot.sound]
+FaceSharp.row_bound: [propext, Classical.choice, Quot.sound]
+FaceSharp.same_value: [propext, Classical.choice, Quot.sound]
+FaceSharp.scale_bound: [propext, Classical.choice, Quot.sound]
+FaceSharp.small_coeff: [propext, Classical.choice, Quot.sound]
+FaceSharp.survival_error: [propext, Classical.choice, Quot.sound]
+FaceSharp.tilted: [propext, Classical.choice, Quot.sound]
+FaceSharp.unit_slope: [propext, Classical.choice, Quot.sound]
+FaceSharp.upper: [propext, Classical.choice, Quot.sound]
+FaceSharp.width_ge: [propext, Classical.choice, Quot.sound]
+FaceSharp.average_scale._simp_1_1: []
+FaceSharp.average_scale._simp_1_2: [propext, Classical.choice, Quot.sound]
+FaceSharp.average_scale._simp_1_3: [propext, Quot.sound]
+FaceSharp.lin.eq_1: [propext, Classical.choice, Quot.sound]
+FaceSharp.projected_upper._simp_1_1: [propext, Quot.sound]
+FaceSharp.projected_upper._simp_1_2: [propext, Quot.sound]
+FaceSharp.rate._proof_1: [propext]
+FaceSharp.raw_envelope._simp_1_1: [propext, Quot.sound]
+FaceSharp.width.eq_1: [propext, Classical.choice, Quot.sound]
+FacesOnly / 41 theorem declarations out of 47.
+FaceSharp.attain: [propext, Classical.choice, Quot.sound]
+FaceSharp.explicit_bound: [propext, Classical.choice, Quot.sound]
+FaceSharp.vanishing: [propext, Classical.choice, Quot.sound]
+FaceSharp.vanishing._proof_1_1: [propext, Classical.choice, Quot.sound]
+Vanishing / 4 theorem declarations out of 4.
+FaceSharp.avg_mix: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixed_faces: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixed_gain: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixed_privacy: [propext, Classical.choice, Quot.sound]
+FaceSharp.not_S: [propext, Classical.choice, Quot.sound]
+FaceSharp.ratio: [propext, Classical.choice, Quot.sound]
+FaceSharp.rayleigh: [propext, Classical.choice, Quot.sound]
+FaceSharp.repeated_energy: [propext, Classical.choice, Quot.sound]
+FaceSharp.small_budget: [propext, Classical.choice, Quot.sound]
+FaceSharp.strict: [propext, Classical.choice, Quot.sound]
+FaceSharp.strict_two: [propext, Classical.choice, Quot.sound]
+FaceSharp.sync_nonneg: [propext, Classical.choice, Quot.sound]
+FaceSharp.trace_burst: [propext, Classical.choice, Quot.sound]
+FaceSharp.avg_mix._simp_1_2: [propext]
+FaceSharp.avg_mix._simp_1_3: [propext]
+FaceSharp.avg_mix._simp_1_4: [propext]
+FaceSharp.avg_mix._simp_1_5: [propext]
+FaceSharp.avg_mix._simp_1_6: [propext]
+FaceSharp.avg_mix._simp_1_7: [propext, Classical.choice, Quot.sound]
+FaceSharp.avg_mix._simp_1_8: [propext]
+FaceSharp.mixture._proof_1: [propext]
+FaceSharp.mixture._proof_2: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixture._proof_3: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixture._simp_2: [propext, Classical.choice, Quot.sound]
+FaceSharp.mixture.eq_1: [propext, Classical.choice, Quot.sound]
+FaceSharp.sync._proof_1: [propext]
+FaceSharp.sync.eq_1: [propext, Classical.choice, Quot.sound]
+StrictFaces / 27 theorem declarations out of 29.
+Checked 72 theorem axiom lists and 80 declarations.

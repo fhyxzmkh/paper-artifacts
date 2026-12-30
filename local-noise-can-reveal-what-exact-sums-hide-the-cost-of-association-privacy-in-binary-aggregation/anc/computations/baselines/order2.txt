@@ -1,0 +1,6 @@
+1.0 65 gain*sqrt(T) 0.3926 density ratio/e^eps 1.0000 accuracy ['0.50007', '0.50001']
+1.0 129 gain*sqrt(T) 0.3942 density ratio/e^eps 1.0000 accuracy ['0.50008', '0.50001']
+2.0 65 gain*sqrt(T) 0.7828 density ratio/e^eps 1.0000 accuracy ['0.50025', '0.50002']
+2.0 129 gain*sqrt(T) 0.7792 density ratio/e^eps 1.0000 accuracy ['0.50025', '0.50002']
+4.0 65 gain*sqrt(T) 1.4902 density ratio/e^eps 1.0000 accuracy ['0.50110', '0.50011']
+4.0 129 gain*sqrt(T) 1.4901 density ratio/e^eps 1.0000 accuracy ['0.50115', '0.50011']

@@ -1,0 +1,74 @@
+import Paper.FiniteRiskFrontierBounds
+import Paper.FiniteRiskC2_512_64_fourChecks
+import Paper.FiniteFrontierRows64
+
+open scoped BigOperators
+
+set_option autoImplicit false
+set_option maxRecDepth 131072
+set_option maxHeartbeats 12000000
+set_option exponentiation.threshold 2048
+
+namespace Paper
+open ScalarRisk
+
+private def actualGain : ℚ := 502034094437247 / 4000000000000000
+
+
+private def refGain : ℚ := 361391 / 2879414
+
+private theorem checked_reference_half :
+    (2257811159 / 10^11 : ℚ) ≤ ratScalarPosteriorBayesRisk 512 (integerPrior c2PriorWeights_512_64_four) refGain ∧
+      ∀ r : Fin 513, r.val ≤ 256 → ratScalarPosteriorRisk 512 (integerPrior c2PriorWeights_512_64_four) refGain r ≤ 2257818189 / 10^11 := by
+  refine ratWeightedRisk_bounds_of_integer_tests_on (fun r => r.val ≤ 256)
+    (a := 3240805) (b := 2518023) (s := 10^11) (al := 2257811162) (bl := 2257818186) (den := 10^11)
+    (by decide) (by decide) (by decide) c2PriorWeights_512_64_four ?_ c2PriorPredictive_512_64_four ?_ ?_
+    (by decide) c2BayesLower_512_64_four ?_ ?_ ?_
+  · rw [c2PriorWeights_sum_512_64_four]
+    decide
+  · norm_num [refGain]
+  · norm_num [refGain, Set.mem_Icc]
+  · intro r hr
+    by_cases h0 : r.val < 64
+    · exact integralWeightedRisk_upper_of_packedChunkGrid c2PriorWeights_512_64_four (by decide) c2Width_512_64_four.2.2 (by decide)
+        c2GridWitness_512_64_four (by decide) (by decide) c2Chunk_512_64_four_0 r (by omega) (by omega)
+    by_cases h64 : r.val < 128
+    · exact integralWeightedRisk_upper_of_packedChunkGrid c2PriorWeights_512_64_four (by decide) c2Width_512_64_four.2.2 (by decide)
+        c2GridWitness_512_64_four (by decide) (by decide) c2Chunk_512_64_four_64 r (by omega) (by omega)
+    by_cases h128 : r.val < 192
+    · exact integralWeightedRisk_upper_of_packedChunkGrid c2PriorWeights_512_64_four (by decide) c2Width_512_64_four.2.2 (by decide)
+        c2GridWitness_512_64_four (by decide) (by decide) c2Chunk_512_64_four_128 r (by omega) (by omega)
+    by_cases h192 : r.val < 256
+    · exact integralWeightedRisk_upper_of_packedChunkGrid c2PriorWeights_512_64_four (by decide) c2Width_512_64_four.2.2 (by decide)
+        c2GridWitness_512_64_four (by decide) (by decide) c2Chunk_512_64_four_192 r (by omega) (by omega)
+    exact integralWeightedRisk_upper_of_packedChunkGrid c2PriorWeights_512_64_four (by decide) c2Width_512_64_four.2.2 (by decide)
+      c2GridWitness_512_64_four (by decide) (by decide) c2Chunk_512_64_four_256 r (by omega) (by omega)
+  · norm_num
+  · norm_num
+
+private theorem checked_reference :
+    (2257811159 / 10^11 : ℚ) ≤ ratScalarPosteriorBayesRisk 512 (integerPrior c2PriorWeights_512_64_four) refGain ∧
+      ∀ r, ratScalarPosteriorRisk 512 (integerPrior c2PriorWeights_512_64_four) refGain r ≤ 2257818189 / 10^11 :=
+  ⟨checked_reference_half.1,
+    ratScalarPosteriorRisk_le_of_half (by decide) refGain (integerPrior_reflect c2PriorWeights_symmetric_512_64_four)
+      _ checked_reference_half.2⟩
+
+theorem c2Risk_512_64_four :
+    FrontierRiskBounds 512 ((actualGain : ℝ)) (integerPrior c2PriorWeights_512_64_four) 0.02257811158 0.02257818192 := by
+  refine scalarPosteriorCertificate_of_rat (integerPrior c2PriorWeights_512_64_four)
+    (integerPrior_nonneg _) (integerPrior_sum _ (by decide +kernel))
+    (g₀ := refGain) (a := 2257811159 / 10^11) (b := 2257818189 / 10^11)
+    (δ := 599 / 100000000000000000) (e := 307 / 25000000000000) ?_ ?_ (by norm_num) (by norm_num) ?_
+    (by norm_num) (by norm_num) checked_reference.1 checked_reference.2 ?_ ?_
+  · norm_num [actualGain, Set.mem_Icc]
+  · norm_num [refGain, Set.mem_Icc]
+  · norm_num [actualGain, refGain, abs_sub_le_iff]
+  · norm_num
+  · norm_num
+
+theorem table4_four_rounded_upper_512 :
+    (frontierPosteriorRisks 512 ((actualGain : ℝ)) (integerPrior c2PriorWeights_512_64_four)).2 ∈
+      Set.Ioo 0.0225775 0.0225785 :=
+  frontierRisk_round_upper (c2Risk_512_64_four) (by norm_num) (by norm_num)
+
+end Paper

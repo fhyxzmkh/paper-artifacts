@@ -1,0 +1,2 @@
+'Sprint.old_implies_faces_and_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

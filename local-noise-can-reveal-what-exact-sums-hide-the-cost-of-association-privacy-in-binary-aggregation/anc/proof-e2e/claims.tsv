@@ -1,0 +1,94 @@
+Paper	Declaration	Source	Signature	Axioms
+Theorem 1	CorePaper.uniform_rates	positive-core/RatesCore.lean#L11	proof-e2e/evidence/AuditE2E.log.txt#L1	proof-e2e/evidence/AuditE2E.log.txt#L393
+Theorem 2	CorePaper.joint_lower	positive-core/SharpCore.lean#L52	proof-e2e/evidence/AuditE2E.log.txt#L22	proof-e2e/evidence/AuditE2E.log.txt#L394
+Theorem 2	CorePaper.coordinate_lower	positive-core/SharpCore.lean#L70	proof-e2e/evidence/AuditE2E.log.txt#L29	proof-e2e/evidence/AuditE2E.log.txt#L395
+Theorem 2	CorePaper.common_mask	positive-core/SharpCore.lean#L130	proof-e2e/evidence/AuditE2E.log.txt#L34	proof-e2e/evidence/AuditE2E.log.txt#L396
+Theorem 2	CorePaper.paired	positive-core/SharpCore.lean#L195	proof-e2e/evidence/AuditE2E.log.txt#L37	proof-e2e/evidence/AuditE2E.log.txt#L397
+Theorem 2	CorePaper.no_leading_cost	positive-core/SharpCore.lean#L217	proof-e2e/evidence/AuditE2E.log.txt#L43	proof-e2e/evidence/AuditE2E.log.txt#L398
+Theorem 2	CorePaper.old_output	positive-core/SharpCore.lean#L229	proof-e2e/evidence/AuditE2E.log.txt#L53	proof-e2e/evidence/AuditE2E.log.txt#L399
+Theorem 10	CorePaper.cubic	positive-core/EdgeCore.lean#L12	proof-e2e/evidence/AuditE2E.log.txt#L56	proof-e2e/evidence/AuditE2E.log.txt#L400
+Theorem 10	CorePaper.gap	positive-core/EdgeCore.lean#L35	proof-e2e/evidence/AuditE2E.log.txt#L67	proof-e2e/evidence/AuditE2E.log.txt#L401
+Theorem 10	CorePaper.strict_edge	positive-core/EdgeCore.lean#L55	proof-e2e/evidence/AuditE2E.log.txt#L72	proof-e2e/evidence/AuditE2E.log.txt#L402
+Theorem 9	CorePaper.cubic_required	positive-core/EdgeCore.lean#L83	proof-e2e/evidence/AuditE2E.log.txt#L79	proof-e2e/evidence/AuditE2E.log.txt#L403
+Theorem 9	CorePaper.large_inner_product	positive-core/EdgeCore.lean#L247	proof-e2e/evidence/AuditE2E.log.txt#L93	proof-e2e/evidence/AuditE2E.log.txt#L404
+Appendix F.8	CorePaper.prescribed	positive-core/WindowsCore.lean#L204	proof-e2e/evidence/AuditE2E.log.txt#L108	proof-e2e/evidence/AuditE2E.log.txt#L405
+Appendix F.8	CorePaper.first_window	positive-core/WindowsCore.lean#L258	proof-e2e/evidence/AuditE2E.log.txt#L120	proof-e2e/evidence/AuditE2E.log.txt#L406
+Appendix F.8	CorePaper.universal	positive-core/DesignCore.lean#L193	proof-e2e/evidence/AuditE2E.log.txt#L134	proof-e2e/evidence/AuditE2E.log.txt#L407
+Appendix F.8	CorePaper.power_fits	positive-core/DesignCore.lean#L284	proof-e2e/evidence/AuditE2E.log.txt#L163	proof-e2e/evidence/AuditE2E.log.txt#L408
+Proposition 8	CorePaper.exact_form	positive-core/EndpointCore.lean#L14	proof-e2e/evidence/AuditE2E.log.txt#L166	proof-e2e/evidence/AuditE2E.log.txt#L409
+Proposition 8	CorePaper.exact_pure	positive-core/EndpointCore.lean#L26	proof-e2e/evidence/AuditE2E.log.txt#L170	proof-e2e/evidence/AuditE2E.log.txt#L410
+Corollary 11	CorePaper.exact_approx	positive-core/EndpointCore.lean#L41	proof-e2e/evidence/AuditE2E.log.txt#L180	proof-e2e/evidence/AuditE2E.log.txt#L411
+Proposition 3	Paper.halfCube_constantLeakage	formal-full/Paper/HalfCubeFixedLeakage.lean#L113	proof-e2e/evidence/AuditE2E.log.txt#L195	proof-e2e/evidence/AuditE2E.log.txt#L412
+Proposition 4	Paper.proposition4_baselines	formal-full/Paper/Baselines.lean#L103	proof-e2e/evidence/AuditE2E.log.txt#L206	proof-e2e/evidence/AuditE2E.log.txt#L413
+Proposition 8	Paper.D_eq_zero_iff_independentResponse	formal-full/Paper/ExactBridge.lean#L145	proof-e2e/evidence/AuditE2E.log.txt#L228	proof-e2e/evidence/AuditE2E.log.txt#L414
+Corollary 11	Paper.D_eq_zero_iff_independentResponse_of_approxLDP	formal-full/Paper/ApproxPrivacy.lean#L96	proof-e2e/evidence/AuditE2E.log.txt#L230	proof-e2e/evidence/AuditE2E.log.txt#L415
+Proposition 6	Paper.gaussianMomentValue_adjacent_orders	formal-full/Paper/SharpParityTarget.lean#L8	proof-e2e/evidence/AuditE2E.log.txt#L233	proof-e2e/evidence/AuditE2E.log.txt#L416
+Theorem 2	Paper.gaussianMomentValue_positive_attained	formal-full/Paper/GaussianMomentTarget.lean#L107	proof-e2e/evidence/AuditE2E.log.txt#L236	proof-e2e/evidence/AuditE2E.log.txt#L417
+Theorem 2	Paper.saturation_risk_limit	formal-full/Paper/Saturation.lean#L34	proof-e2e/evidence/AuditE2E.log.txt#L238	proof-e2e/evidence/AuditE2E.log.txt#L418
+Simulation error	Preprint.simulation	proof-e2e/Simulation.lean#L16	proof-e2e/evidence/AuditE2E.log.txt#L419	proof-e2e/evidence/AuditE2E.log.txt#L421
+Simulation error	Preprint.signEmbedding	proof-e2e/Simulation.lean#L31	proof-e2e/evidence/AuditE2E.log.txt#L422	proof-e2e/evidence/AuditE2E.log.txt#L424
+Simulation error	Preprint.privateSum	proof-e2e/Simulation.lean#L66	proof-e2e/evidence/AuditE2E.log.txt#L425	proof-e2e/evidence/AuditE2E.log.txt#L428
+Simulation error	Preprint.recoveryFloor	proof-e2e/Simulation.lean#L82	proof-e2e/evidence/AuditE2E.log.txt#L429	proof-e2e/evidence/AuditE2E.log.txt#L433
+Two-bit example	Preprint.Two.optimalGain	proof-e2e/TwoBit.lean#L55	proof-e2e/evidence/AuditE2E.log.txt#L434	proof-e2e/evidence/AuditE2E.log.txt#L436
+Two-bit example	Preprint.Two.optimalInversion	proof-e2e/TwoBit.lean#L84	proof-e2e/evidence/AuditE2E.log.txt#L437	proof-e2e/evidence/AuditE2E.log.txt#L441
+Two-bit example	Preprint.Two.exactTV	proof-e2e/TwoBit.lean#L159	proof-e2e/evidence/AuditE2E.log.txt#L442	proof-e2e/evidence/AuditE2E.log.txt#L446
+Two-bit example	Preprint.Two.headline	proof-e2e/TwoBit.lean#L167	proof-e2e/evidence/AuditE2E.log.txt#L447	proof-e2e/evidence/AuditE2E.log.txt#L460
+Gaussian link	Preprint.Gaussian.odds	proof-e2e/GaussianLink.lean#L23	proof-e2e/evidence/AuditE2E.log.txt#L461	proof-e2e/evidence/AuditE2E.log.txt#L464
+Gaussian link	Preprint.Gaussian.root	proof-e2e/GaussianLink.lean#L61	proof-e2e/evidence/AuditE2E.log.txt#L465	proof-e2e/evidence/AuditE2E.log.txt#L467
+Gaussian link	Preprint.Gaussian.optimum	proof-e2e/GaussianLink.lean#L80	proof-e2e/evidence/AuditE2E.log.txt#L468	proof-e2e/evidence/AuditE2E.log.txt#L470
+Gaussian link	Preprint.Gaussian.tails_both	proof-e2e/GaussianLink.lean#L122	proof-e2e/evidence/AuditE2E.log.txt#L471	proof-e2e/evidence/AuditE2E.log.txt#L474
+Gaussian link	Preprint.Gaussian.rawSecond	proof-e2e/GaussianLink.lean#L128	proof-e2e/evidence/AuditE2E.log.txt#L475	proof-e2e/evidence/AuditE2E.log.txt#L479
+Product noise	Preprint.Lattice.mass	proof-e2e/CountableIID.lean#L15	proof-e2e/evidence/AuditE2E.log.txt#L480	proof-e2e/evidence/AuditE2E.log.txt#L481
+Product noise	Preprint.Lattice.oneMoment	proof-e2e/CountableIID.lean#L31	proof-e2e/evidence/AuditE2E.log.txt#L482	proof-e2e/evidence/AuditE2E.log.txt#L485
+Product noise	Preprint.Lattice.moments	proof-e2e/CountableIID.lean#L52	proof-e2e/evidence/AuditE2E.log.txt#L486	proof-e2e/evidence/AuditE2E.log.txt#L490
+Cube moments	Preprint.Lattice.boxMass	proof-e2e/IntegerCube.lean#L24	proof-e2e/evidence/AuditE2E.log.txt#L491	proof-e2e/evidence/AuditE2E.log.txt#L492
+Cube moments	Preprint.Lattice.boxSecond	proof-e2e/IntegerCube.lean#L39	proof-e2e/evidence/AuditE2E.log.txt#L493	proof-e2e/evidence/AuditE2E.log.txt#L495
+Cube moments	Preprint.Lattice.series	proof-e2e/IntegerCube.lean#L69	proof-e2e/evidence/AuditE2E.log.txt#L496	proof-e2e/evidence/AuditE2E.log.txt#L498
+Infinite distribution	Preprint.Lattice.mix	proof-e2e/LatticeLaw.lean#L9	proof-e2e/evidence/AuditE2E.log.txt#L499	proof-e2e/evidence/AuditE2E.log.txt#L503
+Infinite distribution	Preprint.Lattice.partition	proof-e2e/LatticeLaw.lean#L46	proof-e2e/evidence/AuditE2E.log.txt#L504	proof-e2e/evidence/AuditE2E.log.txt#L506
+Infinite distribution	Preprint.Lattice.normalized	proof-e2e/LatticeLaw.lean#L51	proof-e2e/evidence/AuditE2E.log.txt#L507	proof-e2e/evidence/AuditE2E.log.txt#L508
+Infinite distribution	Preprint.Lattice.centered	proof-e2e/LatticeLaw.lean#L82	proof-e2e/evidence/AuditE2E.log.txt#L509	proof-e2e/evidence/AuditE2E.log.txt#L511
+Infinite distribution	Preprint.Lattice.second	proof-e2e/LatticeLaw.lean#L63	proof-e2e/evidence/AuditE2E.log.txt#L512	proof-e2e/evidence/AuditE2E.log.txt#L515
+D.5	Preprint.Lattice.integerBaseline	proof-e2e/IntegerBaseline.lean#L67	proof-e2e/evidence/AuditE2E.log.txt#L516	proof-e2e/evidence/AuditE2E.log.txt#L531
+Infinite tail	Preprint.Lattice.upperTail	proof-e2e/LatticeBounds.lean#L66	proof-e2e/evidence/AuditE2E.log.txt#L532	proof-e2e/evidence/AuditE2E.log.txt#L535
+Infinite tail	Preprint.Lattice.certified	proof-e2e/LatticeBounds.lean#L93	proof-e2e/evidence/AuditE2E.log.txt#L536	proof-e2e/evidence/AuditE2E.log.txt#L539
+Table 2 integer column	Preprint.Lattice.row1	proof-e2e/IntegerTable.lean#L61	proof-e2e/evidence/AuditE2E.log.txt#L540	proof-e2e/evidence/AuditE2E.log.txt#L541
+Table 2 integer column	Preprint.Lattice.row2	proof-e2e/IntegerTable.lean#L64	proof-e2e/evidence/AuditE2E.log.txt#L542	proof-e2e/evidence/AuditE2E.log.txt#L543
+Table 2 integer column	Preprint.Lattice.row3	proof-e2e/IntegerTable.lean#L67	proof-e2e/evidence/AuditE2E.log.txt#L544	proof-e2e/evidence/AuditE2E.log.txt#L545
+Table 2 integer column	Preprint.Lattice.row4	proof-e2e/IntegerTable.lean#L70	proof-e2e/evidence/AuditE2E.log.txt#L546	proof-e2e/evidence/AuditE2E.log.txt#L547
+Table 2 integer column	Preprint.Lattice.row5	proof-e2e/IntegerTable.lean#L73	proof-e2e/evidence/AuditE2E.log.txt#L548	proof-e2e/evidence/AuditE2E.log.txt#L549
+Table 2 integer column	Preprint.Lattice.row6	proof-e2e/IntegerTable.lean#L76	proof-e2e/evidence/AuditE2E.log.txt#L550	proof-e2e/evidence/AuditE2E.log.txt#L551
+Intro	Preprint.independentExample	proof-e2e/Endpoints.lean#L10	proof-e2e/evidence/AuditE2E.log.txt#L552	proof-e2e/evidence/AuditE2E.log.txt#L557
+Intro	Preprint.finiteComparison	proof-e2e/Endpoints.lean#L39	proof-e2e/evidence/AuditE2E.log.txt#L558	proof-e2e/evidence/AuditE2E.log.txt#L569
+Theorem 1 in sign sums	Preprint.Signed.leakage_eq	proof-e2e/SignedRates.lean#L49	proof-e2e/evidence/AuditE2E.log.txt#L570	proof-e2e/evidence/AuditE2E.log.txt#L571
+Theorem 1 in sign sums	Preprint.Signed.coord_eq	proof-e2e/SignedRates.lean#L81	proof-e2e/evidence/AuditE2E.log.txt#L572	proof-e2e/evidence/AuditE2E.log.txt#L573
+Theorem 1 in sign sums	Preprint.Signed.joint_eq	proof-e2e/SignedRates.lean#L76	proof-e2e/evidence/AuditE2E.log.txt#L574	proof-e2e/evidence/AuditE2E.log.txt#L575
+Theorem 1 in sign sums	Preprint.Signed.minimax	proof-e2e/SignedRates.lean#L93	proof-e2e/evidence/AuditE2E.log.txt#L576	proof-e2e/evidence/AuditE2E.log.txt#L598
+F.9 single block	Preprint.Triple.covariance	proof-e2e/Triples.lean#L16	proof-e2e/evidence/AuditE2E.log.txt#L599	proof-e2e/evidence/AuditE2E.log.txt#L604
+F.9 single block	Preprint.Triple.kernel	proof-e2e/Triples.lean#L23	proof-e2e/evidence/AuditE2E.log.txt#L605	proof-e2e/evidence/AuditE2E.log.txt#L617
+F.9 single block	Preprint.Triple.formula	proof-e2e/Triples.lean#L41	proof-e2e/evidence/AuditE2E.log.txt#L618	proof-e2e/evidence/AuditE2E.log.txt#L620
+F.9 single block	Preprint.Triple.gain	proof-e2e/Triples.lean#L48	proof-e2e/evidence/AuditE2E.log.txt#L621	proof-e2e/evidence/AuditE2E.log.txt#L622
+F.9 single block	Preprint.Triple.marginal	proof-e2e/Triples.lean#L58	proof-e2e/evidence/AuditE2E.log.txt#L623	proof-e2e/evidence/AuditE2E.log.txt#L625
+F.9 postprocessing	Preprint.Triple.postPrivate	proof-e2e/BlockChannel.lean#L55	proof-e2e/evidence/AuditE2E.log.txt#L626	proof-e2e/evidence/AuditE2E.log.txt#L628
+F.9 postprocessing	Preprint.Triple.postGain	proof-e2e/BlockChannel.lean#L63	proof-e2e/evidence/AuditE2E.log.txt#L629	proof-e2e/evidence/AuditE2E.log.txt#L631
+F.9 postprocessing	Preprint.Triple.productLaw	proof-e2e/BlockChannel.lean#L75	proof-e2e/evidence/AuditE2E.log.txt#L632	proof-e2e/evidence/AuditE2E.log.txt#L634
+F.9 face condition	Preprint.Triple.sparseFaces	proof-e2e/SparseFaces.lean#L53	proof-e2e/evidence/AuditE2E.log.txt#L635	proof-e2e/evidence/AuditE2E.log.txt#L636
+F.9 fourth moment	Preprint.Triple.fourthBound	proof-e2e/SparseMoments.lean#L69	proof-e2e/evidence/AuditE2E.log.txt#L637	proof-e2e/evidence/AuditE2E.log.txt#L639
+F.9 fourth moment	Preprint.Triple.conditions	proof-e2e/SparseMoments.lean#L92	proof-e2e/evidence/AuditE2E.log.txt#L640	proof-e2e/evidence/AuditE2E.log.txt#L643
+F.9 density and risk	Preprint.Triple.sparseSupport	proof-e2e/SparseSupport.lean#L19	proof-e2e/evidence/AuditE2E.log.txt#L644	proof-e2e/evidence/AuditE2E.log.txt#L648
+F.9 density and risk	Preprint.Triple.risk	proof-e2e/SparseSupport.lean#L72	proof-e2e/evidence/AuditE2E.log.txt#L649	proof-e2e/evidence/AuditE2E.log.txt#L654
+D.1 corrected rounding	D1Review.displayed_range	proof-e2e/D1.lean#L64	proof-e2e/evidence/AuditE2E.log.txt#L655	proof-e2e/evidence/AuditE2E.log.txt#L658
+D.1 corrected rounding	Paper.table1Threshold129Budget1_below_exact_display_lower	formal-full/Paper/Table1AccuracyThreshold129Budget1Sample1000.lean#L66	proof-e2e/evidence/AuditE2E.log.txt#L659	proof-e2e/evidence/AuditE2E.log.txt#L664
+D.5 polynomial recurrence	Preprint.Lattice.initial	proof-e2e/LatticeRecurrence.lean#L10	proof-e2e/evidence/AuditE2E.log.txt#L665	proof-e2e/evidence/AuditE2E.log.txt#L666
+D.5 polynomial recurrence	Preprint.Lattice.derivativeA	proof-e2e/LatticeRecurrence.lean#L16	proof-e2e/evidence/AuditE2E.log.txt#L667	proof-e2e/evidence/AuditE2E.log.txt#L669
+D.5 polynomial recurrence	Preprint.Lattice.recurrence	proof-e2e/LatticeRecurrence.lean#L56	proof-e2e/evidence/AuditE2E.log.txt#L670	proof-e2e/evidence/AuditE2E.log.txt#L673
+D.5 polynomial recurrence	Preprint.Lattice.contribution	proof-e2e/LatticeRecurrence.lean#L67	proof-e2e/evidence/AuditE2E.log.txt#L674	proof-e2e/evidence/AuditE2E.log.txt#L678
+Table 2, six columns	Preprint.Comparison.row1	proof-e2e/TableComparison.lean#L31	proof-e2e/evidence/AuditE2E.log.txt#L679	proof-e2e/evidence/AuditE2E.log.txt#L680
+Table 2, six columns	Preprint.Comparison.row2	proof-e2e/TableComparison.lean#L41	proof-e2e/evidence/AuditE2E.log.txt#L681	proof-e2e/evidence/AuditE2E.log.txt#L682
+Table 2, six columns	Preprint.Comparison.row3	proof-e2e/TableComparison.lean#L51	proof-e2e/evidence/AuditE2E.log.txt#L683	proof-e2e/evidence/AuditE2E.log.txt#L684
+Table 2, six columns	Preprint.Comparison.row4	proof-e2e/TableComparison.lean#L61	proof-e2e/evidence/AuditE2E.log.txt#L685	proof-e2e/evidence/AuditE2E.log.txt#L686
+Table 2, six columns	Preprint.Comparison.row5	proof-e2e/TableComparison.lean#L71	proof-e2e/evidence/AuditE2E.log.txt#L687	proof-e2e/evidence/AuditE2E.log.txt#L688
+Table 2, six columns	Preprint.Comparison.row6	proof-e2e/TableComparison.lean#L81	proof-e2e/evidence/AuditE2E.log.txt#L689	proof-e2e/evidence/AuditE2E.log.txt#L690
+F.9 largest eigenvalue	Preprint.Triple.entry	proof-e2e/SparseSpectrum.lean#L26	proof-e2e/evidence/AuditE2E.log.txt#L691	proof-e2e/evidence/AuditE2E.log.txt#L694
+F.9 largest eigenvalue	Preprint.Triple.alternatives	proof-e2e/SparseSpectrum.lean#L61	proof-e2e/evidence/AuditE2E.log.txt#L695	proof-e2e/evidence/AuditE2E.log.txt#L697
+F.9 largest eigenvalue	Preprint.Triple.largest	proof-e2e/SparseSpectrum.lean#L86	proof-e2e/evidence/AuditE2E.log.txt#L698	proof-e2e/evidence/AuditE2E.log.txt#L700

@@ -1,0 +1,2 @@
+'CorePaper.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePaper.first_window' depends on axioms: [propext, Classical.choice, Quot.sound]

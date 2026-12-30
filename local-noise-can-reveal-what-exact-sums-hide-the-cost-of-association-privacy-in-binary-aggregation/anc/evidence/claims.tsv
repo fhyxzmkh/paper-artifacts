@@ -1,0 +1,27 @@
+Paper	Declaration	Source	SignatureLine	AxiomLine
+Theorem 1	CorePaper.uniform_rates	RatesCore.lean#L11	1	393
+Theorem 2	CorePaper.joint_lower	SharpCore.lean#L52	22	394
+Theorem 2	CorePaper.coordinate_lower	SharpCore.lean#L70	29	395
+Theorem 2	CorePaper.common_mask	SharpCore.lean#L130	34	396
+Theorem 2	CorePaper.paired	SharpCore.lean#L195	37	397
+Theorem 2	CorePaper.no_leading_cost	SharpCore.lean#L217	43	398
+Theorem 2	CorePaper.old_output	SharpCore.lean#L229	53	399
+Theorem 10	CorePaper.cubic	EdgeCore.lean#L12	56	400
+Theorem 10	CorePaper.gap	EdgeCore.lean#L35	67	401
+Theorem 10	CorePaper.strict_edge	EdgeCore.lean#L55	72	402
+Theorem 9	CorePaper.cubic_required	EdgeCore.lean#L83	79	403
+Theorem 9	CorePaper.large_inner_product	EdgeCore.lean#L247	93	404
+Appendix F.8	CorePaper.prescribed	WindowsCore.lean#L204	108	405
+Appendix F.8	CorePaper.first_window	WindowsCore.lean#L258	120	406
+Appendix F.8	CorePaper.universal	DesignCore.lean#L193	134	407
+Appendix F.8	CorePaper.power_fits	DesignCore.lean#L284	163	408
+Proposition 8	CorePaper.exact_form	EndpointCore.lean#L14	166	409
+Proposition 8	CorePaper.exact_pure	EndpointCore.lean#L26	170	410
+Corollary 11	CorePaper.exact_approx	EndpointCore.lean#L41	180	411
+Proposition 3	Paper.halfCube_constantLeakage	../formal-full/Paper/HalfCubeFixedLeakage.lean#L113	195	412
+Proposition 4	Paper.proposition4_baselines	../formal-full/Paper/Baselines.lean#L103	206	413
+Proposition 8	Paper.D_eq_zero_iff_independentResponse	../formal-full/Paper/ExactBridge.lean#L145	228	414
+Corollary 11	Paper.D_eq_zero_iff_independentResponse_of_approxLDP	../formal-full/Paper/ApproxPrivacy.lean#L96	230	415
+Proposition 6	Paper.gaussianMomentValue_adjacent_orders	../formal-full/Paper/SharpParityTarget.lean#L8	233	416
+Theorem 2	Paper.gaussianMomentValue_positive_attained	../formal-full/Paper/GaussianMomentTarget.lean#L107	236	417
+Theorem 2	Paper.saturation_risk_limit	../formal-full/Paper/Saturation.lean#L34	238	418

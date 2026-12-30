@@ -1,0 +1,39 @@
+Matches manifest: 901 files
+check.py
+All three appendix tables checked, including outward rounding of the closed-form witnesses.
+All six Table 2 comparisons checked, including integer noise, both lower bounds and exhaustive threshold intervals.
+two_bit.py
+R, correlated gain, product gain, rho, two-population TV
+9/4 5/21 1/5 80/441 40/441
+4 3/7 1/3 12/49 6/49
+9 2/3 1/2 2/9 1/9
+16 15/19 3/5 60/361 30/361
+100 99/103 9/11 396/10609 198/10609
+baselines/additive.py
+4 256 65536 MSE x 1000 21.077791849772137 upper 21.078
+4 512 262144 MSE x 1000 20.955483118693035 upper 20.956
+4 1024 1048576 MSE x 1000 20.89438835779826 upper 20.895
+1 256 1048576 MSE x 1000 21.078089872996014 upper 21.079
+2 256 1048576 MSE x 1000 5.2695075670878095 upper 5.27
+4 256 1048576 MSE x 1000 1.3173619906107585 upper 1.318
+baselines/table1_check.py
+17 1 3 0.5071900764427697
+129 1 5 0.50274560012472
+Table 1 1 1.821 52.3 1.583 50.7 1.618 50.0
+17 2 5 0.5295699310450825
+129 2 9 0.5097604619600121
+Table 1 2 0.668 57.3 0.399 50.4 0.404 50.0
+17 4 7 0.5070488431812972
+129 4 19 0.5195304916007364
+Table 1 4 0.415 64.0 0.105 50.1 0.109 50.0
+Table 1 and D.1 rounded values match.
+baselines/audit.py
+T=3 eps=4 n=2: exact TV between the two populations 0.2323, block test gives 0.2323
+T=3 eps=4 n=4: exact TV between the two populations 0.2853, block test gives 0.2853
+T=3 eps=4 n=8: exact TV between the two populations 0.3153, block test gives 0.3153
+T=3 eps=4 n=16: exact TV between the two populations 0.3294, block test gives 0.3294
+Proposition 4: max of 2n*TV/delta 0.00363, max of delta(eps)/delta0 9.17e-05 (both must be <= 1)
+mask T=256 eps=4: distinct-sign moments equal mu^j exactly for j<=8 and not for j=9; ratio/e^eps=0.999600
+mask T=256 eps=1: distinct-sign moments equal mu^j exactly for j<=6 and not for j=7; ratio/e^eps=0.999599
+triples.py
+All 64 input-output pairs, covariance inverse, mean, normalization, and face mixture checked.

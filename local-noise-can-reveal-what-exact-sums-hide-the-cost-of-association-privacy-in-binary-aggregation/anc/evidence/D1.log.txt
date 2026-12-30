@@ -1,0 +1,4 @@
+'D1Review.all_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Review.displayed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.table1Threshold129Budget1_below_exact_display_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.table1_threshold_loss_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

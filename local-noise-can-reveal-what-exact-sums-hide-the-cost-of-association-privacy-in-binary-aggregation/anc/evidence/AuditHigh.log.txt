@@ -1,0 +1,201 @@
+High.high_lower {ε γ : ℝ} {t N : ℕ → ℕ} {p : (j : ℕ) → Paper.Channel (t j)} {k : ℕ} (he : 0 < ε) (hg : 0 < γ)
+  (hg' : γ ≤ 1) (hk : 0 < k) (ht : ∀ (j : ℕ), 0 < t j) (hn : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (ht' : Filter.Tendsto t Filter.atTop Filter.atTop) (hp : ∀ (j : ℕ), Paper.PureLDP (p j) ε)
+  (hc : ∀ (j : ℕ), ∃ m, Paper.Calibrated (p j) m) (hf : ∀ᶠ (j : ℕ) in Filter.atTop, Sprint.Faces (p j) γ)
+  (hs : Spectral.S p) (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0))
+  (hD : Paper.StaticOrderTarget k N fun j => Paper.D (p j) (N j)) :
+  ↑(1 / (4 * Paper.gaussianMomentValue ε k ^ 2)) ≤
+    Filter.liminf (fun j => ↑(↑(N j) / ↑(t j) * Paper.jointRisk (N j) (p j))) Filter.atTop
+High.high_upper {ε : ℝ} {t N : ℕ → ℕ} {k : ℕ} (he : 0 < ε) (hk : 0 < k) (hpos : ∀ (j : ℕ), 0 < N j ∧ 0 < t j)
+  (hn : Filter.Tendsto N Filter.atTop Filter.atTop) (ht : Filter.Tendsto t Filter.atTop Filter.atTop)
+  (hr : Filter.Tendsto (Paper.aspectRatio N t) Filter.atTop (nhds 0)) :
+  ∃ q,
+    (∀ (j : ℕ),
+        Paper.PureLDP (q j).channel ε ∧
+          (∃ m, Paper.Calibrated (q j).channel m) ∧
+            Sprint.Faces (q j).channel 1 ∧ Sprint.fourth (q j).channel ≤ 3 * ↑(t j) ^ 2) ∧
+      (Spectral.S fun j => (q j).channel) ∧
+        (Paper.StaticOrderTarget k N fun j => Paper.D (q j).channel (N j)) ∧
+          (Paper.FeedbackOrderTarget k N fun j => Paper.Dfb (q j) (N j)) ∧
+            Filter.Tendsto (fun j => ↑(N j) / ↑(t j) * Paper.jointRisk (N j) (q j).channel) Filter.atTop
+              (nhds (1 / (4 * Paper.gaussianMomentValue ε k ^ 2)))
+def Sprint.Faces : {T : ℕ} → Paper.Channel T → ℝ → Prop :=
+fun {T} Q γ =>
+  ∃ I _inst π free fixed,
+    (∀ (i : I), 0 ≤ π i) ∧
+      ∑ i, π i = 1 ∧
+        (∀ (y : Paper.Row T), Paper.uniformAverage Q y = ∑ i, π i * Sprint.faceMass (free i) (fixed i) y) ∧
+          ∀ (j : Fin T), γ ≤ ∑ i, if j ∈ free i then π i else 0
+def Spectral.S : {t : ℕ → ℕ} → ((j : ℕ) → Paper.Channel (t j)) → Prop :=
+fun {t} P =>
+  ∀ (η : ℝ), 0 < η → ∀ᶠ (K : ℝ) in Filter.atTop, ∀ᶠ (j : ℕ) in Filter.atTop, Spectral.tail (P j) K / ↑(t j) ≤ η
+def Paper.aspectRatio : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℝ :=
+fun n T l => ↑(T l) / ↑(n l)
+def Paper.StaticOrderTarget : ℕ → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun k n d => k = 1 ∨ 2 ≤ k ∧ d =o[Filter.atTop] fun l => ↑(n l) ^ (1 - ↑k / 2)
+def Paper.Calibrated : {T : ℕ} → Paper.Channel T → (Fin T → ℝ) → Prop :=
+fun {T} Q μ =>
+  ∀ (t : Fin T), 0 < μ t ∧ ∀ (x : Paper.Row T), ∑ y, Q.weight x y * Paper.sign (y t) = μ t * Paper.sign (x t)
+def Paper.jointRisk : {T : ℕ} → ℕ → Paper.Channel T → ℝ :=
+fun {T} n Q => ⨅ d, ⨆ t, ⨆ x, Paper.loss Q x t (d t)
+'High.high_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'High.high_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+High.Jimage: [propext, Classical.choice, Quot.sound]
+High.action_unit: [propext, Classical.choice, Quot.sound]
+High.avg: [propext, Classical.choice, Quot.sound]
+High.budget_true: [propext, Classical.choice, Quot.sound]
+High.build_tilt: [propext, Classical.choice, Quot.sound]
+High.close_scale: [propext, Classical.choice, Quot.sound]
+High.construct: [propext, Classical.choice, Quot.sound]
+High.cov_pair: [propext, Classical.choice, Quot.sound]
+High.cov_score: [propext, Classical.choice, Quot.sound]
+High.delta_le: [propext, Classical.choice, Quot.sound]
+High.enlarge: [propext, Classical.choice, Quot.sound]
+High.err_image: [propext, Classical.choice, Quot.sound]
+High.eventual_candidate: [propext, Classical.choice, Quot.sound]
+High.first_score: [propext, Classical.choice, Quot.sound]
+High.frequent: [propext, Classical.choice, Quot.sound]
+High.high_lower: [propext, Classical.choice, Quot.sound]
+High.high_upper: [propext, Classical.choice, Quot.sound]
+High.image_pushed: [propext, Classical.choice, Quot.sound]
+High.inner_image: [propext, Classical.choice, Quot.sound]
+High.largeZ: [propext, Classical.choice, Quot.sound]
+High.level_bound: [propext, Classical.choice, Quot.sound]
+High.level_one: [propext, Classical.choice, Quot.sound]
+High.make_model: [propext, Classical.choice, Quot.sound]
+High.move_eq: [propext, Classical.choice, Quot.sound]
+High.move_le: [propext, Classical.choice, Quot.sound]
+High.nn_norm: [propext, Classical.choice, Quot.sound]
+High.norm_filter: [propext, Classical.choice, Quot.sound]
+High.norm_unit: [propext, Classical.choice, Quot.sound]
+High.omega_bounds: [propext, Classical.choice, Quot.sound]
+High.pos_case: [propext, Classical.choice, Quot.sound]
+High.positive_design: [propext, Classical.choice, Quot.sound]
+High.post_eq: [propext, Classical.choice, Quot.sound]
+High.post_le: [propext, Classical.choice, Quot.sound]
+High.post_moment: [propext, Classical.choice, Quot.sound]
+High.proxy_center: [propext, Classical.choice, Quot.sound]
+High.proxy_pair: [propext, Classical.choice, Quot.sound]
+High.proxy_quad: [propext, Classical.choice, Quot.sound]
+High.proxy_sup: [propext, Classical.choice, Quot.sound]
+High.pure_max: [propext, Classical.choice, Quot.sound]
+High.realize: [propext, Classical.choice, Quot.sound]
+High.ridge: [propext, Classical.choice, Quot.sound]
+High.rsmall: [propext, Classical.choice, Quot.sound]
+High.score_bound: [propext, Classical.choice, Quot.sound]
+High.sign_center: [propext, Classical.choice, Quot.sound]
+High.signal_le: [propext, Classical.choice, Quot.sound]
+High.signed_law: [propext, Classical.choice, Quot.sound]
+High.some_slack: [propext, Classical.choice, Quot.sound]
+High.split_levels: [propext, Classical.choice, Quot.sound]
+High.steady: [propext, Classical.choice, Quot.sound]
+High.total: [propext, Classical.choice, Quot.sound]
+High.variance: [propext, Classical.choice, Quot.sound]
+High.zero_case: [propext, Classical.choice, Quot.sound]
+High.zero_design: [propext, Classical.choice, Quot.sound]
+High.Allowed.hc: [propext, Classical.choice, Quot.sound]
+High.Allowed.hf: [propext, Classical.choice, Quot.sound]
+High.Allowed.hg: [propext, Classical.choice, Quot.sound]
+High.Allowed.hk: [propext, Classical.choice, Quot.sound]
+High.Allowed.hn: [propext, Classical.choice, Quot.sound]
+High.Allowed.ho: [propext, Classical.choice, Quot.sound]
+High.Allowed.hp: [propext, Classical.choice, Quot.sound]
+High.Allowed.hr: [propext, Classical.choice, Quot.sound]
+High.Allowed.ht: [propext, Classical.choice, Quot.sound]
+High.Allowed.hu: [propext, Classical.choice, Quot.sound]
+High.Design.budget: [propext, Classical.choice, Quot.sound]
+High.Design.cen: [propext, Classical.choice, Quot.sound]
+High.Design.center: [propext, Classical.choice, Quot.sound]
+High.Design.first: [propext, Classical.choice, Quot.sound]
+High.Design.moment: [propext, Classical.choice, Quot.sound]
+High.Design.op: [propext, Classical.choice, Quot.sound]
+High.Design.quad: [propext, Classical.choice, Quot.sound]
+High.Design.sup: [propext, Classical.choice, Quot.sound]
+High.Design.var: [propext, Classical.choice, Quot.sound]
+High.Slack.close: [propext, Classical.choice, Quot.sound]
+High.Slack.info: [propext, Classical.choice, Quot.sound]
+High.Slack.mean: [propext, Classical.choice, Quot.sound]
+High.Slack.pos: [propext, Classical.choice, Quot.sound]
+High.Slack.sig: [propext, Classical.choice, Quot.sound]
+High.Slack.small: [propext, Classical.choice, Quot.sound]
+High.build_tilt._simp_1_1: [propext, Quot.sound]
+High.close_scale._simp_1_2: [propext]
+High.close_scale._simp_1_3: [propext]
+High.close_scale._simp_1_4: [propext]
+High.close_scale._simp_1_5: [propext]
+High.close_scale._simp_1_6: [propext]
+High.close_scale._simp_1_7: [propext, Classical.choice, Quot.sound]
+High.close_scale._simp_1_8: [propext]
+High.coeff.eq_1: [propext, Classical.choice, Quot.sound]
+High.construct._simp_1_1: [propext]
+High.construct._simp_1_2: [propext]
+High.construct._simp_1_3: [propext]
+High.construct._simp_1_4: [propext]
+High.construct._simp_1_5: [propext]
+High.construct._simp_1_6: [propext, Classical.choice, Quot.sound]
+High.construct._simp_1_7: [propext]
+High.delta_le._simp_1_1: [propext, Quot.sound]
+High.err.eq_1: [propext, Classical.choice, Quot.sound]
+High.image_pushed._simp_1_3: [propext, Classical.choice, Quot.sound]
+High.little.eq_1: [propext, Classical.choice, Quot.sound]
+High.make_model._simp_1_1: [propext, Quot.sound]
+High.omegaN._proof_1: [propext]
+High.omegaN.eq_1: [propext, Classical.choice, Quot.sound]
+High.post.eq_1: [propext, Classical.choice, Quot.sound]
+High.post_moment._simp_1_1: [propext, Classical.choice, Quot.sound]
+High.post_moment._simp_1_2: [propext, Quot.sound]
+High.post_moment._simp_1_3: [propext]
+High.post_moment._simp_1_4: [propext]
+High.post_moment._simp_1_5: [propext]
+High.post_moment._simp_1_6: [propext]
+High.post_moment._simp_1_7: [propext]
+High.post_moment._simp_1_8: [propext, Classical.choice, Quot.sound]
+High.post_moment._simp_1_9: [propext]
+High.proxy.eq_1: [propext, Classical.choice, Quot.sound]
+High.proxy_center._simp_1_2: []
+High.proxy_center._simp_1_3: []
+High.proxy_center._simp_1_4: [propext, Classical.choice, Quot.sound]
+High.proxy_center._simp_1_5: [propext, Quot.sound]
+High.proxy_quad._simp_1_1: [propext]
+High.proxy_quad._simp_1_2: [propext]
+High.proxy_quad._simp_1_3: [propext]
+High.proxy_quad._simp_1_4: [propext]
+High.proxy_quad._simp_1_5: [propext]
+High.proxy_quad._simp_1_6: [propext, Classical.choice, Quot.sound]
+High.proxy_quad._simp_1_7: [propext]
+High.proxy_sup._simp_1_2: [propext]
+High.proxy_sup._simp_1_3: [propext]
+High.proxy_sup._simp_1_4: [propext]
+High.proxy_sup._simp_1_5: [propext]
+High.proxy_sup._simp_1_6: [propext]
+High.proxy_sup._simp_1_7: [propext, Classical.choice, Quot.sound]
+High.proxy_sup._simp_1_8: [propext]
+High.pushed.eq_1: [propext, Classical.choice, Quot.sound]
+High.remainder._proof_1: [propext]
+High.remainder.eq_1: [propext, Classical.choice, Quot.sound]
+High.sign_center._simp_1_1: [propext, Classical.choice, Quot.sound]
+High.sign_center._simp_1_2: [propext, Quot.sound]
+High.signal_le._simp_1_2: [propext]
+High.signal_le._simp_1_3: [propext]
+High.signal_le._simp_1_4: [propext]
+High.signal_le._simp_1_5: [propext]
+High.signal_le._simp_1_6: [propext]
+High.signal_le._simp_1_7: [propext, Classical.choice, Quot.sound]
+High.signal_le._simp_1_8: [propext]
+High.split_levels._proof_1_2: [propext, Classical.choice, Quot.sound]
+High.stepScale.eq_1: [propext, Classical.choice, Quot.sound]
+High.truncate.eq_1: [propext, Classical.choice, Quot.sound]
+High.variance._simp_1_1: [propext]
+High.variance._simp_1_2: [propext]
+High.variance._simp_1_3: [propext]
+High.variance._simp_1_4: [propext]
+High.variance._simp_1_5: [propext]
+High.variance._simp_1_6: [propext, Classical.choice, Quot.sound]
+High.variance._simp_1_7: [propext]
+High.zero_design._simp_1_2: [propext]
+High.Design.budget._simp_1_1: [propext, Quot.sound]
+High.Design.budget._simp_1_2: []
+Spectral.Ridge.mass.eq_1: [propext, Classical.choice, Quot.sound]
+Spectral.Ridge.FilterMap.loss.eq_1: [propext, Classical.choice, Quot.sound]
+Spectral.Ridge.FilterMap.movement.eq_1: [propext, Classical.choice, Quot.sound]
+Checked 158 theorem axiom lists and 194 declarations.
