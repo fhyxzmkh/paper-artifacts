@@ -1,0 +1,91 @@
+python -B run.py
+--- votes ---
+All eight rounded triples satisfy both nomination rules and the joint-error identity.
+Product vote identities: 64 and bounded-gap witnesses: 12
+Conditional honest means agree for 54 labeled urn views.
+--- rounds ---
+Ordered histories 2025 joint masses 2852
+Ex ante independent marks and sequential reference agree exactly.
+Uniform conditional winner, oracle final list loss 1957/442368
+TV after budget correction 5625972013/43486543872 <= overflow 621/4096
+Bad candidate sets among 63: 0
+Bad candidate sets among 63: 15
+Bad candidate sets among 63: 16
+All checks passed. These checks do not certify the asymptotic theorem.
+--- partition ---
+Partially erased parallel-edge patterns: 3840
+Deferred vs ex ante: exact equality on 792 colorings from 4096 flag vectors
+Wrong rule (erase all edges of a reserve user), TV: 80017171/226492416
+Conditioning on a reserve user, P(flag1 and flag2) vs product: 4/37 256/1369
+Adaptive light overload, P(D>=1), P(D>=3), E[D]: 0.481925924 0.24607024 1.429810516
+Global-rank tail domination checked for 27 thresholds, later tails zero
+Nested prior, adaptive skip: 3240 joint atoms, 810 reference histories
+Reverse KL direct / chain / energy: 0.077957414051 0.077957414051 1.552868352237
+All checks passed. These tests are not a proof of the asymptotic theorem.
+--- ordering ---
+heterogeneous independent tables 8 visible keys 108 repeated views 148
+light mass, TV, overflow 1/2 3811413091/20977616439 50179/205379
+auxiliary, reordered, corrected risks 0.40738901 0.37398822 0.31037985
+public histogram tables 6 visible keys 136 repeated views 56
+light mass, TV, overflow 1/2 42256/281961 50179/205379
+auxiliary, reordered, corrected risks 0.42142421 0.39096267 0.33532124
+PASS
+--- allocation ---
+Calendars: 2046 rounded schedules: 36828 exact DP comparisons: 756
+Largest observed schedule / DP surrogate cost: 2.03793
+Two-slot surrogate optimum PH / HP at L=3. n is log2 padded R.
+12 1.181818
+24 1.307692
+48 1.470588
+96 1.857585
+192 2.211886
+384 2.656311
+768 3.60968
+Minimum KL lower bound / L: 0.01725679
+All finite checks passed. No claim about actual sample sizes.
+--- mixed ---
+calendar (0, 1) joint atoms 1008 posterior histories 258 reverse KL 0.0280377047
+calendar (1, 0) joint atoms 810 posterior histories 168 reverse KL 0.0269337201
+Both orders passed. All pre-drawn mask masses and posterior identities checked exactly.
+All finite checks passed. No asymptotic claim is certified here.
+
+python -B endpoint.py
+RR after deterministic maps on all three bits: {'averages': 10998, 'binary': 128, 'ternary': 1094}
+Subsets by branch: {'exact': 5265, 'saturated': 13232, 'clipped': 7165}
+Five exact counterexamples to a zero-slack heavy-label test, down to weight 1e-100.
+Adaptive roster check: 540 joint atoms, 180 uniform posteriors.
+Direct and chain reverse KL: 0.04484232692594591 0.04484232692594591
+
+python -B envelope.py
+Full-record finite channels 162 tests 12312 {'common': 8713, 'residual': 3599}
+Masks 128 atoms 480 reference histories 160
+Transcript TV after global fallback 3346752041/24706290000 <= overflow 264168/823543
+Wrong conditioning: pair probability 4/179 != product 1156/32041
+Pass. No asymptotic statement is certified by these examples.
+
+python -B balance.py
+Preselected meshes: 10. Feasibility cases: 2820 Rounded: 2385 Full DP: 650
+Rational nested-subset transitions: 2160
+Exact cap margins: 600 at b=d1: 180
+Passed. Bounds on continuous channels and histories require the proof.
+
+python -B window.py
+Exact grid DP exponent checks: 65
+Integer-rounded optima on the original mesh: 6 of 65
+DP is limited to block merges and a possible final screen.
+Lower schedule transitions checked: 540
+Hybrid integer cost bounds checked: 8592
+Cap checks: 70
+Two-batch exponents for a = 1/12, 1/4, 1/3, 1/2: 13/12 5/4 4/3 4/3
+No finite experiment certifies the minimax theorem.
+
+python -B hidden.py
+{'pair route': 9042, 'screened': 2987, 'finished early': 2947} 14976 schedules
+max normalized proxy cost (omits protocol constants) 10.116885475279
+
+python -B screening.py
+Signed-sum and rank checks 2592
+Rounded stage schedules (log-domain for extreme inputs) 270
+Adaptive second moments 256
+All checks passed. These are finite identities, not a proof or a user count.
+

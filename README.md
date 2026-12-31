@@ -2,6 +2,16 @@
 
 ## Papers · 论文目录
 
+### [Collusion Raises the Round Complexity of Locally Private Selection](./collusion-raises-the-round-complexity-of-locally-private-selection/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-31
+
+A server can ask each user one private question and must keep the best candidate in a shortlist of two. How many times must it adapt the questions if some users coordinate their replies? At a critical level of collusion, even a server that keeps every assignment private needs more rounds to stay within a linear budget.
+
+**Keywords · 关键词** local differential privacy, collusion, robust selection, round complexity, sample complexity.
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/collusion-round-complexity/) · [PDF](https://fhyxzmkh.github.io/preprints/collusion-round-complexity/collusion-round-complexity-v1.pdf) · [Lean 4](./collusion-raises-the-round-complexity-of-locally-private-selection/anc/lean/) · [Finite checks / 有限核验](./collusion-raises-the-round-complexity-of-locally-private-selection/anc/checks/) · [BibTeX](https://fhyxzmkh.github.io/preprints/collusion-round-complexity/collusion-round-complexity.bib)
+
 ### [Adaptive Linear Measurements for Gaussian Mean Estimation under Selective Reporting](./adaptive-linear-measurements-for-gaussian-mean-estimation-under-selective-reporting/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-31
