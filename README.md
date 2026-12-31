@@ -6,11 +6,19 @@
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-31
 
+When reporting depends on the observed value, even an accurate average can be biased. We ask whether a larger pool of reports can compensate for a limited number of linear measurements. Fixed designs cannot improve on the leading cost of individual reads. Feedback helps by locating extreme observations or choosing how to weight groups of reports.
+
+**Keywords · 关键词** Gaussian mean estimation, selective reporting, missing not at random (MNAR), adaptive sensing, linear measurements, minimax risk.
+
 [Paper / 论文](https://fhyxzmkh.github.io/preprints/selective-reporting/) · [PDF](https://fhyxzmkh.github.io/preprints/selective-reporting/selective-reporting-v1.pdf) · [Lean 4](./adaptive-linear-measurements-for-gaussian-mean-estimation-under-selective-reporting/anc/lean/) · [Numerical checks / 数值核验](./adaptive-linear-measurements-for-gaussian-mean-estimation-under-selective-reporting/anc/computations/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/selective-reporting/selective-reporting.bib)
 
 ### [Local Noise Can Reveal What Exact Sums Hide: The Cost of Association Privacy in Binary Aggregation](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-30
+
+Two datasets can have exactly the same counts for each attribute and very different numbers of people who have both attributes. We show how sums of locally randomized reports can reveal this difference. We quantify the cost of limiting that leakage and identify when allowing a small amount of leakage leads to much more accurate estimates.
+
+**Keywords · 关键词** association privacy, local differential privacy (LDP), secure aggregation, randomized response, binary attributes, minimax risk.
 
 [Paper / 论文](https://fhyxzmkh.github.io/preprints/association-privacy/) · [PDF](https://fhyxzmkh.github.io/preprints/association-privacy/association-privacy-v1.pdf) · [Lean 4](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/anc/proof-e2e/) · [Numerical checks / 数值核验](./local-noise-can-reveal-what-exact-sums-hide-the-cost-of-association-privacy-in-binary-aggregation/anc/computations/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/association-privacy/association-privacy.bib)
 
@@ -18,7 +26,12 @@ Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 20
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-29
 
+The polar factor gives an optimal update direction under a spectral-norm constraint. We study how much of the optimal objective value a decision can retain from a limited number of scalar measurements. For large matrices with a quarter-circle singular value law, one round of feedback beats every fixed design. Attaining the best low-budget constant requires a growing number of batches.
+
+**Keywords · 关键词** matrix polar decomposition, adaptive linear queries, matrix sketching, nuclear norm, rank-one measurements, Muon optimizer.
+
 [Paper / 论文](https://fhyxzmkh.github.io/preprints/polar-query/) · [PDF](https://fhyxzmkh.github.io/preprints/polar-query/polar-query-v1.pdf) · [Lean 4](./the-value-of-adaptivity-in-querying-a-matrix-for-its-polar-factor/anc/lean/) · [Experiments / 实验](./the-value-of-adaptivity-in-querying-a-matrix-for-its-polar-factor/anc/REPRODUCE.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/polar-query/polar-query.bib)
 
-Each paper has a directory named after its title. Its README links the preprint to the corresponding proofs, code and data.  
-每篇论文使用一个以英文标题命名的目录，目录内的 README 提供预印本链接、证明范围和复现说明。
+Each title opens a paper guide with the abstract, main results, assumptions, reproduction instructions and BibTeX.
+
+点击论文标题可查看完整摘要、主要结论、适用条件、复现步骤和 BibTeX。
