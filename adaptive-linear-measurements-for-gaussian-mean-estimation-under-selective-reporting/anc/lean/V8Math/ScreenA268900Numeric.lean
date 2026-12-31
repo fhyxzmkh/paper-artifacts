@@ -1,0 +1,344 @@
+import V8Math.ScreenA268900Data00000
+import V8Math.ScreenA268900Data00256
+import V8Math.ScreenA268900Data00512
+import V8Math.ScreenA268900Data00768
+import V8Math.ScreenA268900Data01024
+import V8Math.ScreenA268900Data01280
+import V8Math.ScreenA268900Data01536
+import V8Math.ScreenA268900Data01792
+import V8Math.ScreenA268900Data02048
+import V8Math.ScreenA268900Data02304
+import V8Math.ScreenA268900Data02560
+import V8Math.ScreenA268900Data02816
+import V8Math.ScreenA268900Data03072
+import V8Math.ScreenA268900Data03328
+import V8Math.ScreenA268900Data03584
+import V8Math.ScreenA268900Data03840
+import V8Math.ScreenA268900Data04096
+import V8Math.ScreenA268900Data04352
+import V8Math.ScreenA268900Data04608
+import V8Math.ScreenA268900Data04864
+import V8Math.ScreenA268900Data05120
+import V8Math.ScreenA268900Data05376
+import V8Math.ScreenA268900Data05632
+import V8Math.ScreenA268900Data05888
+import V8Math.ScreenA268900Data06144
+import V8Math.ScreenA268900Data06400
+import V8Math.ScreenA268900Data06656
+import V8Math.ScreenA268900Data06912
+import V8Math.ScreenA268900Data07168
+import V8Math.ScreenA268900Data07424
+import V8Math.ScreenA268900Data07680
+import V8Math.ScreenA268900Data07936
+import V8Math.ScreenA268900Data08192
+import V8Math.ScreenA268900Data08448
+import V8Math.ScreenA268900Data08704
+import V8Math.ScreenA268900Data08960
+import V8Math.ScreenA268900Data09216
+import V8Math.ScreenA268900Data09472
+import V8Math.ScreenA268900Data09728
+import V8Math.ScreenA268900Data09984
+import V8Math.ScreenA268900Data10240
+import V8Math.ScreenA268900Data10496
+import V8Math.ScreenA268900Data10752
+import V8Math.ScreenA268900Data11008
+import V8Math.ScreenA268900Data11264
+import V8Math.ScreenA268900Data11520
+import V8Math.ScreenA268900Data11776
+import V8Math.ScreenA268900Data12032
+import V8Math.ScreenA268900Data12288
+import V8Math.ScreenA268900Data12544
+import V8Math.ScreenA268900Data12800
+import V8Math.ScreenA268900Data13056
+import V8Math.ScreenA268900Data13312
+import V8Math.ScreenA268900Data13568
+import V8Math.ScreenA268900Data13824
+import V8Math.ScreenA268900Data14080
+import V8Math.ScreenA268900Data14336
+import V8Math.ScreenA268900Data14592
+import V8Math.ScreenA268900Data14848
+import V8Math.ScreenA268900Data15104
+import V8Math.ScreenA268900Data15360
+import V8Math.ScreenA268900Data15616
+import V8Math.ScreenA268900Data15872
+import V8Math.ScreenA268900Data16128
+
+set_option autoImplicit false
+set_option maxRecDepth 24000
+set_option maxHeartbeats 150000000
+
+namespace V8.RealModel.ScreenGrid
+
+def screenA268900Rows00000_00512 : List CellEndpoint := screenA268900Rows00000_00256++screenA268900Rows00256_00512
+theorem screenA268900Block00000_00512 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary00512 screenA268900Rows00000_00512 :=
+  screenA268900Block00000_00256.append screenA268900Block00256_00512
+
+def screenA268900Rows00512_01024 : List CellEndpoint := screenA268900Rows00512_00768++screenA268900Rows00768_01024
+theorem screenA268900Block00512_01024 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00512 screenA268900Boundary01024 screenA268900Rows00512_01024 :=
+  screenA268900Block00512_00768.append screenA268900Block00768_01024
+
+def screenA268900Rows00000_01024 : List CellEndpoint := screenA268900Rows00000_00512++screenA268900Rows00512_01024
+theorem screenA268900Block00000_01024 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary01024 screenA268900Rows00000_01024 :=
+  screenA268900Block00000_00512.append screenA268900Block00512_01024
+
+def screenA268900Rows01024_01536 : List CellEndpoint := screenA268900Rows01024_01280++screenA268900Rows01280_01536
+theorem screenA268900Block01024_01536 : GridCertificateBlock screenA268900Parameters screenA268900Boundary01024 screenA268900Boundary01536 screenA268900Rows01024_01536 :=
+  screenA268900Block01024_01280.append screenA268900Block01280_01536
+
+def screenA268900Rows01536_02048 : List CellEndpoint := screenA268900Rows01536_01792++screenA268900Rows01792_02048
+theorem screenA268900Block01536_02048 : GridCertificateBlock screenA268900Parameters screenA268900Boundary01536 screenA268900Boundary02048 screenA268900Rows01536_02048 :=
+  screenA268900Block01536_01792.append screenA268900Block01792_02048
+
+def screenA268900Rows01024_02048 : List CellEndpoint := screenA268900Rows01024_01536++screenA268900Rows01536_02048
+theorem screenA268900Block01024_02048 : GridCertificateBlock screenA268900Parameters screenA268900Boundary01024 screenA268900Boundary02048 screenA268900Rows01024_02048 :=
+  screenA268900Block01024_01536.append screenA268900Block01536_02048
+
+def screenA268900Rows00000_02048 : List CellEndpoint := screenA268900Rows00000_01024++screenA268900Rows01024_02048
+theorem screenA268900Block00000_02048 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary02048 screenA268900Rows00000_02048 :=
+  screenA268900Block00000_01024.append screenA268900Block01024_02048
+
+def screenA268900Rows02048_02560 : List CellEndpoint := screenA268900Rows02048_02304++screenA268900Rows02304_02560
+theorem screenA268900Block02048_02560 : GridCertificateBlock screenA268900Parameters screenA268900Boundary02048 screenA268900Boundary02560 screenA268900Rows02048_02560 :=
+  screenA268900Block02048_02304.append screenA268900Block02304_02560
+
+def screenA268900Rows02560_03072 : List CellEndpoint := screenA268900Rows02560_02816++screenA268900Rows02816_03072
+theorem screenA268900Block02560_03072 : GridCertificateBlock screenA268900Parameters screenA268900Boundary02560 screenA268900Boundary03072 screenA268900Rows02560_03072 :=
+  screenA268900Block02560_02816.append screenA268900Block02816_03072
+
+def screenA268900Rows02048_03072 : List CellEndpoint := screenA268900Rows02048_02560++screenA268900Rows02560_03072
+theorem screenA268900Block02048_03072 : GridCertificateBlock screenA268900Parameters screenA268900Boundary02048 screenA268900Boundary03072 screenA268900Rows02048_03072 :=
+  screenA268900Block02048_02560.append screenA268900Block02560_03072
+
+def screenA268900Rows03072_03584 : List CellEndpoint := screenA268900Rows03072_03328++screenA268900Rows03328_03584
+theorem screenA268900Block03072_03584 : GridCertificateBlock screenA268900Parameters screenA268900Boundary03072 screenA268900Boundary03584 screenA268900Rows03072_03584 :=
+  screenA268900Block03072_03328.append screenA268900Block03328_03584
+
+def screenA268900Rows03584_04096 : List CellEndpoint := screenA268900Rows03584_03840++screenA268900Rows03840_04096
+theorem screenA268900Block03584_04096 : GridCertificateBlock screenA268900Parameters screenA268900Boundary03584 screenA268900Boundary04096 screenA268900Rows03584_04096 :=
+  screenA268900Block03584_03840.append screenA268900Block03840_04096
+
+def screenA268900Rows03072_04096 : List CellEndpoint := screenA268900Rows03072_03584++screenA268900Rows03584_04096
+theorem screenA268900Block03072_04096 : GridCertificateBlock screenA268900Parameters screenA268900Boundary03072 screenA268900Boundary04096 screenA268900Rows03072_04096 :=
+  screenA268900Block03072_03584.append screenA268900Block03584_04096
+
+def screenA268900Rows02048_04096 : List CellEndpoint := screenA268900Rows02048_03072++screenA268900Rows03072_04096
+theorem screenA268900Block02048_04096 : GridCertificateBlock screenA268900Parameters screenA268900Boundary02048 screenA268900Boundary04096 screenA268900Rows02048_04096 :=
+  screenA268900Block02048_03072.append screenA268900Block03072_04096
+
+def screenA268900Rows00000_04096 : List CellEndpoint := screenA268900Rows00000_02048++screenA268900Rows02048_04096
+theorem screenA268900Block00000_04096 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary04096 screenA268900Rows00000_04096 :=
+  screenA268900Block00000_02048.append screenA268900Block02048_04096
+
+def screenA268900Rows04096_04608 : List CellEndpoint := screenA268900Rows04096_04352++screenA268900Rows04352_04608
+theorem screenA268900Block04096_04608 : GridCertificateBlock screenA268900Parameters screenA268900Boundary04096 screenA268900Boundary04608 screenA268900Rows04096_04608 :=
+  screenA268900Block04096_04352.append screenA268900Block04352_04608
+
+def screenA268900Rows04608_05120 : List CellEndpoint := screenA268900Rows04608_04864++screenA268900Rows04864_05120
+theorem screenA268900Block04608_05120 : GridCertificateBlock screenA268900Parameters screenA268900Boundary04608 screenA268900Boundary05120 screenA268900Rows04608_05120 :=
+  screenA268900Block04608_04864.append screenA268900Block04864_05120
+
+def screenA268900Rows04096_05120 : List CellEndpoint := screenA268900Rows04096_04608++screenA268900Rows04608_05120
+theorem screenA268900Block04096_05120 : GridCertificateBlock screenA268900Parameters screenA268900Boundary04096 screenA268900Boundary05120 screenA268900Rows04096_05120 :=
+  screenA268900Block04096_04608.append screenA268900Block04608_05120
+
+def screenA268900Rows05120_05632 : List CellEndpoint := screenA268900Rows05120_05376++screenA268900Rows05376_05632
+theorem screenA268900Block05120_05632 : GridCertificateBlock screenA268900Parameters screenA268900Boundary05120 screenA268900Boundary05632 screenA268900Rows05120_05632 :=
+  screenA268900Block05120_05376.append screenA268900Block05376_05632
+
+def screenA268900Rows05632_06144 : List CellEndpoint := screenA268900Rows05632_05888++screenA268900Rows05888_06144
+theorem screenA268900Block05632_06144 : GridCertificateBlock screenA268900Parameters screenA268900Boundary05632 screenA268900Boundary06144 screenA268900Rows05632_06144 :=
+  screenA268900Block05632_05888.append screenA268900Block05888_06144
+
+def screenA268900Rows05120_06144 : List CellEndpoint := screenA268900Rows05120_05632++screenA268900Rows05632_06144
+theorem screenA268900Block05120_06144 : GridCertificateBlock screenA268900Parameters screenA268900Boundary05120 screenA268900Boundary06144 screenA268900Rows05120_06144 :=
+  screenA268900Block05120_05632.append screenA268900Block05632_06144
+
+def screenA268900Rows04096_06144 : List CellEndpoint := screenA268900Rows04096_05120++screenA268900Rows05120_06144
+theorem screenA268900Block04096_06144 : GridCertificateBlock screenA268900Parameters screenA268900Boundary04096 screenA268900Boundary06144 screenA268900Rows04096_06144 :=
+  screenA268900Block04096_05120.append screenA268900Block05120_06144
+
+def screenA268900Rows06144_06656 : List CellEndpoint := screenA268900Rows06144_06400++screenA268900Rows06400_06656
+theorem screenA268900Block06144_06656 : GridCertificateBlock screenA268900Parameters screenA268900Boundary06144 screenA268900Boundary06656 screenA268900Rows06144_06656 :=
+  screenA268900Block06144_06400.append screenA268900Block06400_06656
+
+def screenA268900Rows06656_07168 : List CellEndpoint := screenA268900Rows06656_06912++screenA268900Rows06912_07168
+theorem screenA268900Block06656_07168 : GridCertificateBlock screenA268900Parameters screenA268900Boundary06656 screenA268900Boundary07168 screenA268900Rows06656_07168 :=
+  screenA268900Block06656_06912.append screenA268900Block06912_07168
+
+def screenA268900Rows06144_07168 : List CellEndpoint := screenA268900Rows06144_06656++screenA268900Rows06656_07168
+theorem screenA268900Block06144_07168 : GridCertificateBlock screenA268900Parameters screenA268900Boundary06144 screenA268900Boundary07168 screenA268900Rows06144_07168 :=
+  screenA268900Block06144_06656.append screenA268900Block06656_07168
+
+def screenA268900Rows07168_07680 : List CellEndpoint := screenA268900Rows07168_07424++screenA268900Rows07424_07680
+theorem screenA268900Block07168_07680 : GridCertificateBlock screenA268900Parameters screenA268900Boundary07168 screenA268900Boundary07680 screenA268900Rows07168_07680 :=
+  screenA268900Block07168_07424.append screenA268900Block07424_07680
+
+def screenA268900Rows07680_08192 : List CellEndpoint := screenA268900Rows07680_07936++screenA268900Rows07936_08192
+theorem screenA268900Block07680_08192 : GridCertificateBlock screenA268900Parameters screenA268900Boundary07680 screenA268900Boundary08192 screenA268900Rows07680_08192 :=
+  screenA268900Block07680_07936.append screenA268900Block07936_08192
+
+def screenA268900Rows07168_08192 : List CellEndpoint := screenA268900Rows07168_07680++screenA268900Rows07680_08192
+theorem screenA268900Block07168_08192 : GridCertificateBlock screenA268900Parameters screenA268900Boundary07168 screenA268900Boundary08192 screenA268900Rows07168_08192 :=
+  screenA268900Block07168_07680.append screenA268900Block07680_08192
+
+def screenA268900Rows06144_08192 : List CellEndpoint := screenA268900Rows06144_07168++screenA268900Rows07168_08192
+theorem screenA268900Block06144_08192 : GridCertificateBlock screenA268900Parameters screenA268900Boundary06144 screenA268900Boundary08192 screenA268900Rows06144_08192 :=
+  screenA268900Block06144_07168.append screenA268900Block07168_08192
+
+def screenA268900Rows04096_08192 : List CellEndpoint := screenA268900Rows04096_06144++screenA268900Rows06144_08192
+theorem screenA268900Block04096_08192 : GridCertificateBlock screenA268900Parameters screenA268900Boundary04096 screenA268900Boundary08192 screenA268900Rows04096_08192 :=
+  screenA268900Block04096_06144.append screenA268900Block06144_08192
+
+def screenA268900Rows00000_08192 : List CellEndpoint := screenA268900Rows00000_04096++screenA268900Rows04096_08192
+theorem screenA268900Block00000_08192 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary08192 screenA268900Rows00000_08192 :=
+  screenA268900Block00000_04096.append screenA268900Block04096_08192
+
+def screenA268900Rows08192_08704 : List CellEndpoint := screenA268900Rows08192_08448++screenA268900Rows08448_08704
+theorem screenA268900Block08192_08704 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08192 screenA268900Boundary08704 screenA268900Rows08192_08704 :=
+  screenA268900Block08192_08448.append screenA268900Block08448_08704
+
+def screenA268900Rows08704_09216 : List CellEndpoint := screenA268900Rows08704_08960++screenA268900Rows08960_09216
+theorem screenA268900Block08704_09216 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08704 screenA268900Boundary09216 screenA268900Rows08704_09216 :=
+  screenA268900Block08704_08960.append screenA268900Block08960_09216
+
+def screenA268900Rows08192_09216 : List CellEndpoint := screenA268900Rows08192_08704++screenA268900Rows08704_09216
+theorem screenA268900Block08192_09216 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08192 screenA268900Boundary09216 screenA268900Rows08192_09216 :=
+  screenA268900Block08192_08704.append screenA268900Block08704_09216
+
+def screenA268900Rows09216_09728 : List CellEndpoint := screenA268900Rows09216_09472++screenA268900Rows09472_09728
+theorem screenA268900Block09216_09728 : GridCertificateBlock screenA268900Parameters screenA268900Boundary09216 screenA268900Boundary09728 screenA268900Rows09216_09728 :=
+  screenA268900Block09216_09472.append screenA268900Block09472_09728
+
+def screenA268900Rows09728_10240 : List CellEndpoint := screenA268900Rows09728_09984++screenA268900Rows09984_10240
+theorem screenA268900Block09728_10240 : GridCertificateBlock screenA268900Parameters screenA268900Boundary09728 screenA268900Boundary10240 screenA268900Rows09728_10240 :=
+  screenA268900Block09728_09984.append screenA268900Block09984_10240
+
+def screenA268900Rows09216_10240 : List CellEndpoint := screenA268900Rows09216_09728++screenA268900Rows09728_10240
+theorem screenA268900Block09216_10240 : GridCertificateBlock screenA268900Parameters screenA268900Boundary09216 screenA268900Boundary10240 screenA268900Rows09216_10240 :=
+  screenA268900Block09216_09728.append screenA268900Block09728_10240
+
+def screenA268900Rows08192_10240 : List CellEndpoint := screenA268900Rows08192_09216++screenA268900Rows09216_10240
+theorem screenA268900Block08192_10240 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08192 screenA268900Boundary10240 screenA268900Rows08192_10240 :=
+  screenA268900Block08192_09216.append screenA268900Block09216_10240
+
+def screenA268900Rows10240_10752 : List CellEndpoint := screenA268900Rows10240_10496++screenA268900Rows10496_10752
+theorem screenA268900Block10240_10752 : GridCertificateBlock screenA268900Parameters screenA268900Boundary10240 screenA268900Boundary10752 screenA268900Rows10240_10752 :=
+  screenA268900Block10240_10496.append screenA268900Block10496_10752
+
+def screenA268900Rows10752_11264 : List CellEndpoint := screenA268900Rows10752_11008++screenA268900Rows11008_11264
+theorem screenA268900Block10752_11264 : GridCertificateBlock screenA268900Parameters screenA268900Boundary10752 screenA268900Boundary11264 screenA268900Rows10752_11264 :=
+  screenA268900Block10752_11008.append screenA268900Block11008_11264
+
+def screenA268900Rows10240_11264 : List CellEndpoint := screenA268900Rows10240_10752++screenA268900Rows10752_11264
+theorem screenA268900Block10240_11264 : GridCertificateBlock screenA268900Parameters screenA268900Boundary10240 screenA268900Boundary11264 screenA268900Rows10240_11264 :=
+  screenA268900Block10240_10752.append screenA268900Block10752_11264
+
+def screenA268900Rows11264_11776 : List CellEndpoint := screenA268900Rows11264_11520++screenA268900Rows11520_11776
+theorem screenA268900Block11264_11776 : GridCertificateBlock screenA268900Parameters screenA268900Boundary11264 screenA268900Boundary11776 screenA268900Rows11264_11776 :=
+  screenA268900Block11264_11520.append screenA268900Block11520_11776
+
+def screenA268900Rows11776_12288 : List CellEndpoint := screenA268900Rows11776_12032++screenA268900Rows12032_12288
+theorem screenA268900Block11776_12288 : GridCertificateBlock screenA268900Parameters screenA268900Boundary11776 screenA268900Boundary12288 screenA268900Rows11776_12288 :=
+  screenA268900Block11776_12032.append screenA268900Block12032_12288
+
+def screenA268900Rows11264_12288 : List CellEndpoint := screenA268900Rows11264_11776++screenA268900Rows11776_12288
+theorem screenA268900Block11264_12288 : GridCertificateBlock screenA268900Parameters screenA268900Boundary11264 screenA268900Boundary12288 screenA268900Rows11264_12288 :=
+  screenA268900Block11264_11776.append screenA268900Block11776_12288
+
+def screenA268900Rows10240_12288 : List CellEndpoint := screenA268900Rows10240_11264++screenA268900Rows11264_12288
+theorem screenA268900Block10240_12288 : GridCertificateBlock screenA268900Parameters screenA268900Boundary10240 screenA268900Boundary12288 screenA268900Rows10240_12288 :=
+  screenA268900Block10240_11264.append screenA268900Block11264_12288
+
+def screenA268900Rows08192_12288 : List CellEndpoint := screenA268900Rows08192_10240++screenA268900Rows10240_12288
+theorem screenA268900Block08192_12288 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08192 screenA268900Boundary12288 screenA268900Rows08192_12288 :=
+  screenA268900Block08192_10240.append screenA268900Block10240_12288
+
+def screenA268900Rows12288_12800 : List CellEndpoint := screenA268900Rows12288_12544++screenA268900Rows12544_12800
+theorem screenA268900Block12288_12800 : GridCertificateBlock screenA268900Parameters screenA268900Boundary12288 screenA268900Boundary12800 screenA268900Rows12288_12800 :=
+  screenA268900Block12288_12544.append screenA268900Block12544_12800
+
+def screenA268900Rows12800_13312 : List CellEndpoint := screenA268900Rows12800_13056++screenA268900Rows13056_13312
+theorem screenA268900Block12800_13312 : GridCertificateBlock screenA268900Parameters screenA268900Boundary12800 screenA268900Boundary13312 screenA268900Rows12800_13312 :=
+  screenA268900Block12800_13056.append screenA268900Block13056_13312
+
+def screenA268900Rows12288_13312 : List CellEndpoint := screenA268900Rows12288_12800++screenA268900Rows12800_13312
+theorem screenA268900Block12288_13312 : GridCertificateBlock screenA268900Parameters screenA268900Boundary12288 screenA268900Boundary13312 screenA268900Rows12288_13312 :=
+  screenA268900Block12288_12800.append screenA268900Block12800_13312
+
+def screenA268900Rows13312_13824 : List CellEndpoint := screenA268900Rows13312_13568++screenA268900Rows13568_13824
+theorem screenA268900Block13312_13824 : GridCertificateBlock screenA268900Parameters screenA268900Boundary13312 screenA268900Boundary13824 screenA268900Rows13312_13824 :=
+  screenA268900Block13312_13568.append screenA268900Block13568_13824
+
+def screenA268900Rows13824_14336 : List CellEndpoint := screenA268900Rows13824_14080++screenA268900Rows14080_14336
+theorem screenA268900Block13824_14336 : GridCertificateBlock screenA268900Parameters screenA268900Boundary13824 screenA268900Boundary14336 screenA268900Rows13824_14336 :=
+  screenA268900Block13824_14080.append screenA268900Block14080_14336
+
+def screenA268900Rows13312_14336 : List CellEndpoint := screenA268900Rows13312_13824++screenA268900Rows13824_14336
+theorem screenA268900Block13312_14336 : GridCertificateBlock screenA268900Parameters screenA268900Boundary13312 screenA268900Boundary14336 screenA268900Rows13312_14336 :=
+  screenA268900Block13312_13824.append screenA268900Block13824_14336
+
+def screenA268900Rows12288_14336 : List CellEndpoint := screenA268900Rows12288_13312++screenA268900Rows13312_14336
+theorem screenA268900Block12288_14336 : GridCertificateBlock screenA268900Parameters screenA268900Boundary12288 screenA268900Boundary14336 screenA268900Rows12288_14336 :=
+  screenA268900Block12288_13312.append screenA268900Block13312_14336
+
+def screenA268900Rows14336_14848 : List CellEndpoint := screenA268900Rows14336_14592++screenA268900Rows14592_14848
+theorem screenA268900Block14336_14848 : GridCertificateBlock screenA268900Parameters screenA268900Boundary14336 screenA268900Boundary14848 screenA268900Rows14336_14848 :=
+  screenA268900Block14336_14592.append screenA268900Block14592_14848
+
+def screenA268900Rows14848_15360 : List CellEndpoint := screenA268900Rows14848_15104++screenA268900Rows15104_15360
+theorem screenA268900Block14848_15360 : GridCertificateBlock screenA268900Parameters screenA268900Boundary14848 screenA268900Boundary15360 screenA268900Rows14848_15360 :=
+  screenA268900Block14848_15104.append screenA268900Block15104_15360
+
+def screenA268900Rows14336_15360 : List CellEndpoint := screenA268900Rows14336_14848++screenA268900Rows14848_15360
+theorem screenA268900Block14336_15360 : GridCertificateBlock screenA268900Parameters screenA268900Boundary14336 screenA268900Boundary15360 screenA268900Rows14336_15360 :=
+  screenA268900Block14336_14848.append screenA268900Block14848_15360
+
+def screenA268900Rows15360_15872 : List CellEndpoint := screenA268900Rows15360_15616++screenA268900Rows15616_15872
+theorem screenA268900Block15360_15872 : GridCertificateBlock screenA268900Parameters screenA268900Boundary15360 screenA268900Boundary15872 screenA268900Rows15360_15872 :=
+  screenA268900Block15360_15616.append screenA268900Block15616_15872
+
+def screenA268900Rows15872_16384 : List CellEndpoint := screenA268900Rows15872_16128++screenA268900Rows16128_16384
+theorem screenA268900Block15872_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary15872 screenA268900Boundary16384 screenA268900Rows15872_16384 :=
+  screenA268900Block15872_16128.append screenA268900Block16128_16384
+
+def screenA268900Rows15360_16384 : List CellEndpoint := screenA268900Rows15360_15872++screenA268900Rows15872_16384
+theorem screenA268900Block15360_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary15360 screenA268900Boundary16384 screenA268900Rows15360_16384 :=
+  screenA268900Block15360_15872.append screenA268900Block15872_16384
+
+def screenA268900Rows14336_16384 : List CellEndpoint := screenA268900Rows14336_15360++screenA268900Rows15360_16384
+theorem screenA268900Block14336_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary14336 screenA268900Boundary16384 screenA268900Rows14336_16384 :=
+  screenA268900Block14336_15360.append screenA268900Block15360_16384
+
+def screenA268900Rows12288_16384 : List CellEndpoint := screenA268900Rows12288_14336++screenA268900Rows14336_16384
+theorem screenA268900Block12288_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary12288 screenA268900Boundary16384 screenA268900Rows12288_16384 :=
+  screenA268900Block12288_14336.append screenA268900Block14336_16384
+
+def screenA268900Rows08192_16384 : List CellEndpoint := screenA268900Rows08192_12288++screenA268900Rows12288_16384
+theorem screenA268900Block08192_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary08192 screenA268900Boundary16384 screenA268900Rows08192_16384 :=
+  screenA268900Block08192_12288.append screenA268900Block12288_16384
+
+def screenA268900Rows00000_16384 : List CellEndpoint := screenA268900Rows00000_08192++screenA268900Rows08192_16384
+theorem screenA268900Block00000_16384 : GridCertificateBlock screenA268900Parameters screenA268900Boundary00000 screenA268900Boundary16384 screenA268900Rows00000_16384 :=
+  screenA268900Block00000_08192.append screenA268900Block08192_16384
+
+private theorem length_of_grid_block {cfg : ScreenGridParameters} {a b : GridBoundary}
+    {rows : List CellEndpoint} (hBlock : GridCertificateBlock cfg a b rows)
+    (ha : a.position = 0) (hb : b.position = rowsPerGrid) :
+    rows.length = rowsPerGrid := by
+  have h := hBlock.length_eq
+  rwa [ha,Nat.zero_add,hb] at h
+
+theorem screenA268900Length : screenA268900Rows00000_16384.length = rowsPerGrid :=
+  length_of_grid_block screenA268900Block00000_16384 rfl rfl
+theorem screenA268900Cells : checkCells balancedTailMicros balancedGain150 210000 150 138 2000000 0 screenA268900Rows00000_16384 = true :=
+  screenA268900Block00000_16384.quantiles
+theorem screenA268900Meta : checkEndpointMeta 3326828928518060000 ⟨8000000,8000000⟩ 0 screenA268900Rows00000_16384 = true :=
+  screenA268900Block00000_16384.metadata
+theorem screenA268900Moments : screenA268900Parameters.cutBounds.Block 210000 26
+    (fastRoundedRows 210000 26 0 screenA268900Rows00000_16384) MomentAccumulator.empty
+    screenA268900Boundary00000.lowSuffix screenA268900Boundary16384.highPrefix MomentAccumulator.empty :=
+  screenA268900Block00000_16384.moments
+
+end V8.RealModel.ScreenGrid
+
+

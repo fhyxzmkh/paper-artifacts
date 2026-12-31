@@ -1,0 +1,245 @@
+V8.RealModel.fixed_target_uniform {ξ : ℝ} (hξ : 0 < ξ) :
+  ∃ U,
+    ∀ u ≥ U,
+      ∀ ε ∈ Set.Ioc 0 (1 / 2),
+        have δ := V8.RealModel.radius ε / u;
+        have S := V8.RealModel.starBudget ε u;
+        ∃ M,
+          V8.RealModel.targetReportBudget ε δ = ↑M ∧
+            (1 - ξ) * S ≤ ↑M ∧
+              ↑M ≤ (1 + ξ) * S ∧ ∀ N ≥ M, ∃ m, V8.RealModel.targetQueryBudget N 1 ε δ = ↑m ∧ (1 - ξ) * S ≤ ↑m ∧ m ≤ M
+'V8.RealModel.fixed_target_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.fixed_target_budgets.{u_1} {ι : Type u_1} {F : Filter ι} {ε u : ι → ℝ} {ξ : ℝ} (hξ : 0 < ξ)
+  (he : ∀ᶠ (i : ι) in F, ε i ∈ Set.Ioc 0 (1 / 2)) (hu : Filter.Tendsto u F Filter.atTop) :
+  ∀ᶠ (i : ι) in F,
+    have δ := V8.RealModel.radius (ε i) / u i;
+    have S := V8.RealModel.starBudget (ε i) (u i);
+    ∃ M,
+      V8.RealModel.targetReportBudget (ε i) δ = ↑M ∧
+        (1 - ξ) * S ≤ ↑M ∧
+          ↑M ≤ (1 + ξ) * S ∧ ∀ N ≥ M, ∃ m, V8.RealModel.targetQueryBudget N 1 (ε i) δ = ↑m ∧ (1 - ξ) * S ≤ ↑m ∧ m ≤ M
+'V8.RealModel.fixed_target_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.target_necessary {u ε : ℝ} {N m r : ℕ} (he : ε ∈ Set.Ioc 0 (1 / 2)) (hu : 256 ≤ u) (hr : 1 ≤ r)
+  (hrisk : V8.RealModel.batchMinimax N m r ε ≤ (V8.RealModel.radius ε / u) ^ 2) :
+  V8.RealModel.targetCoefficient * V8.RealModel.starBudget ε u / V8.RealModel.roundWeight (r - 1) u < ↑m
+'V8.RealModel.target_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.multi_batch_target_upper_uniform {η : ℝ} (hη : 0 < η) :
+  ∃ C > 0,
+    ∃ U,
+      ∀ u ≥ U,
+        ∀ ε ∈ Set.Ioc 0 (1 / 2),
+          have δ := V8.RealModel.radius ε / u;
+          have S := V8.RealModel.starBudget ε u;
+          ∃ M,
+            V8.RealModel.targetReportBudget ε δ = ↑M ∧
+              ∀ (N : ℕ),
+                (1 + η) * ↑M ≤ ↑N →
+                  ∀ (r : ℕ),
+                    0 < r →
+                      ∃ m,
+                        V8.RealModel.targetQueryBudget N r ε δ = ↑m ∧
+                          ↑m ≤ C * S / V8.RealModel.roundWeight (r - 1) u ∧
+                            ∃ B ≤ N,
+                              ↑B ≤ C * S / V8.RealModel.roundWeight (r - 1) u ∧
+                                ∃ q, q.Fits r ∧ q.Subsets ∧ q.risk ε ≤ δ ^ 2
+'V8.RealModel.multi_batch_target_upper_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.signed_first_comparison {N m : ℕ} {ε : ℝ} (he : ε ∈ Set.Ioc 0 15e-3) (hN : 200 ≤ ↑N * ε ^ 2)
+  (hlam : (↑m - 2) * ε ^ 2 ∈ Set.Icc 0.45 0.95) :
+  V8.RealModel.cappedBatchMinimax N m 2 ε < V8.RealModel.cappedBatchMinimax N (2 * m) 1 ε
+'V8.RealModel.signed_first_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.signed_second_comparison {N m : ℕ} {ε : ℝ} (he : ε ∈ Set.Ioc 0 15e-3) (hN : 200 ≤ ↑N * ε ^ 2)
+  (hlam : (↑m - 2) * ε ^ 2 ∈ Set.Icc 1.3 1.5) :
+  V8.RealModel.cappedBatchMinimax N m 2 ε < 0.9 * V8.RealModel.cappedBatchMinimax N m 1 ε
+'V8.RealModel.signed_second_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.signed_target_budget_comparison {N : ℕ} {ε R : ℝ} (he : ε ∈ Set.Ioc 0 15e-3) (hN : 200 ≤ ↑N * ε ^ 2)
+  (hR : R ∈ Set.Icc 0.86 0.93) :
+  ∃ a b, V8.RealModel.signedTargetBudget N 2 ε R = ↑a ∧ V8.RealModel.signedTargetBudget N 1 ε R = ↑b ∧ 2 * a < b
+'V8.RealModel.signed_target_budget_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.Search.uniform_batch_count_expansion :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (B : ℝ) in Filter.atTop,
+        ∀ (N m r : ℕ) (ε : ℝ),
+          1 ≤ r →
+            r ≤ m →
+              m ≤ N →
+                ε ∈ Set.Ioc 0 (1 / 2) →
+                  B ≤ ↑m * ε ^ 2 →
+                    have x := V8.RealModel.logScale (↑m * ε ^ 2);
+                    have z := V8.RealModel.logScale (V8.RealModel.effective N m (r - 1) x * ε ^ 2);
+                    |V8.RealModel.batchMinimax N m r ε - V8.RealModel.riskSeries ε z| ≤ C * ε ^ 2 / x ^ 4 ∧
+                      V8.RealModel.subsetMinimax N m r ε ≤ V8.RealModel.riskSeries ε z + C * ε ^ 2 / x ^ 4
+'V8.RealModel.Search.uniform_batch_count_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.Search.uniform_subset_tree_upper :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (B : ℝ) in Filter.atTop,
+        ∀ (N m r : ℕ) (ε : ℝ),
+          1 ≤ r →
+            m ≤ N →
+              ε ∈ Set.Ioc 0 (1 / 2) →
+                B ≤ ↑m * ε ^ 2 →
+                  have x := V8.RealModel.logScale (↑m * ε ^ 2);
+                  have z := V8.RealModel.logScale (V8.RealModel.effective N m (r - 1) x * ε ^ 2);
+                  V8.RealModel.subsetMinimax N m r ε ≤ V8.RealModel.riskSeries ε z + C * ε ^ 2 / x ^ 4
+'V8.RealModel.Search.uniform_subset_tree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.uniform_fixed_threshold_expansion {ξ : ℝ} (hξ : 0 < ξ) :
+  ∀ᶠ (bound : ℝ) in Filter.atTop,
+    ∀ (N m : ℕ),
+      ∀ ε ∈ Set.Ioc 0 (1 / 2),
+        0 < m →
+          m ≤ N →
+            bound ≤ ↑m * ε ^ 2 →
+              have t := V8.RealModel.fixedThreshold m ε;
+              |V8.RealModel.fixedMinimax N m ε - V8.RealModel.radius ε ^ 2 * (1 / t ^ 2 - 2 / t ^ 4)| ≤
+                ξ * (V8.RealModel.radius ε ^ 2 / t ^ 4)
+'V8.RealModel.uniform_fixed_threshold_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.uniform_subset_fixed_upper {ξ : ℝ} (hξ : 0 < ξ) :
+  ∀ᶠ (bound : ℝ) in Filter.atTop,
+    ∀ (N m r : ℕ) (ε t : ℝ),
+      ε ∈ Set.Ioc 0 (1 / 2) →
+        V8.RealModel.FixedSite m ε t →
+          m ≤ N →
+            0 < r →
+              bound ≤ ↑m * ε ^ 2 →
+                V8.RealModel.subsetMinimax N m r ε ≤ V8.RealModel.radius ε ^ 2 * (1 / t ^ 2 - 2 / t ^ 4 + ξ / t ^ 4)
+'V8.RealModel.uniform_subset_fixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.paper_spread.{u_1} :
+  (∃ κ,
+      0 < κ ∧
+        ∀ (ξ : ℝ),
+          0 < ξ →
+            ∃ U,
+              ∀ u ≥ U,
+                ∀ ε ∈ Set.Ioc 0 (1 / 2),
+                  ∀ (N m : ℕ) (seed : V8.RealModel.QuerySeed) (d : V8.RealModel.LinearPlan (Fin N) (Fin m) seed.space),
+                    V8.RealModel.AllowedPlan V8.RealModel.noConstraint false d →
+                      sSup (V8.RealModel.planLosses seed d ε) ≤ (V8.RealModel.radius ε / u) ^ 2 →
+                        (1 - ξ) * V8.RealModel.starBudget ε u ≤ V8.RealModel.meanSpread seed d (κ * u ^ 2)) ∧
+    ∀ {ι : Type u_1} {F : Filter ι} {N m : ι → ℕ} {ε u : ι → ℝ} (seed : ι → V8.RealModel.QuerySeed)
+      (d : (i : ι) → V8.RealModel.LinearPlan (Fin (N i)) (Fin (m i)) (seed i).space),
+      (∀ᶠ (i : ι) in F, ε i ∈ Set.Ioc 0 (1 / 2)) →
+        Filter.Tendsto u F Filter.atTop →
+          (∀ᶠ (i : ι) in F, V8.RealModel.AllowedPlan V8.RealModel.noConstraint false (d i)) →
+            (∀ᶠ (i : ι) in F,
+                sSup (V8.RealModel.planLosses (seed i) (d i) (ε i)) ≤ (V8.RealModel.radius (ε i) / u i) ^ 2) →
+              (Asymptotics.IsEquivalent F (fun i => ↑(m i)) fun i => V8.RealModel.starBudget (ε i) (u i)) →
+                ∀ (η : ℝ), 0 < η → (fun i => V8.RealModel.meanOutside (seed i) (d i) (u i) η) =o[F] fun i => ↑(m i)
+'V8.RealModel.paper_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.spread_uniform {ξ : ℝ} (hx : 0 < ξ) :
+  ∃ U,
+    ∀ u ≥ U,
+      ∀ ε ∈ Set.Ioc 0 (1 / 2),
+        ∀ (N m : ℕ) (seed : V8.RealModel.QuerySeed) (d : V8.RealModel.LinearPlan (Fin N) (Fin m) seed.space),
+          V8.RealModel.AllowedPlan V8.RealModel.noConstraint false d →
+            sSup (V8.RealModel.planLosses seed d ε) ≤ (V8.RealModel.radius ε / u) ^ 2 →
+              (1 - ξ) * V8.RealModel.starBudget ε u ≤
+                V8.RealModel.meanSpread seed d (V8.RealModel.spreadConstant * u ^ 2)
+'V8.RealModel.spread_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.spread_outside_limit.{u_1} {ι : Type u_1} {F : Filter ι} {u : ι → ℝ} {N M : ι → ℕ} {ε : ι → ℝ}
+  (seed : ι → V8.RealModel.QuerySeed) (d : (i : ι) → V8.RealModel.LinearPlan (Fin (N i)) (Fin (M i)) (seed i).space)
+  (he : ∀ᶠ (i : ι) in F, ε i ∈ Set.Ioc 0 (1 / 2)) (hu : Filter.Tendsto u F Filter.atTop)
+  (hd : ∀ᶠ (i : ι) in F, V8.RealModel.AllowedPlan V8.RealModel.noConstraint false (d i))
+  (hr : ∀ᶠ (i : ι) in F, sSup (V8.RealModel.planLosses (seed i) (d i) (ε i)) ≤ (V8.RealModel.radius (ε i) / u i) ^ 2)
+  (hm : Asymptotics.IsEquivalent F (fun i => ↑(M i)) fun i => V8.RealModel.starBudget (ε i) (u i)) (η : ℝ)
+  (hη : 0 < η) : (fun i => V8.RealModel.meanOutside (seed i) (d i) (u i) η) =o[F] fun i => ↑(M i)
+'V8.RealModel.spread_outside_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.spread_uniform_gap {ε u : ℝ} {I : Type} [Fintype I] {m : ℕ} (seed : V8.RealModel.QuerySeed)
+  (d : V8.RealModel.LinearPlan I (Fin m) seed.space) (he : ε ∈ Set.Ioc 0 (1 / 2)) (hu : 129 ≤ u)
+  (hd : V8.RealModel.AllowedPlan V8.RealModel.noConstraint false d)
+  (hδ : sSup (V8.RealModel.planLosses seed d ε) ≤ (V8.RealModel.radius ε / u) ^ 2) {η : ℝ} (hη : 0 < η)
+  (ha : ∀ᵐ (s : seed.space) ∂seed.law, ∀ (i : I), V8.RealModel.designLeverage (d.first s) i ≤ 1 - η) :
+  V8.RealModel.spreadFactor u * V8.RealModel.starBudget ε u * (1 + V8.RealModel.spreadConstant * u ^ 2 * η) ≤ ↑m
+'V8.RealModel.spread_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.paper_adapt {S I : Type} [MeasurableSpace S] [Fintype I] {n : ℕ} {v : NNReal} {s : ℝ} {g : ℝ → ℝ}
+  {batches : ℕ} (d : V8.RealModel.LinearPolicy I n S) (P : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure P] (μ : ℝ) (hv : 1 / 2 ≤ ↑v) (hs : 0 < s) (hu : s ≤ 1 / 2) (hb : 1 ≤ batches)
+  (hd : d.InBatches (batches - 1)) (mg : Measurable g)
+  (hi : MeasureTheory.Integrable (fun w => w + g w) (ProbabilityTheory.gaussianReal 0 v))
+  (hz : ∫ (w : ℝ), w + g w ∂ProbabilityTheory.gaussianReal 0 v = 0) :
+  InformationTheory.klDiv (d.iidLaw P (V8.RealModel.smoothedObservation v μ s 0))
+      (d.iidLaw P (V8.RealModel.smoothedObservation v μ s g)) ≤
+    ENNReal.ofReal (614500 / s ^ 2) *
+      min (↑(Fintype.card I) * ∫⁻ (w : ℝ), ENNReal.ofReal (g w ^ 2) ∂ProbabilityTheory.gaussianReal 0 v)
+        (↑n *
+          ∫⁻ (w : ℝ),
+            ENNReal.ofReal
+              (g w ^ 2 * V8.RealModel.roundWeight (batches - 1) (2 + |w|)) ∂ProbabilityTheory.gaussianReal 0 v)
+'V8.RealModel.paper_adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.paper_adapt_map {S I : Type} [MeasurableSpace S] [Fintype I] {n : ℕ} {v : NNReal} {s : ℝ} {g : ℝ → ℝ}
+  {batches : ℕ} (d : V8.RealModel.LinearPolicy I n S) (P : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure P] (μ : ℝ) (hv : 1 / 2 ≤ ↑v) (hs : 0 < s) (hu : s ≤ 1 / 2) (hb : 1 ≤ batches)
+  (hd : d.InBatches (batches - 1)) (mg : Measurable g)
+  (hi : MeasureTheory.Integrable (fun w => w + g w) (ProbabilityTheory.gaussianReal 0 v))
+  (hz : ∫ (w : ℝ), w + g w ∂ProbabilityTheory.gaussianReal 0 v = 0) {Y : Type} [MeasurableSpace Y]
+  {T : S × (Fin n → ℝ) → Y} (mt : Measurable T) :
+  InformationTheory.klDiv (MeasureTheory.Measure.map T (d.iidLaw P (V8.RealModel.smoothedObservation v μ s 0)))
+      (MeasureTheory.Measure.map T (d.iidLaw P (V8.RealModel.smoothedObservation v μ s g))) ≤
+    V8.RealModel.adaptiveCost n (Fintype.card I) (batches - 1) v s g
+'V8.RealModel.paper_adapt_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.BatchCalendar.adaptive {S I : Type} [MeasurableSpace S] [Fintype I] {n l : ℕ} {v : NNReal} {s : ℝ}
+  {g : ℝ → ℝ} {d : V8.RealModel.LinearPolicy I n S} (c : V8.RealModel.BatchCalendar d (l + 1))
+  (P : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure P] (μ : ℝ) (hv : 1 / 2 ≤ ↑v) (hs : 0 < s)
+  (hu : s ≤ 1 / 2) (mg : Measurable g)
+  (hi : MeasureTheory.Integrable (fun w => w + g w) (ProbabilityTheory.gaussianReal 0 v))
+  (hz : ∫ (w : ℝ), w + g w ∂ProbabilityTheory.gaussianReal 0 v = 0) :
+  InformationTheory.klDiv (c.law P (V8.RealModel.smoothedObservation v μ s 0))
+      (c.law P (V8.RealModel.smoothedObservation v μ s g)) ≤
+    V8.RealModel.adaptiveCost n (Fintype.card I) l v s g
+'V8.RealModel.BatchCalendar.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.band_target_ranges {N : ℕ} (hN : 10 ^ 6 ≤ N) :
+  (∀ (δ : ℝ),
+      δ ^ 2 ∈ Set.Icc 1736e-5 2144e-5 →
+        ∃ m₁ m₂,
+          V8.RealModel.targetQueryBudget N 1 (1 / 2) δ = ↑m₁ ∧
+            V8.RealModel.targetQueryBudget N 2 (1 / 2) δ = ↑m₂ ∧ ↑m₂ < 0.8 * ↑m₁) ∧
+    ∀ (δ : ℝ),
+      δ ^ 2 ∈ Set.Icc 1736e-5 1760e-5 →
+        ∃ m₁ m₂,
+          V8.RealModel.targetQueryBudget N 1 (1 / 2) δ = ↑m₁ ∧
+            V8.RealModel.targetQueryBudget N 2 (1 / 2) δ = ↑m₂ ∧ ↑m₂ < 0.7 * ↑m₁
+'V8.RealModel.band_target_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.band_integer_ranges {N : ℕ} (hN : 10 ^ 6 ≤ N) :
+  (∀ (m : ℕ),
+      100000 ≤ m →
+        m ≤ 600000 →
+          V8.RealModel.batchMinimax N m 2 (1 / 2) <
+            min (0.976 * V8.RealModel.batchMinimax N m 1 (1 / 2))
+              (V8.RealModel.batchMinimax N ⌈5 / 4 * ↑m⌉₊ 1 (1 / 2))) ∧
+    ∀ (m : ℕ),
+      532000 ≤ m →
+        m ≤ 600000 → V8.RealModel.batchMinimax N m 2 (1 / 2) < V8.RealModel.batchMinimax N ⌈10 / 7 * ↑m⌉₊ 1 (1 / 2)
+'V8.RealModel.band_integer_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.bandFigure_risk {N : ℕ} (hN : 10 ^ 6 ≤ N) {step : V8.RealModel.BandFigureStep}
+  (hs : step ∈ V8.RealModel.bandFigureSteps) {m : ℕ} (hm : step.firstBudget ≤ m) (hM : m ≤ step.lastBudget) :
+  V8.RealModel.batchMinimax N m 2 (1 / 2) < ↑step.adaptiveUpperMillionths / 1000000 ∧
+    ↑step.fixedLowerMillionths / 1000000 < V8.RealModel.batchMinimax N m 1 (1 / 2)
+'V8.RealModel.bandFigure_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.Readout12.finite_readout12 :
+  Fintype.card V8.RealModel.Readout12.Code = 2 ^ 12 ∧
+    V8.RealModel.Readout12.finiteStrategy.Fits 2 ∧
+      (∀ (s : V8.RealModel.Readout12.ReadoutCoins V8.RealModel.Readout12.groupCount)
+          (x : V8.RealModel.Readout12.Sample), V8.RealModel.Readout12.readoutDevice.queryCount s x ≤ 2900) ∧
+        (∀ (s : V8.RealModel.Readout12.ReadoutCoins V8.RealModel.Readout12.groupCount) (x : Fin 1000000 → ℝ),
+            have y :=
+              V8.RealModel.relabel
+                (V8.RealModel.Readout12.readoutSites V8.RealModel.Readout12.pilotCount
+                  V8.RealModel.Readout12.groupCount)
+                x;
+            V8.RealModel.Readout12.finiteStrategy.output (s, x) =
+              V8.RealModel.clipLocation
+                (V8.RealModel.Readout12.readoutDevice.decodeTrace V8.RealModel.Readout12.gain
+                  (V8.RealModel.Readout12.readoutFirstCodes s y) (V8.RealModel.Readout12.readoutLastCode s y))) ∧
+          (∀ (z : V8.RealModel.Readout12.finiteStrategy.seed.space × (Fin 1000000 → ℝ)),
+              V8.RealModel.HalfCap (V8.RealModel.Readout12.finiteStrategy.policy.realized z)) ∧
+            V8.RealModel.Readout12.finiteStrategy.risk 15e-3 < 128893e-9 ∧
+              12921e-8 < V8.RealModel.cappedBatchMinimax 1000000 5800 1 15e-3
+'V8.RealModel.Readout12.finite_readout12' depends on axioms: [propext, Classical.choice, Quot.sound]
+V8.RealModel.Readout12.finite_readout_target_separation :
+  ∃ mFixed,
+    V8.RealModel.signedTargetBudget 1000000 1 V8.RealModel.Readout12.epsilon
+          (V8.RealModel.Readout12.target / V8.RealModel.capSquare V8.RealModel.Readout12.epsilon) =
+        ↑mFixed ∧
+      2 * 2900 < mFixed ∧
+        V8.RealModel.Readout12.finiteStrategy.risk V8.RealModel.Readout12.epsilon < V8.RealModel.Readout12.target
+'V8.RealModel.Readout12.finite_readout_target_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
