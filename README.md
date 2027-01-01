@@ -2,6 +2,16 @@
 
 ## Papers · 论文目录
 
+### [Information Loss in Byzantine-Robust Nearest-Neighbor Mixing](./information-loss-in-byzantine-robust-nearest-neighbor-mixing/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01
+
+Nearest-neighbor mixing can erase directions needed for a matrix update even when the estimator knows which clients are honest. We characterize recovery for a fixed graph and measure the ambiguity of a particular release using the original Gram matrix.
+
+**Keywords · 关键词** Byzantine robustness, nearest-neighbor mixing, matrix estimation, minimax risk, Muon.
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/nnm-polar/) · [PDF](https://fhyxzmkh.github.io/preprints/nnm-polar/nnm-polar-v1.pdf) · [Lean 4](./information-loss-in-byzantine-robust-nearest-neighbor-mixing/anc/formal/) · [Reproduction / 复现](./information-loss-in-byzantine-robust-nearest-neighbor-mixing/anc/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/nnm-polar/citation.bib)
+
 ### [Collusion Raises the Round Complexity of Locally Private Selection](./collusion-raises-the-round-complexity-of-locally-private-selection/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2026-12-31

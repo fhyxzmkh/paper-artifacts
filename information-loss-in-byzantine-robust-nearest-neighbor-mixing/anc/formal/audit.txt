@@ -1,0 +1,497 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib HEAD b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+2d64a3027a377d41c75dffff6ef163a13fa758777c6a4c7eda363a68a15db73e  Basic.lean
+dbed5ff61926e4f505c1cb70f6d88c6de24dc70dc58c8f85abd0b5de02a28eec  Upper.lean
+dafb880cf33567ddc6899c8d441f97c9ea3f2796c4a4e5226caa745e3950d2b6  Collision.lean
+82711bebeffc092590e7dc4b7c2352b793fc2aff6a1abb8ae7c3e6e7b24d6eb0  Residual.lean
+c258bb75c72a021f7d067aad2e0377483122b5347130f96e8948cf7fc4bed53a  Graph.lean
+319e4aa6e58f57779935eb0244c99caaf27f745279d411cd1871cf5abaa9ab18  Spectrum.lean
+1423423f315660040448d495c574c1e7313a784f9e54e058daf03e52b3d6cc2d  Game.lean
+8f9ffc9d21b269482cac38b2cfd5deee5c16d72c899c8d83140903a1d5eebc5e  Weights.lean
+bc08343a40e693f848ac4511e6e5c429ac4a48d45e46367804ed26c5af44f1bb  TraceBound.lean
+00119ed0740f1877ca0912035c68f40fec2081b6825eba211a601a971571f0e7  Medoid.lean
+2ce2bc8f72d6bd805c2a013f6c0f8a010e16752a502c536fd39d2efab18019f7  Lower.lean
+cc88626f95c99ddfc89b09e01a8c69aac04249e5c7c903069ea55628fa3a4793  Trade.lean
+1518be3d7f3c0b3c6938902199e1278565a09cf26225d65d2cc0335eeea3f135  Stable.lean
+b67bf057f6f9c392ab328099b2fc9c1a8a5c325120e9b09f808823d167fcc830  Gram.lean
+7eab70f574b9b8ea12ef326b7c6d90b532360131f92fdce264f1b7ce814bda2d  Conditional.lean
+9d477ba54b298f31546b03d4dae7293e4a6cf031a8316366b954e94eea7df41b  Ratio.lean
+27e5629ee5324fef0342af7a82abe978b15fada60ae65056175514b7572b3359  SingularFrame.lean
+343f40ea642b71cebf1f27898a80760216b149b757f0590c3d3e7c303700439b  PlaneSplit.lean
+a395a510c8d01fd2a0256d14a1689eb6ab5707bbc77cb33aeeec92ffd6bdd5b2  QuaternionRows.lean
+922940edb04d1c6450a5559e9eee7553449e5236cf9e00bdb2eb34d8ff80039d  Moments.lean
+42ca5e2a852da182eda075e704a83ef413fc8b95c5f1ceb689a87af9f7a90df6  Tests.lean
+8248e78fe6b980bf596197121b4ddeb8e2cc775cc2e72c28d80c9b4a815ac672  Tangent.lean
+b7a1852634b8eb38feaf17d1be2d932889335db23a210c1b28e8a5f48ecff636  PlaneChain.lean
+b97e9931b7ace17d5bfec44a8ba96ab9cb313c0430d4328d4f1716e25c311195  GraphReport.lean
+1d62d5a6390723631e4553715be6efb5e2fb150ccdc1c8cc93b9ee7520e4331c  Decoder.lean
+0156fd909974da77bbb5f35a439d6cdabc3188665ceb45ef6601dd6b0ef5857a  PairGame.lean
+ed460deeeb1193f159e3dea253d9964107acd3416932120832623d9d7b1f19ac  Bridge.lean
+2e20c97d0c41384ba1e1e821f08181f4ba48a07d52752e4d7049b18bb0b69f40  GraphCollision.lean
+94d840f6e1c28db1a40427b93579aef1b77de307e764bcdd8d0978e5bbb1f689  SmallKernel.lean
+6af626137e274c7a6d41f5f2b4e48a3143182ee05e0dd845fc41e038ff793dcd  PlaneClose.lean
+fd849cfa607f24f2e1f79d4c02c2fbc002efea260429cbf5c41f11e3737f2fa9  RowModel.lean
+f04ae823807fa9d1e987c3e2daa70a2bff7457ba198a2ec63bdbc5088d8a4b72  BaseGram.lean
+b533fd9c34b4d988c91c6e1eeffd6236e8cc690c116eb1678f0ab8eca9d2f92a  House.lean
+ba01cc6a18ef1f0442b64308a0efc35921508bd7e7ca70304848fdafba2df06d  GraphGap.lean
+d01fee5a3f1d7dd7360436982e8571e55dd7c46c87d7e19c3f19d7c17adafbda  SquareBall.lean
+66b3dbfe7da20057985425fadac61266dac9a751d3bf8c67eb14c7835a2445a6  ActionBall.lean
+a48f0832a7e0baae95f5b553bcb8ff19f7fd765f4a5f278c2a3410f11e116d4b  Unused.lean
+c1522d9bdb5a2d1feb828725283a8411d44ab65a4725b51a1e8e7d0d22e11c3d  OrderedFrame.lean
+a1de7c93c2522061f1f1f765007d58c7d7ef9f5933b5fa9a6a442f7951b0eb10  FixedPair.lean
+5c6c71b6a4be2280d3b1229edf199af89e5528cabcfb1cd9cbb41163173eb684  GraphLimit.lean
+9cbb56ff926d8c9ca1700fd1ad8bff0f37443b2f677cea6e1e3c8fe60b469cfc  PairLoss.lean
+PairLoss.lean:33:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PairLoss.lean:33:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+5de9fb69a715a718c03b3ad56c750e80fbbd87f5627c0ba64b33c997249e48e8  RowValue.lean
+533aba282fa1ef2c6a4b5a7a13153282c537b98d0e28eb07c484cebcec59b29d  GraphSeparation.lean
+a78dbe0af1b105fb5c71e31d0219704db769b9026119a73484e6c93f2634306b  GraphReadout.lean
+c1c844af8db885752ce406758e673c723042b1d5f904479f8491018ab942d42c  Wide.lean
+ba46ec7c8e7e1300683415513312a0c5347bf176533554656d6c9f287ac039db  RotateRows.lean
+28ebe5014659e25a903fffc925d3d15f91dea3675a6ddabb9da17eeb86d57cec  AlignRows.lean
+ea8562493d9b9414579dfe34f4d42a535aad046409afeb029120a1b08e799714  RateSlab.lean
+bc556facda2bbd809ac8ca31cec9b73cd45bd56ef37dfaf644632426f171578e  WeakFrame.lean
+08f34d15fdf0a86dfba86becc980269ed7ab16010c430d91c03b546678c1626f  Diagonal.lean
+72b26063899441d4005192b6d6d05efe7efca68ae2b7fc5835a4dada38824019  SlabNear.lean
+ef59a96b61e91615ede0b0235ab7f07c37f04825e14d838fbd3e9e09b51cc43b  SlabLoss.lean
+af667d18dde6fd111be0134149883c0d844bd0cb48745c1b0a058f46518a68e2  SlabMoments.lean
+b1a9d98df5cac2e428971f7e1a913596ccfcdf2fccaf3e4efc42893c736be535  Water.lean
+83b146f43ded5af1832b1f1b144716a46f09c14dc6c9cfbaeecffa31180ddc0e  SlabLaw.lean
+33c34ef9d172997b02e8161fdba421f3b2670014f03b15de0a39205472266bac  IsoBlocks.lean
+096631cfb1f430eb020f8c6e29c38b061d39f11cef1b9fdfdd7436a969aedd31  Mirror.lean
+621ee05f908fe46c9b06c2a81818f4f1b9b653adb6e28dfd40407cecf95fc861  Average.lean
+be1b81a121cf1911443395055f64d9cf6558d71e0b9a517e1acb0a870d860196  WaterSupport.lean
+ffffa12b650be84d34052a08ca60e64eb1a735b251361a4743fff7c2d0a24303  RateLaw.lean
+6818bd1ee4facb8dceaaf58e052e8b167243723758b8d55c959167484346d911  NuclearPenalty.lean
+218bba06bed068ef59ce189b5527008fe9ac959aba2c8f7f565371f134061ddb  IsoHead.lean
+acbfd883495274f8048dad14a659cc5c07537966cfbb82feffe93ab5f5886852  SymGame.lean
+1a2b83c2959074a5d125c4926921f99ec95352703e7c3844249219ac77815af5  CapPair.lean
+e528470915bda2bc2d739175fb7999c04421957bbc26996dc23d0f9369acb721  ProjectWater.lean
+883f4b7d713ebbde8f1681a20dda816b1aa32d268a56ca2a828e6d1e3217838b  RateEndpoint.lean
+52ca9a29d54492b605206e68e3e6d0e31cc1624e6b0380ded3245f86ce579830  CertificateRows.lean
+845c7158c62181efc8fbfda0eab3425ebbc1bf1a8c1fb5bcf477f1a8d8f26b10  IsoTail.lean
+c0dbcfed2f68dccd77943a7ca56804b94d3dcc2b37df526f1e86cfd22a480eca  Spin.lean
+IsoTail.lean:39:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+IsoTail.lean:39:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+61751e27f0083252c85247818bb19e7c3b96b80d8428c7721a104b243a1d86a5  Concrete.lean
+314ba94e2be4333dc0a7bd6e9274fd980500d6b067288b294ee4033b389d2ed4  FiberCompact.lean
+4c66918e655e19275e62652054195793a84e2fc4dcbbb2a44a412ca5d1e5a342  HullCompact.lean
+1205c90978e60736b51079d8663cec2df3d82c6b876ad7d07488a5407d5f257a  SpectralCertificate.lean
+bfddf0e25b66eee592e8fdcbee8476d03a7f233be582de6465686d9d385bc321  OrderedTurn.lean
+61dee8a213c4a4aaa85c96f125c8cd7c7003d750ad5b05792304b1a2fc66626d  UniformRate.lean
+aa6bdff32e2a643abf68b832c17491318fc03a84c5bc05d9453fed7c7355d1d3  IsoMix.lean
+HullCompact.lean:12:20: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+8b6148546a6b0f6c569f16471a695ab4975dd46f79ce058a09ff387b2b1039b7  FullDomain.lean
+5b48dfc024f13e30164554c59dec65b600aa3094ec2c59de668b0249c249e084  OrderedSeries.lean
+08931051e75f2346d7e6d9c225107efc25c9aa1cee3b26b9da4158d27d17c10f  GramPenalty.lean
+78fde91e4938f4e83a3429678beab6fafa2c63e66466a06252c9ba9b26d02e65  StrictSlope.lean
+04cca94d5fb8e4e3972618e701eee77e8669d2ce9d591d3827044e072a0455df  IsoExact.lean
+09673149c4a02856fd3b6c31430d8e390f80cc1fc81ac6be6256449e67d3b820  ConditionalValue.lean
+41f336d40f777c651061a3d903d873e817df6aa279d2e0fe4b2a2722a3204382  ConcreteSpectral.lean
+faa0c84c5e26999b9f4fb0d29dbf73f47dcf1f25bdfc3ba8895834cf5a595529  StrictPath.lean
+f31d0667e5c2da11b0a26d7fceb265ae5aea18a5790d72754b4cf2444a446ee5  IsoSpectrum.lean
+5ba2038214ae1ad6966586a457665549cebc2c113ae2881f53cd3ad06a7ca449  NuclearMed.lean
+StrictPath.lean:21:2: warning: Try this: intro i j k h
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+IsoSpectrum.lean:13:0: warning: automatically included section variable(s) unused in theorem `NNM.extend_diag`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+IsoSpectrum.lean:21:0: warning: automatically included section variable(s) unused in theorem `NNM.extend_spec`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+c3b10b92e120b8ff0880e569597cba8561624c3d7979fe5a4950e7b6fd208dd1  StrictContinuity.lean
+438bf758fccf42cadd98dfbd8a5f86100f0af96c269e93407288679d43efe8e4  IsoRecover.lean
+StrictContinuity.lean:7:0: warning: automatically included section variable(s) unused in theorem `NNM.jitter_zero`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+StrictContinuity.lean:28:0: warning: automatically included section variable(s) unused in theorem `NNM.path_eq`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+0ef2996fde5453c099d2f0d42daa143dadb134fac7ed096a18831557dd9eed68  StrictRate.lean
+6a7e2fd4a782362790397cf9909beb78bfa1bc6ebb2b22ab6a08c83737250e8a  SpinGrid.lean
+babceac0c9056c9901712ee1082d10c3bee0ac6a1ccc9cc89fc2ede13bd0c41a  SpinPath.lean
+5e6ac8b2e9c9a3ff2876ed3eb76608a83877796d045d8a427cc2a6e820ca6c6f  SpinGroups.lean
+SpinPath.lean:29:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SpinPath.lean:29:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SpinGroups.lean:21:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SpinGroups.lean:27:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SpinGroups.lean:21:17: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SpinGroups.lean:27:17: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+86c0746b51e0d008506e8f9de2bde997f5b8a97f484c774b0193833ff026a061  SpinSep.lean
+a1570126c05a8da2bdb17b946e528c3fefbd6a54a78ec46c998a801893dc8a84  SpinSpectrum.lean
+af7de6d350391d4ddecbf4c3e27acf18ff41fd59ec61dae7a56d2f6fba2058a4  SpinStable.lean
+592384c2c2edf88bf5229cdb6f5fb8b2d499563380b0e259386ead2eefd87031  SpinValue.lean
+18941fd651242f9bc841ba71219ea59e3d80f0609c60b389061e748672bb1a38  SpinGap.lean
+563146d101fc3313ac39037f99aed069cf9b25751a9772049562fa42793a4d24  NuclearSpread.lean
+NuclearSpread.lean:44:0: warning: automatically included section variable(s) unused in theorem `NNM.var_spread`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+bbf8e054118cfd0ddaa957305762aa2d5424f52f902ef480712cdfd2c08b92ff  SpinSpread.lean
+67fc7166c59c1879ff8e906dd2a1210f566de382fca564caeb942458390d0d88  StrictIso.lean
+5558e42207be6af8f6cfc08811f3016d86d3915e9927f54b083aad4c8805f104  StrictRisk.lean
+StrictRisk.lean:18:46: warning: Variable name `pf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+StrictRisk.lean:18:59: warning: Variable name `ph` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ph
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'NNM.scaled_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.avg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.compare_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pair_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.first_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.second_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.force_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.include_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mixed_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.honest_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pair_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.finite_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.vertex_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.common_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.block_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spectral_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.skew_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.skew_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.game_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.total_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weighted_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.trace_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.med_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.med_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.first_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.second_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.sqrt_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.stable_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.noise_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.combine_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.same_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gram_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.dual_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.primal_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.root_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.level_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.sum_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.support_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.minimax_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.finite_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cross_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cross_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.frame_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.plane_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.quat_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tiles_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tiles_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gram_cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.residual_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.test_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.verified_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.affine_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fill_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.moment_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.plane_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.joint_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.joint_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.joint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.decoder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.sign_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gram_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.unit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gram_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.outer_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spectral_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.all_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.graph_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.graph_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.graph_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.small_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.honest_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.plane_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.orth_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.polar_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.polar_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.base_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.house_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.house_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.report_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tile_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cutoff_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.entry_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.compact_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.square_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.joint_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.head_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gain_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.act_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.orth_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.unused_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.hidden_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cross_rows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fill_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.ordered_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.uniform_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tile_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.risk_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.zero_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tail_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.unit_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.graph_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.graph_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.energy_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fixed_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.ordinary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.wide_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.turn_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.turn_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.turn_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.turn_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.frame_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fill_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gang_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weak_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weak_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weak_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weak_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuclear_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gain_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gain_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rotate_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rotate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rotate_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.value_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.water_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.water_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.water_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.water_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pair_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slab_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.best_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.unit_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.avg_water' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.law_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.support_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.water_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.panel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.penalty_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.projected_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.twin_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.twin_nuclear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.twin_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.double_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.double_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.double_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.sym_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.fiber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.mirror_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.project_water' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.panel_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.panel_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rankRow_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.scale_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.rotate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tiny_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tiny_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tips_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.col_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cs_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.concrete_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.reward_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.normalized_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.compact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.test_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spectral_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.ordered_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pad_get' depends on axioms: [propext]
+'NNM.pad_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuclear_frobenius_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.full_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.weak_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.ordered_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gram_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.cost_as_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.eventually_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pow_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.slope_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_nuclear_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.conditional_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.row_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.concrete_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.path_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.strict_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.path_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.tiny_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuc_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.majority_medoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.jitter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.path_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.path_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuclear_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.iso_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.strict_frobenius_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.base_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.grid_nuc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.circle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.seed_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.chord_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.chord_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.chord_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.split_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.split_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.extend_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.full_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.double_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.chord_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.chord_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.stable_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.safe_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.gain_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuclear_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuc_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.pair_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.var_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.strict_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.nuc_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NNM.spin_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 312 named lemmas and theorems
