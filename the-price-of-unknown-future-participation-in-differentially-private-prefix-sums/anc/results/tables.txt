@@ -1,0 +1,10 @@
+128 4 causal upper 29.713, blind lower 46.157, savings >= 35.62%
+128 8 causal upper 89.194, blind lower 138.363, savings >= 35.53%
+1024 4 causal upper 37.307, blind lower 88.684, savings >= 57.93%
+1024 8 causal upper 102.226, blind lower 289.479, savings >= 64.68%
+0 8 [(np.float64(409.191119), np.float64(409.191285)), (np.float64(405.219762), np.float64(405.225413)), (np.float64(405.222632), np.float64(405.222924))]
+67 9 [(np.float64(468.174276), np.float64(468.174289)), (np.float64(467.3026), np.float64(467.303673)), (np.float64(467.3036), np.float64(467.303648))]
+134 10 [(np.float64(504.823524), np.float64(504.823526)), (np.float64(504.823467), np.float64(504.823554)), (np.float64(504.823524), np.float64(504.823526))]
+offset 0, K 8, B 409.19, C 405.22, O 405.22, savings 0.97%, sparse 1068.99
+offset 67, K 9, B 468.17, C 467.30, O 467.30, savings 0.19%, sparse 1209.99
+offset 134, K 10, B 504.82, C 504.82, O 504.82, savings 0.00%, sparse 1350.99

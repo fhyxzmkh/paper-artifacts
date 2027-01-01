@@ -1,0 +1,1194 @@
+\documentclass[11pt,letterpaper]{article}
+\input{authors}
+\newcommand{\PaperTitle}{The Price of Unknown Future Participation in Differentially Private Prefix Sums}
+\newcommand{\RunningTitle}{The Price of Unknown Future Participation}
+\newcommand{\PaperKeywords}{user-level differential privacy, continual observation, prefix sums, online algorithms, Gaussian mechanisms}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.52in,textheight=9in,centering,headheight=23pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{times}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,graphicx,booktabs,xcolor}
+\usepackage{fancyhdr,titlesec,needspace}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hyperfootnotes=false,unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183348}
+\definecolor{accent}{HTML}{096661}
+\hypersetup{pdftitle={\PaperTitle},pdfsubject={User-level differential privacy for continual release with public participation histories},pdfauthor={\PaperAuthors},pdfkeywords={\PaperKeywords},
+ linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true}
+\urlstyle{same}
+% Headers and headings
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}\RunningTitle}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!40}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.75em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .7ex minus .3ex}{1.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .5ex minus .3ex}{1ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{1.7ex plus .5ex minus .2ex}{.8em}
+\setcounter{secnumdepth}{2}
+% Spacing
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{16pt plus 2pt minus 3pt}
+\renewcommand{\arraystretch}{1.10}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.07}
+\raggedbottom
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=4500
+\allowdisplaybreaks[1]
+\newtheoremstyle{result}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Tree}{\mathrm{tree}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink} The Price of Unknown Future Participation\\[2pt]in Differentially Private Prefix Sums\par}
+\vspace{11pt}{\large\PaperByline\par}
+\vspace{5pt}{\footnotesize\PaperAffiliation\par}
+\vspace{7pt}{\small\color{ink}Preprint\enspace$\cdot$\enspace January 1, 2027\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item[]\small\textbf{\color{accent}Abstract.}\enspace
+A server releases a running sum under user-level differential privacy. It knows the horizon $T$ and learns who participates in each round before releasing that round's sum. Each user contributes at most $K$ times on a public schedule fixed in advance. We compare the minimum total mean squared error of a causal server with that of an oracle given the full schedule. Both use additive Gaussian noise with arbitrary temporal correlations. As $K$ grows, the worst-case ratio over families of schedules is of order $K$ if and only if $\log T=\Omega(K)$, even with one participant per round. With unrestricted participation per round, we obtain sharp bounds for two comparisons. At $K=T$, the ratio of worst-case errors grows as $\log^{3/2}T$, whereas the worst schedule-specific ratio grows as $\log^2 T$. The two rates coincide when we restrict attention to families in which the largest oracle error is at most a fixed factor $\delta>1$ times the smallest. The lower bounds extract an online allocation rule from the noise covariance. A Lean~4 proof establishes the horizon threshold in the covariance model.
+\end{list}
+
+\section{The cost of learning participation over time}
+A participant's first report changes every subsequent running sum. If that participant returns, the same privacy budget must also protect the later reports. A server choosing the noise for today's release therefore faces a tradeoff. Spending more of the budget now improves today's estimate but can make later releases more expensive.
+
+We isolate this tradeoff by giving the server the horizon and the entire family of possible participation schedules, which we call \emph{rosters}. Before each release the server observes the current participants. The realized roster is fixed in advance. Two rosters with a common history force the server to use the same noise law up to the point where they diverge. An oracle given the full roster can choose a different law from the first round.
+
+The cost of this information constraint depends on the time available for repeated participation. If each user contributes at most $K$ times, the worst loss relative to the oracle grows linearly in $K$ precisely when the horizon is at least exponential in $K$. At shorter horizons, the order of the loss depends on whether we compare worst-case errors or require a guarantee on each roster.
+
+\paragraph{Model.}
+Fix positive integers $T,K,d$. A roster $S=(P_1,\ldots,P_T)$ lists a nonempty finite set of users $P_t$ in each round $t$. The roster is public and exogenous. User $u$ contributes a vector in $\mathbb R^d$ at each time in $U_u=\{t:u\in P_t\}$, with $|U_u|\le K$. Neighboring inputs have the same roster. They differ only in one user's reports, each of which may change by any vector of Euclidean norm at most one. The direction may vary across visits.
+
+Let $A=A_T$ be the lower triangular matrix of ones, including the diagonal. It maps the $T$ round totals to their inclusive prefix sums. The server adds centered Gaussian noise independent of the reports, with covariance $\Sigma_S\otimes I_d$. We normalize the zero-concentrated differential privacy budget to $2\rho=1$. After whitening, the Gaussian divergence formula \cite[Lemma 2.5]{bun} then gives the feasibility condition
+\[
+ \|\Sigma_S^{-1/2}A\Delta\|_F^2\le1
+ \quad\text{for every legal single-user change }\Delta\in\mathbb R^{T\times d}.
+\]
+Here row $t$ of $\Delta$ is zero outside the chosen user's visits. Unit changes at individual times span the output space in each coordinate, so every feasible $\Sigma_S$ is positive definite. Its trace is the total mean squared error per coordinate. Changing the common privacy budget rescales all costs by the same factor.
+
+\paragraph{Information available to each policy.}
+Fix a nonempty finite family $\calF$ of possible rosters. Write $R(S)$ for the minimum feasible trace on $S$. A clairvoyant server may choose a separate covariance on each roster. A causal policy must use identical leading $t\times t$ covariance blocks on any two rosters that agree through round $t$. This condition is sufficient for sequential release because the positive-diagonal Cholesky factor of a leading block depends only on that block. A blind policy uses one covariance for the entire family.
+
+For a causal policy $M$, write $M(S)$ for its trace on $S$. Define the three worst-case costs
+\[
+ O=\max_{S\in\calF}R(S),\qquad
+ C=\inf_{M\ {\rm causal}}\max_{S\in\calF}M(S),\qquad
+ B=\inf_{M\ {\rm blind}}\max_{S\in\calF}M(S).
+\]
+Thus $O\le C\le B$. The ratio $C/O$ measures the cost of uncertainty about future identities. The ratio $B/C$ measures the gain from using identities already observed.
+
+\paragraph{Two comparisons with the oracle.}
+The rosters attaining the worst errors in $C$ and $O$ may differ. A server that needs a guarantee on \emph{each} roster instead faces
+\[
+ \Pi_{\calF}=\inf_{M\ {\rm causal}}\max_{S\in\calF}\frac{M(S)}{R(S)}
+ \ \ge\ \frac CO .
+\]
+The distinction appears in two rounds. Let $AA$ denote two reports from Alice and $AB$ one each from Alice and Bob. Every covariance feasible on $AA$ is feasible on $AB$, so $C/O=1$ on this family. The optimal first-round noise variances are $1+1/\sqrt2$ on $AA$ and $(1+3/\sqrt5)/2$ on $AB$. The best common choice gives $\Pi_{\calF}\simeq1.04647$ (Appendix~\ref{app:norm}).
+
+Write $\Gamma(T,K)=\sup_{\calF}C/O$ and $\Pi(T,K)=\sup_{\calF}\Pi_{\calF}$. A subscript $1$ restricts the supremum to one reporter per round. We suppress the common dimension $d$ because all bounds are uniform in $d$. Throughout, put
+\[
+ k=\min(K,T),\qquad L=1+\lfloor\log_2T\rfloor,\qquad
+ P=1+\max\{0,\log_2(k/L)\}.
+\]
+Unmarked logarithms are natural. We write $\lesssim$ and $\asymp$ for inequalities up to absolute constants and two-sided bounds of this kind, respectively.
+
+\subsection{Main results}
+
+\begin{theorem}[Ratio of worst-case errors]\label{th:joint}
+With no restriction on the number of reporters in a round,
+\[
+ \Gamma(T,K)\asymp \min\{k,L\sqrt P\}.
+\]
+\end{theorem}
+
+When $k$ is much larger than $L$, our lower bound uses many simultaneous reports. At $K=T$ the population in this construction grows faster than any polynomial in $T$. Restricting each round to one person changes the available constructions and improves the upper bound.
+
+\begin{theorem}[One reporter per round and the horizon threshold]\label{th:one}
+Uniformly in $d,T,K$,
+\[
+ \min\{k,L\}\ \lesssim\ \Gamma_1(T,K)\le\Pi_1(T,K)
+ \ \lesssim\ \min\{k,L(1+\log P)\}.
+\]
+Along any sequence with $K\to\infty$, each $X\in\{\Gamma_1,\Pi_1,\Gamma,\Pi\}$ satisfies
+\[
+ X(T,K)=\Theta(K)\quad\Longleftrightarrow\quad\log T=\Omega(K).
+\]
+\end{theorem}
+
+The threshold describes the worst family at each parameter pair. Appendix~\ref{sec:explicit} gives the explicit bound $\Gamma_1\ge K/100$ for $T\ge2^{16K}$. A second proof, formalized in Lean~4, establishes the equivalence for all four ratios using the finite bounds in Proposition~\ref{prop:sandwich}.
+
+\begin{theorem}[Pathwise error and variation in oracle cost]\label{th:spread}
+For $\delta\ge1$, write $\Pi^{\rm spr}_\delta$ for the supremum of $\Pi_{\calF}$ over families with $\max_S R(S)/\min_S R(S)\le\delta$. Put $Q=\min\{P,1+\log_2\delta\}$. With unrestricted simultaneous participation,
+\[
+ \Pi(T,K)\asymp\min\{k,LP\},\qquad
+ \Pi^{\rm spr}_\delta(T,K)\asymp\min\{k,L\sqrt{PQ}\}
+ \quad(\delta\ge2).
+\]
+The spread upper bound holds for every $\delta\ge1$. For each fixed $\delta>1$,
+\[
+ \Pi^{\rm spr}_\delta(T,K)\asymp_\delta\min\{k,L\sqrt P\}.
+\]
+Only the last display allows the constants to depend on $\delta$. The unrestricted pathwise upper bound uses only $T,K$ and the public history.
+\end{theorem}
+
+For each fixed spread cap above one, the worst pathwise ratio therefore has the same order as $\Gamma$. For $1<\delta<2$, Section~\ref{sec:padding} gives a lower bound of order $(\delta-1)\min\{k,L\sqrt P\}$. The sharp dependence on $\delta$ near one remains open.
+
+At $K=T$, Theorems~\ref{th:joint} and~\ref{th:spread} give $\Gamma\asymp\log^{3/2}T$ and $\Pi\asymp\log^2 T$. The difference can be even more pronounced on a single family. Section~\ref{sec:stopped} constructs one with $C/O=1$ and $\Pi_{\calF}\asymp\log^2 T$. A single expensive roster can determine both worst-case costs while hiding a large relative loss on another roster.
+
+\paragraph{Derivation of the horizon threshold.}
+All four ratios lie between constant multiples of $\min(k,L)$ and $\min(k,LP)$. Since $T\ge L$, the lower bound is of order $\min(K,L)$. For $x=k/L\ge1$, $\log x=2\log\sqrt x\le2\sqrt x$ gives $LP\lesssim\sqrt{kL}$. For $k\le L$ we have $k\le\sqrt{kL}$. Thus $X\ge cK$ forces $L\gtrsim c^2K$, and conversely $L=\Omega(K)$ implies $X=\Theta(K)$. The rounding in $L$ is immaterial as $K\to\infty$.
+
+\paragraph{Proof strategy.}
+For the upper bounds, we partition time into dyadic intervals. A concentration of visits by one user within an interval raises the variance that even the oracle must pay on later outputs. A weighted bound on these costs lets the causal server set a variance as each interval ends.
+
+For the lower bounds, we extract a sequence of allocations from the Cholesky factor of any feasible covariance. A large allocation reduces the current error but leaves less capacity for returning users. A recursive construction selects the users who return. Interleaving their reports implements each allocation decision with one reporter per round. To separate the two error comparisons we end repeated participation at different times and fill the remaining rounds with new users. Every comparison still includes all $T$ outputs.
+
+\subsection{Related work}
+
+\paragraph{Participation constraints.}
+Choquette-Choo et al.~\cite[Definition 1]{choquette} define sensitivity for a prescribed collection of participation sets. This framework covers two endpoints of our comparison. On a fixed roster the collection consists of its users' supports. Taking the union across rosters gives the constraints for a blind covariance. A causal policy may start using different covariances as soon as two rosters diverge.
+
+Minimum separation between visits also permits sharper sensitivity bounds \cite{banded,kalinin,meanmf}. Andersson et al.~\cite[Proposition 40 and Lemma 42]{andersson} study an unknown stream length. Their lower bound also applies at a fixed finite horizon, since a single factorization must protect every admissible pattern. A covariance chosen for a realized roster need only protect the supports present on that roster. Our horizon is known throughout.
+
+\paragraph{Learning from arrivals.}
+Dong, Luo and Yi~\cite[Algorithm 5]{dong} adjust a contribution threshold during continual release. George et al.~\cite{george} estimate a population mean under arbitrary user arrival orders. Here the expected release equals the running sum on every input. We compare two policies that see the same public history and differ only in their access to future identities.
+
+\paragraph{Online factorization.}
+Nikolov, Tang and Ullman~\cite{ntu} study queries revealed one row at a time. Nikolov and Tang~\cite{nt} also allow queries to depend on previous answers. Our scalar problem admits a row-arrival encoding $X_S$ with oracle cost $\gamma_F(X_S)^2$. The average-factorization subroutine of \cite[Section 4.1]{ntu} uses $\gamma_F(X_S^\top)$ up to normalization. For one reporter per round and fixed $T,K$ and user universe, this transposed benchmark is identical across all rosters. Yet at $T=K^3$ the oracle costs of two such rosters can differ by a factor of order $K^2/\log^2 K$ (Proposition~\ref{prop:gram}).
+
+\paragraph{Proof techniques.}
+We use multiscale projections related to those in \cite{lin,turnstile}. Harrison and Leeman~\cite{tightcount} prove event-level lower bounds for maximum error, mean squared error and maximum per-coordinate expected squared error. Appendix~\ref{app:tree} compares a specified independent-noise tree with an unrestricted oracle under repeated participation. Our allocation game builds on the high-load selection rule of Tr\"obst and Udwani~\cite[Theorem 5 and Figure 2]{troebst}. We need a reciprocal cost bound and a small enough label pool to encode the game within the horizon. Appendix~\ref{sec:population} explains how a result on generalized network design \cite[Theorem 6]{nw} also yields the order of our allocation upper bound.
+
+\section{A depth estimate for the oracle}\label{sec:depth}
+Repeated visits can raise the oracle cost even when the visits occur in disjoint intervals and different users account for the largest counts. We first prove a weighted inequality that captures this effect. Write $\|\cdot\|_*$ for the nuclear norm. If the columns $f_i$ of a matrix satisfy $\|\Sigma^{-1/2}Af_i\|_2\le1$, then for any scalars $a_i$ and $F_{:i}=a_i f_i$,
+\begin{equation}\label{eq:cert}
+ \|AF\|_*\le\|\Sigma^{1/2}\|_F\|\Sigma^{-1/2}AF\|_F
+ \le\sqrt{\tr\Sigma\sum_i a_i^2}.
+\end{equation}
+A legal scalar change along one coordinate satisfies the hypothesis. In particular, taking standard basis columns gives $R(S)\gtrsim TL^2$. We use
+$\|A_n\|_*=n\log n/\pi+O(n)$, obtained by summing the singular values
+$[2\sin((2i-1)\pi/(4n+2))]^{-1}$ from the first-difference inverse.
+
+Partition the horizon into consecutive intervals whose lengths are the powers of two in the binary expansion of $T$, in decreasing order. Each interval is the root of a complete binary tree. Number left children by the number of left steps from the root, including the last step. For $j\ge1$ the family $\calI_j$ of index-$j$ left children is disjoint. Its members can have very different lengths.
+
+\begin{lemma}[A fixed left-step index]\label{lem:rank}
+For each $I\in\calI_j$ choose a nonnegative vector $f_I$ supported in $I$ with $\|\Sigma^{-1/2}Af_I\|_2\le1$. Write $h_I=\|f_I\|_1$. Then
+\[
+ \sum_{I\in\calI_j}|I|h_I^2\ \lesssim\ \frac{\tr\Sigma}{j^2}.
+\]
+The vectors can depend on $\Sigma$ and need not be legal changes themselves.
+\end{lemma}
+\begin{proof}
+For $B\in\calI_1$ put $H_B=\max_{I\in\calI_j:I\subseteq B} h_I$ with empty maximum zero. The column attaining $H_B$ has already accumulated its full mass at every row of the right sibling of $B$. Cauchy--Schwarz therefore bounds the variance on each such row below by $H_B^2$. In each root, first-left intervals follow the right spine. The first halves of their right siblings are disjoint, using the entire sibling if it has length one. Consequently
+\begin{equation}\label{eq:first}
+ \sum_{B\in\calI_1}|B|H_B^2\le2\tr\Sigma .
+\end{equation}
+
+For every dyadic node $J$ of length $b\ge4$, including right children and roots, define $x_J,y_J$ supported on $J$ with magnitude $b^{-1/2}$ and signs $(+,-)$ on halves and $(-,+,+,-)$ on quarters, respectively. Each family is orthonormal. For immediate nesting, the smaller $y$ has zero sum on each half, where the larger $y$ is constant. For deeper nesting the larger vector is constant on the smaller support. Thus $\|\sum_J y_J x_J^\top\|_{\rm op}\le1$.
+
+Fix any subcollection $\mathcal G\subseteq\calI_j$. Give $F$ the same column $h_I f_I$ at every $t\in I\in\mathcal G$, with zero columns elsewhere. Set $S_{\mathcal G}=\sum_{I\in\mathcal G}|I|h_I^2$. By \eqref{eq:cert},
+\[
+ \sqrt{\tr\Sigma\,S_{\mathcal G}}\ge\|AF\|_*\ge\sum_J y_J^\top AF x_J .
+\]
+For the contribution of one $I$, nodes disjoint from $I$ vanish on the input side. Nodes inside $I$, including $I$, cancel because the columns are constant there. For a strict ancestor $J$, $x_J$ has constant sign on $I$ and $y_J^\top A e_s$ has the matching weak sign for all $s\in I$. Indeed $x_J(s)y_J^\top A e_s=\min(i,b/2-i)/b$ with $i$ the zero-based offset modulo $b/2$. Thus all contributions are nonnegative. If the next three address bits below $J$ are $001$, where left means zero, $I$ lies in the second eighth and this contribution is at least $|I|h_I^2/8$.
+
+Inside $B\in\calI_1$ with descendants at index $j$, each such $I$ has at least $j-1$ address bits below $B$. Divide the first $3r$ of them into $r=\lfloor(j-1)/3\rfloor$ consecutive triples. At a uniform time in $B$ the number of $001$ triples is binomial with parameters $r,1/8$. Every address in a given $I$ has the same first $3r$ bits below $B$, so the test selects or rejects the whole interval. Take $\mathcal G$ to consist of intervals with at least $r/16$ successes. For $j\ge8$, $r\gtrsim j$, so the pairing is at least $c j S_{\mathcal G}$ and $S_{\mathcal G}\lesssim\tr\Sigma/j^2$. A Chernoff bound puts the remaining intervals in a set of length at most $|B|\exp(-r/64)$ in each $B$. Their weighted sum is bounded by \eqref{eq:first} times $\exp(-r/64)$. For $j<8$ use \eqref{eq:first} directly.
+\end{proof}
+
+\section{Causal upper bounds}
+At the last round $e(I)$ of each root or left child $I$, store its sum with independent Gaussian noise. To answer a prefix, add the stored sums of the maximal completed intervals it contains. A left child contributes to exactly $|I|$ outputs, starting at its own completion and ending just before its parent completes. Root $i$ of length $b_i$ is used $w_i=1+\sum_{\ell>i} b_\ell$ times. Write $h_I=\max_u|U_u\cap I|$. Taking indicators of maximizing users in Lemma~\ref{lem:rank} is legal.
+
+\begin{lemma}[Time-dependent charges]\label{lem:charges}
+Suppose the positive charge scale $b(t)$ depends only on the public history through $t$, is nondecreasing on each path, and satisfies $\sum_{t\in U_u}1/b(t)\le1$ for each user on every allowed path. Then there is a single causal mechanism whose trace on every roster satisfies
+\[
+ \tr\Sigma_S^{\rm alg}\ \lesssim\ L\sqrt{R(S)}\,\|b\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+Use variance $L h_I b(e(I))$ on roots and $2\sqrt{Lj}\,h_I b(e(I))$ on $I\in\calI_j$. Write $v_I$ for the chosen variance. A user with $r_I$ visits to $I$ contributes a vector of norm at most $r_I$ to the change in its sum. The resulting energy is at most $r_I^2/v_I\le r_I h_I/v_I$, so charging $h_I/v_I$ per visit suffices. An occurrence at $t$ pays at most
+\[
+ \frac1{b(t)}\left(\frac1L+\frac1{2\sqrt L}\sum_{j=1}^{L-1} j^{-1/2}\right)\le\frac1{b(t)}.
+\]
+For $L\ge2$ use $\sum_{j=1}^{L-1} j^{-1/2}\le2\sqrt{L-1}-1$. This covers arbitrary vector reports.
+
+For each $j$, $\sum_{I\in\calI_j}|I|b(e(I))^2\le 2\|b\|_2^2$. Indeed, a nonnegative nondecreasing sequence $b^2$ is a nonnegative linear combination of suffix indicators, so it suffices to test one suffix. Intervals fully in the suffix are disjoint and at most one crosses its start. That interval has length at most the suffix length since its right sibling follows it. By Cauchy--Schwarz and Lemma~\ref{lem:rank}, the cost for index $j$ is at most a constant times $\sqrt{L/j}\sqrt{R(S)}\|b\|_2$. Sum over $j$.
+
+For roots, $w_i\le 2 b_{i+1}$ when the next root exists, so $\sum_i w_i b(e(I_i))^2\le3\|b\|_2^2$. All rows in the next root have oracle variance at least $h_{I_i}^2$. Using the final output for the last root gives $\sum_i w_i h_{I_i}^2\le3R(S)$. Apply Cauchy--Schwarz again.
+\end{proof}
+
+The constant choice $b(t)=k$ gives trace $O(k)R(S)$ because $R(S)\gtrsim TL^2$. For a sharper bound when $k$ is large, we use the fact that an early report affects more outputs than a late one.
+
+\begin{lemma}[Remaining lifetimes]\label{lem:tail}
+Every user on a fixed path satisfies
+$\sum_{t\in U_u}\sqrt{T-t+1}\le3\sqrt{R(S)}$.
+\end{lemma}
+\begin{proof}
+Let $G_i$ contain times with remaining lifetime in $[2^i,2^{i+1})$ and $r_i=|G_i\cap U_u|$. For an oracle covariance let $E_i$ be the squared whitened norm of the prefix image of $\one_{G_i\cap U_u}$. Assign independent random signs to these groups. All joint changes are legal, so $\sum_i E_i\le1$. For $i\ge1$ with $G_i$ nonempty, all $2^{i-1}$ rows of $G_{i-1}$ receive a shift $r_i$. Hence
+$2^{i-1}r_i^2\le E_i \sum_{s\in G_{i-1}}\Sigma_{ss}$.
+Sum the square roots and use Cauchy--Schwarz. The lifetime sum for $i\ge1$ is at most twice the resulting bound $\sqrt{R(S)}$. The final singleton contributes at most $1$.
+\end{proof}
+
+Suppose $k\ge L$. Put $\tau_t=T-t+1$ and set
+\[
+ z_t=\min\{k,\max\{L,\sqrt{O/(P\tau_t)}\}\},\qquad b(t)=4\sqrt P\, z_t .
+\]
+The visits with $z_t=k$ contribute at most one to $\sum_{t\in U_u}1/z_t$. At each remaining visit $1/z_t\le\sqrt{P\tau_t/O}$. Lemma~\ref{lem:tail} and $R(S)\le O$ bound their contribution by $3\sqrt P$. Hence $\sum_{t\in U_u}1/b(t)\le1$. Moreover,
+\[
+ \sum_t z_t^2\le TL^2+\sum_{r=1}^T\min\{k^2,O/(Pr)\}
+ \ \lesssim\ TL^2+\frac OP(1+\log_+(TPk^2/O))\ \lesssim\ O ,
+\]
+where $\log_+x=\max(0,\log x)$ and $O\gtrsim TL^2$. The integral of the decreasing summand from zero bounds the sum. For the last inequality, $TPk^2/O\lesssim P(k/L)^2$, whose positive log is $O(P)$. Lemma~\ref{lem:charges} gives $C\lesssim L\sqrt P\,O$. This estimate uses $O$ and controls the maximum loss over the family. Section~\ref{sec:stopped} shows why the order of normalization matters.
+
+\subsection{Adapting to the oracle cost on each roster}\label{sec:spreadup}
+The previous schedule uses $O$ to set the noise scale. On a roster with $R(S)\ll O$, this choice may spend much more than the pathwise benchmark permits. We first give a schedule that learns its scale from visit counts alone.
+For $k\le L$ take $b(t)=k$. For $k>L$, put $m_t=\max_u |U_u\cap[1,t]|$ and take $b(t)=P\max(L,m_t)$. Each user's $r$th occurrence costs at most $1/(P\max(L,r))$, so the sum is at most one by harmonic summation. On this path, a legal aligned change attains shift $m_t$ on row $t$, hence $\sum_t m_t^2\le R(S)$. Lemma~\ref{lem:charges} gives a pathwise ratio $O(LP)$, proving the unrestricted upper bound and the case $Q=P$.
+
+Suppose $k\ge L$ and $Q<P$. Set $B_*=\sqrt{\min_{S\in\calF} R(S)}$ and define
+\[
+ W_t=\max\left\{B_*,\ \frac13\max_u\sum_{i\le t:\,u\in P_i}\sqrt{\tau_i}\right\},
+ \qquad B_t=B_*\,2^{\lceil\log_2(W_t/B_*)\rceil}.
+\]
+By Lemma~\ref{lem:tail}, $B_t\le2\sqrt{R(S)}$. The sequence is nondecreasing and takes at most $1+\lceil(\log_2\delta)/2\rceil\le2Q$ values. For $\tau_t>T(L/k)^2$ let $s$ be the first time of the current constant stretch of $B_t$. Put $a_t=\log(\tau_s/\tau_t)$ and
+\[
+ b(t)=16\min\left\{ k,\ \frac{B_t}{\sqrt{\tau_t}}\,
+                 \frac{Q}{1+a_tQ/(4P)}\right\}.
+\]
+At all later times set $b(t)=16k$. The schedule is nondecreasing within a stretch since the log derivative of the uncapped expression in $a_t$ is at least $1/2-Q/(4P)>0$. It also increases at a change of stretch before capping.
+
+The capped and late terms in the charge of any user total at most $1/16$. Within an early stretch at value $B$, that user's sum of $\sqrt{\tau_t}$ is at most $3B$, by the definition of $W_t$ at its last early time. Thus the uncapped charge is at most
+\[
+ \frac3{16}\sum_{\rm stretches}\left(\frac1Q+\frac{a_{\rm last}}{4P}\right)
+ \le\frac3{16}\left(2+\frac12\right).
+\]
+Here the stretches are restricted to early times and their total log length is at most $2\log(k/L)\le2P$.
+
+Within one stretch, the squared uncapped expression divided by $16^2 B^2$ sums to at most
+\[
+ Q^2+\int_0^\infty\frac{Q^2\,da}{(1+aQ/(4P))^2}=Q^2+4PQ .
+\]
+Indeed the summand as a function of remaining time $r$ is $Q^2/[r(1+Q\log(\tau_s/r)/(4P))^2]$, decreasing in $r$ on this range. Keep its largest term and integrate the rest. The distinct squared values $B^2$ sum to at most $16R(S)/3$. Late times cost at most $16^2 TL^2$ in squared norm. Lemma~\ref{lem:charges} now gives the ratio $O(L\sqrt{PQ})$. This branch only needs a lower scale $B_*$ and the spread bound, in addition to the horizon and cap.
+
+For a single reporter, Appendix~\ref{app:split} improves the upper bound to $O(\min(k,L(1+\log P)))$. In particular, the upper bound at $K=T$ is $O(L(1+\log L))$, which is $o(L^{3/2})$.
+
+\section{A recursive family of allocations}
+We isolate the online decision underlying the lower bound. At stage $s$ a nonempty label set $Q_s$ arrives. The rule chooses $e_s>0$ irrevocably, subject to $\sum_{s:u\in Q_s}e_s\le1$ for each label $u$. Its cost is $\sum_s 1/e_s$. A large allocation reduces the current cost but leaves less capacity for every label that returns.
+
+We adapt the partition and selection rule of Tr\"obst and Udwani~\cite[Theorem 5, Figure 2]{troebst}. The challenge here is to keep the offline reciprocal cost small and to limit the number of labels. In the single-reporter encoding each label needs its own time slot, so the label count directly affects the horizon.
+
+\begin{lemma}[Recursive selection]\label{lem:game}
+For every power of two $D$ there is a finite family with $D$ layers of $D^2$ stages each, starting from $16^{D-1}$ labels. Each label appears at most once per layer. Every path admits an offline allocation of cost at most $5D^3$. Every feasible causal rule has a path of cost at least $D^4$.
+\end{lemma}
+\begin{proof}
+Call the labels retained at the end of a game its winners. We maintain a nonempty set of winners whose members have appeared in exactly the same stages, one per layer. If the pool is a multiple of the minimum size, replicate each label equally many times. For $D=1$ present the whole pool and return it.
+
+For $D=2s$, partition the pool into four equal parts and play four copies of the $s$-game side by side. In each layer interleave the stages of the four copies in a fixed order. Their label pools are disjoint. Select one copy and retain its winning set. Split that set equally among four new $s$-games, again played side by side, for the second half. Select one second-half winner and return it. Its members have the retained first-half history followed by the chosen second-half history. Include every selection in the family. The number of stages per layer is $4s^2=D^2$.
+
+If $a_s$ is the reduction factor of the pool, then $a_1=1$ and $a_{2s}=16a_s^2$, giving $a_D=16^{D-1}$. In fact an input of $16a_s^2$ gives $4a_s^2$ labels per first copy, $4a_s$ survivors from the selected copy and $a_s$ initial labels per second copy. All divisions are integral.
+
+For a fixed rule select in each group of four the winner with largest sum of allocations on its history. Inductively, the final winning sum is at least $D^{-2}\sum_j e_j$, where $j$ ranges over all stages of the game. Indeed in each half the maximum is at least a quarter of the sum of the four winners' values, each of which dominates its own total divided by $s^2$. The induction holds for arbitrary realized nonnegative allocations, including ones depending on other copies. Selections occur only after the relevant stages have been allocated. A returned label has budget one. Hence $\sum_j e_j\le D^2$. Cauchy--Schwarz gives $\sum_j1/e_j\ge(D^3)^2/D^2=D^4$. The construction picks a path for a fixed causal rule without using any noisy outputs.
+
+For the oracle, let $r_1=1$ be a cost bound. Take four first-half solutions of cost at most $r_s$ each. Cap the $s$ stages on the retained history at $x/s$ each. This adds at most $s^2/x$ and leaves at least $1-x$ for every continuing label. Scale the four second-half solutions by $1-x$. Optimizing gives the bound
+\[
+ r_{2s}=4r_s+\min_{0<x<1}\{s^2/x+4r_s/(1-x)\}
+       =4r_s+(s+2\sqrt{r_s})^2 .
+\]
+The triangle inequality gives $\sqrt{r_{2s}}\le\sqrt{8r_s}+s$. With $u_s=\sqrt{r_s/s^3}$ we obtain $u_{2s}\le u_s+1/\sqrt{8s}$, so
+$u_D\le1+1/(\sqrt8-2)<\sqrt5$.
+\end{proof}
+
+\paragraph{Label count for a single chain.}
+Consider instead a single chain that at layer $j$ partitions the surviving pool into $m_j$ nonempty parts, presents those parts and retains just one. Assume the widths are fixed in advance and every branch can continue. Write $m=\sum_j m_j$ and $A_*=\sum_j\sqrt{m_j}$. Assigning $\sqrt{m_j}/A_*$ to each stage of layer $j$ costs $A_*^2$. Any oracle pays at least $\max\{D^2,m\}$ since there is a final survivor. A ratio at least $cD$ thus requires $A_*^2\ge cD\max\{D^2,m\}$, implying $m\ge cD^2$ by Cauchy--Schwarz. Layers of width below $cm/(4D)$ contribute at most $\sqrt{cDm}/2$ to $A_*$. Applying Cauchy--Schwarz to the remainder shows that at least $cD/4$ layers have width at least $cm/(4D)$. The initial pool must therefore have size at least
+\[
+ \prod_j m_j\ge (c^2 D/4)^{cD/4}=\exp(\Omega(D\log D))
+\]
+for large $D$. The recursive construction escapes this restriction by running several subgames side by side. Conversely, for polynomially many stages the allocation price bound in Section~\ref{sec:population}, applied with unit weights and binary coefficients, implies that any order-$D$ separation needs $\exp(\Omega(D))$ labels. Thus the recursive pool is of the correct exponential order within that allocation model.
+
+\section{From allocations to Gaussian prefix mechanisms}\label{sec:transfer}
+Each stage will consist of repeated scans. A scan gives a user one or more opportunities to report. The scan index distinguishes users who share a label. This lets us average privacy constraints across scans while retaining a long prefix matrix inside each stage.
+
+\paragraph{Encoding a stage.} Group the $D=pd_0$ layers into $p$ consecutive epochs of $d_0$ layers each. Put $M=D^2$ stages per layer and $m=D^3$ stages overall. In epoch $a=0,\ldots,p-1$ let $h_a=2^a$ and choose integer scan widths $w_a$ satisfying $w_a h_a^2=w_0$ and $w_a\ge2h_a$. Each stage consists of $n$ scans, with the same $n$ throughout. Its length is $N_a=nw_a$. Define $W=nw_0$. For each label $u$ create one user $(u,i)$ for each scan index $i$. The same pair denotes the same user across stages. We use two encodings.
+\begin{itemize}
+ \item In the simultaneous encoding, for each of the first $h_a$ rounds of scan $i$ all $(u,i)$ whose labels are in the stage report together. In the remaining slots put distinct one-time users.
+ \item For the single-person encoding, take $p=1$, $h_0=1$ and $w_0\ge16^{D-1}$. Assign each label in the original pool a fixed slot in every scan. The user assigned to that slot reports if the label is present. Fill unused slots with one-time users.
+\end{itemize}
+Give every filler a unique identity indexed by absolute time, distinct from all pairs. A user $(u,i)$ reports at most $d_0(2^p-1)$ times. Prepend any leftover rounds as fresh singletons to reach horizon $T$. The active length is $M d_0 n\sum_a w_a$.
+
+\begin{lemma}[Finite transfer]\label{lem:transfer}
+Assume $n\ge2$, $\log n\gtrsim L$, $pd_0^2\lesssim L^2$ and $(1+\log M)^2\lesssim d_0$. For either encoding, when the active length is at least $T/2$,
+\[
+ C\gtrsim W L^2 D^4,\qquad O\lesssim W L^2 D^3.
+\]
+Implicit constants depend only on the absolute constants in the hypotheses.
+\end{lemma}
+\begin{proof}
+We first extract a feasible allocation from a causal covariance. We then construct an oracle covariance from an offline allocation.
+
+\paragraph{Extracting a causal allocation.}
+Fix a causal policy and a path. Let $H$ be the Cholesky factor of its covariance with positive diagonal. In stage $s$ of epoch $a$, the diagonal block of $H^{-1}A$ is $Q_s=H_{ss}^{-1}A_{N_a}$. For label $u$ present in that stage let the $i$th column of $F_{su}$ indicate all the slots of $(u,i)$ within that stage. Define
+\[
+ e_{su}=\frac1n\|Q_s F_{su}\|_F^2,\qquad
+ e_s=\min_{u\text{ present}} e_{su}.
+\]
+Each $e_{su}$ is positive because $Q_s$ is invertible. Fix a user $(u,i)$ and give all of its reports in stage $s$ the same random sign in one coordinate, independently across stages. The expected squared norm of the full whitened shift is the sum of the squared norms of the individual stage responses. Privacy bounds this sum by one. Restrict each response to the rows of its own stage and average over $i$ to obtain $\sum_{s:u\text{ present}}e_{su}\le1$. This use of random signs is related to the random-subset argument in \cite[Lemma 6]{kalinin}. The full stage history determines $H_{ss}$, so $e_s$ is a causal allocation. This argument allows arbitrary temporal correlations. For a single reporter, Appendix~\ref{app:formal} gives an allocation using only stage traces, and Appendix~\ref{app:public} verifies the resulting family and path selection.
+
+In the simultaneous case keep the rows from slot $h_a$ through the end of each scan in $A_{N_a}F_{su}$. This gives $h_a(A_n\otimes\one_{w_a-h_a+1})$. In the single-person case keep the first $n-1$ columns and the consecutive $(n-1)w_0$ rows starting at the label's slot in the first scan. This gives $A_{n-1}\otimes\one_{w_0}$. Row and column restrictions contract nuclear norm. In both cases,
+\[
+ n e_{su}\|H_{ss}\|_F^2\ \ge\ \|A_{N_a} F_{su}\|_*^2
+ \ \gtrsim\ h_a^2 w_a n^2\log^2 n .
+\]
+Choosing the minimizing label yields the local estimate
+\begin{equation}\label{eq:localtransfer}
+ \tr\Sigma_{ss}\ge\|H_{ss}\|_F^2
+ \gtrsim n w_a h_a^2\log^2(n)/e_s .
+\end{equation}
+For the simultaneous encoding, this estimate and the allocation argument require only $n\ge2$, $w_a\ge2h_a$ and the stated scan structure. Neither uses a common value of $w_a h_a^2$ across epochs or the condition on $pd_0^2$. Under the hypotheses of this lemma, $n w_a h_a^2=W$ and $\log n\gtrsim L$. Summing over stages and applying Lemma~\ref{lem:game} proves the causal lower bound.
+
+\paragraph{Constructing the oracle.}
+Fix an offline allocation of cost at most $5D^3$. On $r$ inputs, a single-participation prefix mechanism with energy at most $\epsilon$ for one unit change has maximum row variance $O((1+\log r)^2/\epsilon)$. Indeed the triangular Toeplitz matrix with coefficients $4^{-i}\binom{2i}{i}$ squares to $A_r$ and both maximum row and column squared norms are $O(1+\log r)$. Use three independent channels.
+\begin{enumerate}
+ \item Within each stage run a fresh local prefix mechanism at unit-change energy $e_s/(3h_a^2)$. A user's $h_a$ changes cost at most $e_s/3$ by the triangle inequality.
+ \item Within each layer run a prefix mechanism on its $M$ stage totals at unit-change energy $1/(3D h_a^2)$. In stage $i$, add the prefix through stage $i-1$ of that layer, even on the last round of stage $i$. Each user affects at most one stage per layer and pays at most $1/(3D)$ there.
+ \item Store each layer total independently at variance $3D h_a^2$ and add only the totals of layers strictly preceding the current layer. Again a user pays at most $1/(3D)$ per layer.
+\end{enumerate}
+In particular, at any active time in layer $\ell$, stage $i$ of that layer and local round $r$, the output is
+\[
+ \widehat{\text{padding total}}+
+ \sum_{b<\ell}\widehat{\text{layer total}}_b+
+ \widehat{\text{stage prefix}}_\ell(i-1)+
+ \widehat{\text{local prefix}}_{\ell,i}(r).
+\]
+Empty terms are zero. The first channel costs at most a constant times $\sum_s N_a h_a^2 L^2/e_s\lesssim WL^2 D^3$, using the epoch of each stage. On a row in epoch $a$, the second channel costs $O(D h_a^2(1+\log M)^2)$ and the third costs $O(D d_0 h_a^2)$, since $\sum_{b\le a}4^b\lesssim4^a$. Both are $O(L^2 h_a^2)$ by the hypotheses. Each stage therefore contributes $O(WL^2)$ from these channels. The fresh initial padding, if present, uses a separate local prefix and independent noisy total at half budget each. Its total cost including carry is $O(TL^2)\lesssim D^3WL^2$. No user crosses the padding boundary.
+\end{proof}
+
+\subsection{Choosing integral parameters}
+Write $[x]_2=2^{\lfloor\log_2 x\rfloor}$ for $x\ge1$. It suffices to consider large $L$, since $C/O\ge1$ handles the remaining bounded values after changing constants.
+
+\paragraph{Single-person streams.}
+Choose
+\[
+ D=[\min(k,L/16)]_2,\quad p=1,\quad d_0=D,\quad
+ w_0=\max(2,16^{D-1}),\quad n=\left\lfloor\frac{T}{D^3w_0}\right\rfloor .
+\]
+Here $\log_2(D^3w_0)\le 7D$ and $(1+\log M)^2=O(D)$ uniformly for $M=D^2$. Hence $\log n\gtrsim L$, and flooring loses at most half the horizon. The transfer gives $\Gamma_1\gtrsim D\gtrsim\min(k,L)$, proving the lower bound in Theorem~\ref{th:one} and covering $k\le L$ in Theorem~\ref{th:joint}.
+
+\paragraph{Unrestricted streams.}
+For $k\ge L$ choose
+\[
+ p=[1+\tfrac1{16}\log_2(k/L)]_2,\qquad
+ d_0=[L/\sqrt p]_2,\qquad D=pd_0,\qquad
+ w_0=2\cdot 8^{p-1},\qquad w_a=w_0/4^a .
+\]
+Then $p\asymp P$, $D\asymp L\sqrt P$, $d_0\gtrsim\sqrt L$ and $pd_0^2\le L^2$. The widths are integral with $w_a\ge 2h_a$. For $p=1$ the participation cap is immediate. For $p\ge2$, $k/L\ge2^{16(p-1)}\ge2^p$, hence $d_0(2^p-1)\le k$. Take
+\[
+ n=\left\lfloor T\Big/\Big(Md_0\sum_{a=0}^{p-1} w_a\Big)\right\rfloor .
+\]
+The denominator has base-two logarithm at most $3L/16+O(\log L)$ because $D\lesssim L^{3/2}$ and the widths decrease geometrically. Thus $\log n\gtrsim L$ and the active length is at least $T/2$. Also $(1+\log M)^2=O(d_0)$. Lemma~\ref{lem:transfer} gives $\Gamma\gtrsim D$, proving Theorem~\ref{th:joint}. The large label pool fits here because its members report simultaneously.
+
+\paragraph{Absolute costs of the hard families.}
+We record a consequence needed in Section~\ref{sec:padding}. For all sufficiently large $T$, the constructions above give a family $\calF$ with
+\begin{equation}\label{eq:hardcost}
+ C_{\calF}\gtrsim PTL^2\min\{k,L\sqrt P\},\qquad
+ O_{\calF}\lesssim PTL^2 .
+\end{equation}
+Here the subscripts indicate the family on which we evaluate $C$ and $O$. Indeed, $T\asymp Md_0W=D^3W/p$ by the active-length bound and the geometric sum of widths. Use the single-reporter choice when $k\le L$ and the unrestricted choice when $k>L$. In their respective ranges both choices have $p\asymp P$ and $D\asymp\min\{k,L\sqrt P\}$. Apply the two estimates of Lemma~\ref{lem:transfer} separately.
+
+\section{Lower bounds for pathwise comparison}\label{sec:stopped}
+We first prove the unrestricted lower bound and the spread lower bound for $\delta$ above an absolute constant. Section~\ref{sec:padding} treats smaller spreads. The key is to stop repeated participation without stopping the stream. Unlike a comparison at an intermediate query prefix \cite[Theorem 5.1]{ntu}, every comparison here includes the same $T$ outputs. The oracle must carry the earlier totals through the fresh tail. For $k\le L$ the single-person construction already suffices. All its oracle traces lie between absolute multiples of $TL^2$ by the event lower bound and Lemma~\ref{lem:transfer}. Thus it has bounded spread.
+
+\paragraph{Block lengths and costs.}
+Suppose $k\ge L$ and $L$ is sufficiently large. Fix $p=[1+\frac1{16}\log_2(k/L)]_2$ as before. Take a power of two $1\le g\le p$. Divide the $p$ epochs into $g$ successive groups of $q=p/g$ epochs. Set
+\[
+ d_0=[L/\sqrt q]_2,\qquad D=pd_0,\qquad M=D^2,\qquad B=Md_0.
+\]
+In this section $B$ denotes the number of stages per epoch. Use the simultaneous encoding with
+\[
+ h_a=2^a,\qquad w_0=2\cdot8^{p-1},\qquad
+ w_a=w_0\,2^{\lfloor a/q\rfloor}/4^a,\qquad
+ n=\left\lfloor\frac{T}{B\sum_{a=0}^{p-1}w_a}\right\rfloor .
+\]
+Widths are integral and $w_a\ge2h_a$ even in the last epoch. They decrease by a factor of at least two each step. We still have $d_0(2^p-1)\le k$ and $\log n\gtrsim L$, since $D\le pL$ and $\log_2 w_0\le 1+3L/16$. The active length is at least $T/2$. Write $\ell_a=Bnw_a$ for epoch length and $W=nw_0$. The cost weight per stage of group $r=\lfloor a/q\rfloor$ is $nw_a h_a^2=W2^r$. In particular, $T\le4BW$.
+
+Include all complete game paths. For every such path and each $r=0,\ldots,g-1$, add a roster that agrees through group $r$ and uses a different fresh identity in every subsequent round. All paths use identical initial padding. Stopping means that future identities are fresh. It never shortens the output sequence. Thus no extra information about the choice is revealed through the last round of group $r$.
+
+\paragraph{The causal numerator.}
+Apply \eqref{eq:localtransfer} on complete paths with $nw_a h_a^2=W2^r$ in group $r$. This local estimate remains valid even though $pd_0^2$ can now be of order $gL^2$. The extracted allocation obeys Lemma~\ref{lem:game}, so some complete path has $\sum_s1/e_s\ge D^4$. Since $gqB=D^3$, one group $r$ contributes at least $qBD$ to this sum. Take the roster that stops repeating users immediately after that group. On the common history the Cholesky blocks through that group are identical, so the total trace on this stopped path is at least a constant times
+\begin{equation}\label{eq:stopped}
+ qB W 2^r L^2 D .
+\end{equation}
+We select this roster from the policy alone, before drawing any Gaussian noise.
+
+\paragraph{The denominator on every stopped path.}
+We show that every roster whose repetitions end after group $r$ satisfies
+\begin{equation}\label{eq:scale}
+ R(S)\asymp q B W2^r L^2 .
+\end{equation}
+For the lower bound, fix any complete extension and choose one of its winning labels together with a scan index. This person reports $h_a$ times in one stage of every layer of each epoch in group $r$. In the first $d_0/2$ layers of each such epoch each report has remaining lifetime at least $\ell_a/2$. Here $d_0\gtrsim\sqrt L$ and is even for sufficiently large $L$. By Lemma~\ref{lem:tail},
+\[
+ R(S)\ge \frac{q^2 d_0^2}{72}\, B W2^r
+       \gtrsim q B W2^r L^2 .
+\]
+
+For the upper bound restrict the game to group $i\le r$. This selects $q d_0$ consecutive aligned layers. At each of the first $\log_2 g$ levels of recursion, follow the corresponding time half and keep all four parallel copies in that half. The resulting $g^2$ subgames have disjoint pools within that group. Consequently they admit allocations $e_s^*$ with cost at most $5g^2(qd_0)^3=5qB$ and unit capacity per label in this group. Different groups may share labels.
+
+Give group $i$ the budget fraction $\alpha_i=2^{(i-r)/2}/Z$, with $Z=\sum_{i=0}^r2^{(i-r)/2}\le(1-2^{-1/2})^{-1}$. Apply the three oracle channels of Lemma~\ref{lem:transfer} within the group, with $q d_0$ in place of $D$ in the energy allocations, the original $M$ stages per layer, and every energy multiplied by $\alpha_i$. Each user spends at most $\alpha_i$ in this group. A layer total continues to be carried through all later groups and the entire fresh tail.
+
+Local prefixes cost $O(qB W2^i L^2/\alpha_i)$ by the group allocation. The stage-total prefix of a single layer has row cost $O(q d_0 h_a^2(1+\log M)^2/\alpha_i)$ in epoch $a$, where $(1+\log M)^2\lesssim d_0$ and $q d_0^2\le L^2$. The $d_0$ layer totals originating in epoch $a$ together have variance at most $3q d_0^2 h_a^2/\alpha_i$ on any one output. They affect at most $\sum_{b=a}^{p-1}\ell_b\le2\ell_a$ rows, including the fresh tail. Writing $\mathcal A_i$ for the epochs in group $i$, their total trace contribution is therefore at most
+\[
+ \sum_{a\in\mathcal A_i}\frac{6 qd_0^2 h_a^2\ell_a}{\alpha_i}
+ =\frac{6q^2d_0^2 BW2^i}{\alpha_i}
+ \le\frac{6qBW2^i L^2}{\alpha_i}.
+\]
+The stage-total prefixes have the same order of cost because they are used only within their own layer. The padding and fresh tail use disjoint users and add $O(TL^2)$ by local prefixes and a padding total. Finally
+\[
+ \sum_{i=0}^r 2^i/\alpha_i=Z^2\,2^r ,
+\]
+which proves \eqref{eq:scale}.
+
+\paragraph{Choosing the spread.}
+Equations \eqref{eq:stopped} and \eqref{eq:scale} give a pathwise ratio $\gtrsim D\asymp L\sqrt{pg}$. Taking $g=p$ proves the unrestricted claim. The spread is at most $C_0 2^{g-1}$ for an absolute $C_0\ge2$. If $\delta\ge C_0^2$, take $g=[\min\{p,1+\log_2(\delta/C_0)\}]_2$, so $g\asymp Q$ and the family meets the spread cap. Taking $\delta_0$ to be the larger of $C_0^2$ and the absolute spread bound for the single-reporter construction proves the claim for $\delta\ge\delta_0$. Bounded $L$ is absorbed by the trivial ratio one.
+
+\paragraph{A separation on the same family.}
+For $K=T$, augment the unrestricted stopped family by a path with the same single user in every round. Its privacy constraints contain those of every other path. Its optimal covariance is therefore blind feasible and $C/O=1$. Adding a path cannot decrease $\Pi_{\calF}$, because any policy on the larger family restricts to a policy on the original one. Hence this same family has $\Pi_{\calF}\asymp L^2$. Both optimizations allow the policy to know the full family in advance.
+
+\subsection{Families with nearly equal oracle costs}\label{sec:padding}
+The stopped construction above controls the spread up to a constant factor. To handle a cap close to one, we give every roster the same initial segment. Its users never appear in the hard suffix. The initial segment raises the oracle cost on every path by a comparable amount, while restricting a causal policy to the suffix preserves the original lower bound.
+
+\begin{proposition}[Small spread]\label{prop:smallspread}
+For $0<\varepsilon\le1$ and $F=\min\{k,L\sqrt P\}$,
+\[
+ \Pi^{\rm spr}_{1+\varepsilon}(T,K)\gtrsim\max\{1,\varepsilon F\}
+\]
+with an absolute implicit constant.
+\end{proposition}
+\begin{proof}
+Put $s=\lfloor T/2\rfloor$ and $t=T-s$. On the last $t$ rounds take a family $\calF$ from Section~\ref{sec:transfer} with cap $K$. For all sufficiently large $T$, the separate estimates in \eqref{eq:hardcost} give
+\[
+ C_{\calF}\gtrsim PtL^2 F,\qquad O_{\calF}\le c_1 PtL^2
+\]
+for an absolute $c_1$. Indeed, writing primes for the parameters at horizon $t$, we have $k/2\le k'\le k$ and $L-1\le L'\le L$. Hence $|\log_2(k'/L')-\log_2(k/L)|\le1$ and both $P'$ and $F'$ are within constant factors of their original values.
+
+\paragraph{Cost of the common prefix.}
+Choose an integer $1\le r\le\min\{k,T^{1/4}\}$, to be specified below. In the first $s$ rounds form $m=\lfloor s/(2r)\rfloor$ consecutive blocks of length $2r$. A different user occupies the first $r$ rounds of each block. All remaining prefix rounds have distinct one-time reporters. Denote this prefix by $J$.
+
+Let $H$ be the infimum of the trace on \emph{all $T$ outputs} over positive definite covariances subject only to changes by the users of $J$. In particular, a change in $J$ still shifts every output of the suffix. There are absolute constants $c_2,c_3>0$ such that
+\[
+ c_2Tr^2L^2\le H\le c_3Tr^2L^2.
+\]
+For the upper bound, multiply a single-participation covariance on $T$ rounds by $r^2$ and apply the triangle inequality. For the lower bound, use one aligned change for each of the $m$ block users. Keeping the last $r$ rows of every block gives the matrix $r(A_m\otimes\one_r)$. Thus \eqref{eq:cert} gives
+\[
+ H\ge r^3\|A_m\|_*^2/m\gtrsim r^3m\log^2m .
+\]
+Since $r\le T^{1/4}$, we have $m\asymp T/r$ and $\log m\asymp L$ uniformly for large $T$.
+
+\paragraph{Concatenation.}
+Let $\calF^+=\{JS:S\in\calF\}$. We claim
+\[
+ H\le R(JS)\le H+R(S),\qquad C_{\calF^+}\ge C_{\calF}.
+\]
+The first inequality drops the suffix constraints. For the second, add a covariance feasible for the prefix on all $T$ outputs to the suffix covariance embedded in the final $t$ coordinates. Each user belongs to just one part. A prefix change is protected by the first channel alone. A suffix change has zero shift in the first $s$ coordinates and is protected by the second channel alone. Independent addition preserves both guarantees. Taking an infimum handles the possibility that $H$ is unattained.
+
+For the causal inequality, take the suffix principal submatrix of each covariance. Marginalization cannot increase the privacy energy of a suffix change. The resulting policy respects common histories because all paths begin with the same $J$. Its trace on each roster is at most the original trace. It follows that
+\[
+ \frac{\max_{S\in\calF}R(JS)}{\min_{S\in\calF}R(JS)}
+ \le 1+\frac{O_{\calF}}H,\qquad
+ \Pi_{\calF^+}\ge \frac{C_{\calF}}{H+O_{\calF}} .
+\]
+
+\paragraph{Choice of multiplicity.}
+Fix an absolute $b\ge1$ with $c_2 b^2\ge c_1$. If $\varepsilon F\le4b^2$, a singleton family suffices. Otherwise set $r=\lceil b\sqrt{P/\varepsilon}\rceil$. Since $1/\varepsilon<F/(4b^2)$, $P\le k$ and $F\le k$, we have
+\[
+ r\le 1+\tfrac12\sqrt{PF}\le 1+k/2\le k .
+\]
+Also $P\le L+1$ and $F\le L\sqrt P$ give $r=O(L^{5/4})\le T^{1/4}$ for sufficiently large $T$. Thus $O_{\calF}/H\le\varepsilon$ and $H+O_{\calF}\lesssim TL^2P/\varepsilon$, giving the desired result. For the finitely many smaller horizons the ratio one suffices after adjusting the absolute constant.
+\end{proof}
+
+\paragraph{Completing Theorem~\ref{th:spread}.}
+We have already proved the matching lower bound for $\delta\ge\delta_0$. For $2\le\delta<\delta_0$, apply Proposition~\ref{prop:smallspread} with $\varepsilon=1$ and use monotonicity in $\delta$. Since $Q\le1+\log_2\delta_0$ on this interval, the lower bound has the required order with an absolute constant. For $1<\delta<2$, take $\varepsilon=\delta-1$ and use $1\le Q\le2$ in the upper bound. When $\delta=1$, the two comparisons agree on each admissible family, but restricting the supremum to such families may change its value.
+
+\section{The value of observing current participants}\label{sec:blind}
+We now compare a causal policy with a blind policy, which commits to one covariance before seeing any identities. In the family of Appendix~\ref{app:blind}, one user reports in all $K$ rounds of a single aligned block. Every other user reports once. For $K\ge2$, the first repeat reveals the block to the causal server, whereas a blind covariance must protect a burst in every possible block. For fixed $K$ and growing $T$, both $B/O$ and $B/C$ tend to $K^2$. At $T=1024$, the causal strategy of Appendix~\ref{app:blind} reduces the optimal blind trace by at least $57.93\%$ for $K=4$ and $64.68\%$ for $K=8$.
+
+\paragraph{A replay based on device availability.}
+To see how much the comparison depends on the roster, we examined three short windows with frequent returns. We used an archived assignment of 500 identities to measured FedScale availability traces \cite{fedscale} and checked all 7,200 archived selections against the availability intervals at 600-second ticks. The windows start at zero-based offsets 0, 67 and 134. Each has ten rounds with 50 participants per round.
+
+In each window we fix the first three archived rounds. For each of the next three segments, of lengths 3, 2 and 2, we allow either the archived segment or one alternative. We sample the alternative uniformly without replacement from the available identities in each round. The three binary choices give eight rosters. The measurements describe device availability. Our scheduling rule determines who participates.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Offset & $K$ & Blind $B$ & Causal $C$ & Oracle $O$ & $1-C/B$ & Sparse strategy\\
+\midrule
+0 & 8 & 409.19 & 405.22 & 405.22 & $0.97\%$ & 1068.99\\
+67 & 9 & 468.17 & 467.30 & 467.30 & $0.19\%$ & 1209.99\\
+134 & 10 & 504.82 & 504.82 & 504.82 & $0.00\%$ & 1350.99\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cost columns report worst-case total mean squared error per coordinate for $d\ge K$. The last column evaluates the same strategy used for the burst family. For the three optima we report midpoints of numerical bounds (Appendix~\ref{app:replay}). In the last window one roster contains a user present throughout. Its privacy constraints subsume all others, proving $B=C=O$. In the first two windows $C$ and $O$ agree to the displayed precision. The calculations do not establish exact equality there.
+
+The best causal policy saves less than one percent relative to the blind optimum in each window. The sparse strategy from Appendix~\ref{app:blind} costs $2.58$--$2.68$ times that optimum. Its performance on isolated bursts does not extend to these dense schedules.
+
+\section{Discussion}
+The horizon determines whether uncertainty about future participation can cost a factor linear in $K$. For horizons polynomial in $K$, the general upper bounds fall to $O((1+\log K)^{3/2})$ for $\Gamma$ and $O((1+\log K)^2)$ for $\Pi$. The separation between these rates reflects a difference in how the oracle enters the comparison. A single expensive roster can determine the worst-case error of both policies while concealing large relative losses on cheaper rosters. Bounding the variation in oracle cost limits this effect.
+
+The sharp unrestricted examples can require very large populations. With one reporter per round and $K=T$, the lower bound is of order $\log T$ and the upper bound is of order $\log T(1+\log\log T)$. Appendix~\ref{app:tree} proves that the upper rate is sharp for the canonical binary tree with independent noise. On the same family, a correlated policy attains the lower rate. It remains open whether such policies can attain $O(\log T)$ on every single-reporter family.
+
+All bounds concern public, exogenous rosters and Gaussian noise independent of the reports. Private identities and schedules that depend on past releases require a different privacy analysis. The three replay windows illustrate the effect of one scheduling rule on prefix error. Estimating downstream training accuracy would require a separate study.
+
+\section*{Scope of formal verification}
+\addcontentsline{toc}{section}{Scope of formal verification}
+The accompanying Lean~4 development proves the horizon equivalence in Theorem~\ref{th:one} for $\Gamma_1,\Pi_1,\Gamma$ and $\Pi$. It starts from the covariance inequality in Section~1 and allows the dimension to vary along the sequence. The proof constructs a finite family of public rosters, bounds the oracle cost on this family and gives a causal policy for the upper bound. Appendix~\ref{sec:explicit} presents the argument. All names below are relative to \texttt{Roster}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+Covariance to allocation, Appendix~\ref{app:formal} & \texttt{Scan.Family.transfer}\\
+Public rosters, Proposition~\ref{prop:public} & \texttt{Draw.public\_lower}\\
+Oracle comparison, Proposition~\ref{prop:oracle} & \texttt{Oracle.price}, \texttt{Oracle.all\_horizons}\\
+Causal upper bounds & \texttt{Depth.constant\_tree}, \texttt{Depth.causal}\\
+Finite bounds, Proposition~\ref{prop:sandwich} & \texttt{Depth.sandwich}\\
+Horizon equivalence, Theorem~\ref{th:one} & \texttt{Depth.exact\_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The development comprises 27 modules compiled with Lean~4.37.0. The axiom check for 102 declarations, including the final equivalence, reports only propositional extensionality, classical choice and quotient soundness. The proofs of the sharp joint rates in Theorems~\ref{th:joint} and~\ref{th:spread} use the spectral and allocation arguments in Sections~2--6.
+
+\section*{Reproducibility}
+\addcontentsline{toc}{section}{Reproducibility}
+The supplementary files include the Lean sources, the pinned Mathlib revision and the axiom report. The script \texttt{checks/tables.py} reproduces the replay in Section~\ref{sec:blind} and the finite bounds in Appendix~\ref{app:blind}. The replay inputs record maximal participation sets and partitions of rosters by common history. These data suffice to solve the three covariance programs without device identifiers. The burst bounds use integer certificates, while the replay uses floating-point semidefinite optimization.
+
+\section*{Use of generative AI}
+\addcontentsline{toc}{section}{Use of generative AI}
+Generative AI tools, including OpenAI Codex, were used in the research and writing of this paper and in developing the Lean proofs and numerical checks. The authors take full responsibility for its content.
+
+\clearpage
+\appendix
+\section{Single-reporter upper bound}
+\subsection{A refinement when few people can appear}\label{sec:population}
+Suppose at most $N$ distinct users occur on each path. We prove a pathwise ratio $O(\log(2NT)(1+\log L))$. For both single-reporter ratios one can take $N=T$. We use a direct proof of the next allocation bound. Its order also follows by discretization from \cite[Theorem 6]{nw}.
+
+\begin{lemma}\label{lem:price}
+Requests $i$ arrive with weights $w_i\ge1$, $\sum_i w_i\le T$, and coefficients $a_{ui}\in\{0,1,\ldots,T^2\}$, with at least one positive entry per request. Choose $e_i>0$ at arrival under $\sum_i a_{ui}e_i\le1$ per user. The cost $\sum_i w_i/e_i$ can be made at most $O(\log(2NT))$ times the offline minimum $V$.
+\end{lemma}
+\begin{proof}
+A nonempty instance satisfies $1\le V\le T^4$ by using $T^{-3}$ on every request. Initialize a user's price to $1/N$ on first encounter. For an arriving request solve for $x_i>0$ by
+\[
+ w_i/x_i^2=\sum_u a_{ui} y_u\exp(a_{ui}x_i),
+ \qquad y_u\gets y_u\exp(a_{ui}x_i).
+\]
+The equation uses pre-update prices and has a unique root by monotonicity. Write $Y$ for the final prices and $S=\sum_i w_i/x_i$. Since $1-e^{-v}\le v$, each price-sum increase is at most $w_i/x_i$, hence $\sum_u Y_u\le1+S$. Using any optimal offline allocation $e_i^*$, we get
+\[
+ S\le\sum_i\sqrt{w_i\sum_u a_{ui}Y_u}
+ \le\sqrt{\sum_i w_i/e_i^*}\sqrt{\sum_{u,i}Y_u a_{ui}e_i^*}
+ \le\sqrt{V(1+S)} .
+\]
+Thus $S\le2V$. Every unscaled load is $\log(NY_u)\le\log(N(1+2T^4))$. Return $e_i=x_i/\log(N(1+2T^4))$ immediately.
+\end{proof}
+
+\paragraph{Connection to generalized network design.}
+For the reduction take $B=T^4$ and exponent $\nu=\lceil\log(6NT^4)\rceil$. Charge each user resource $(z/B)^\nu/N$ for load $z$ and a shared linear resource $z/B$. Simulate a request by $B$ subrequests. The first adds $a_{ui}$ to each relevant user and $Bw_i$ to the linear load. For $j=2,\ldots,B$, either add the user loads again or add $w_i B^2/(j(j-1))$ to the linear load. All positive demands are at least one. With $c$ user increments the minimum linear cost is $w_iB/c$ by taking the earliest increments. Rounding $Be_i^*$ down preserves at least half of each offline allocation since $e_i^*\ge T^{-4}$. Hence the network optimum is at most $2V+1$. The separate linear and higher-power guarantees of \cite[Theorem 6]{nw} with an exact two-option oracle bound the linear cost by $6V$ and each normalized user load by $\mathrm e\nu(6NT^4)^{1/\nu}\le\mathrm e^2\nu$. Return $(c/B)/(\mathrm e^2\nu)$ per request.
+
+\paragraph{Separate allocations.}
+Let $r_{uI}=|U_u\cap I|$. Write $\calI_j$ for left children reached by exactly $j$ left steps from their own root, counting the final step. They are disjoint at fixed $j$. Put
+\[
+ V_j=\min\left\{\sum_{I\in\calI_j}|I|/e_I:
+ e_I>0,\quad \sum_{I\in\calI_j} r_{uI}^2 e_I\le1\ \ (\text{all }u)\right\}.
+\]
+Apply the lemma separately to each $\calI_j$, with requests at completion, $w_I=|I|$ and $a_{uI}=|U_u\cap I|^2$. For a path oracle $\Sigma$, let $E_{uI}=\|\Sigma^{-1/2}A\one_{U_u\cap I}\|_2^2$. Disjointness and independent signs give $\sum_{I\in\calI_j} E_{uI}\le1$ for each user. A feasible offline choice is $e_I^*=\min_{u:a_{uI}>0} E_{uI}/a_{uI}$. For a minimizing user, take $f_I=\one_{U_u\cap I}/\sqrt{E_{uI}}$ in Lemma~\ref{lem:rank}. Then $h_I^2=1/e_I^*$, proving $V_j\lesssim R(S)/j^2$.
+
+\paragraph{Charging the oracle trace only once.}
+In fact $\sum_j jV_j\lesssim R(S)$. For each power of two $J\ge16$, group the indices $J\le j<2J$. Inside each first-left interval $B$, take only nodes at depths $d=J/2+3i$ relative to $B$, where $i\ge0$ and $d+3\le J-1$. Let $\mathsf P_J$ project onto the span of their $y$ vectors, ignoring nodes of length below eight. These projectors are mutually orthogonal across $J$. In every relevant $B$ there are $\Omega(J)$ complete, disjoint triples available on each candidate address. Repeat the proof of Lemma~\ref{lem:rank} on just those triples. The good part uses
+\[
+ \|\mathsf P_J AF\|_*
+ \le\sqrt{\tr(\mathsf P_J\Sigma)\,S_{\mathcal G}}.
+\]
+All retained pairings are nonnegative. The bad part still uses the global first-left estimate, with exceptional fraction at most $\exp(-cJ)$ for some $c>0$. Thus
+\[
+ V_j\lesssim j^{-2}\tr(\mathsf P_J\Sigma)+e^{-cJ}R(S).
+\]
+Multiplying by $j$ and summing costs a constant per band times its projected trace, plus a summable error. Handle $j<16$ directly.
+
+Spend half the privacy budget on roots using variances $2L h_I^2$ with $h_I$ the ordinary maximum count. There are at most $L$ roots and their trace cost is at most $6LR(S)$. For the rest put $H_L=\sum_{i=1}^L1/i$ and use variance $2H_Lj/e_I$ on index $j$. The privacy energy for that index is at most $1/(2H_Lj)$. Summing the costs proves the refinement, since $L\lesssim\log(2NT)$. This proves the population bound for both benchmarks.
+
+\subsection{A split by the number of left steps}\label{app:split}
+For one person per round, use $N=T$ in Lemma~\ref{lem:price}. With $R=R(S)$ we have proved
+\begin{equation}\label{eq:prior}
+ R\gtrsim TL^2,\qquad
+ \sum_{I\ {\rm root}}w_I h_I^2\le3R,\qquad
+ \sum_{I\in\calI_j}|I| h_I^2\le V_j\lesssim R/j^2,\qquad
+ \sum_j jV_j\lesssim R .
+\end{equation}
+For $k\le L$ use Lemma~\ref{lem:charges} with parameter $k$. Suppose $k\ge L$. Define
+\[
+ m_t=\max_u |U_u\cap[1,t]|,\quad b_t=P\max(L,m_t),\quad
+ J=\max\{1,\lfloor L/P\rfloor\}.
+\]
+On a user's $i$th appearance $1/b_t\le 1/(P\max(L,i))$, so its sum is at most one. The row variance of any oracle is at least $m_t^2$ by an aligned change. Hence $\|b\|_2^2\lesssim P^2R$. Allocate one third of the energy to each of the following groups.
+
+\paragraph{Roots and small indices.}
+Use $v_I=3Lh_I^2$ on roots, costing at most $9LR$. Writing $t_I=e(I)$ for the completion time, on indices $1\le j\le J$ use
+\[
+ v_I=6\sqrt{Jj}\,h_I b_{t_I}.
+\]
+A hit at $t$ pays at most $1/(6\sqrt{Jj}\,b_t)$ for its index, so summing first over indices and then hits gives the claimed budget. For disjoint left children of a single index,
+$\sum |I|b_{t_I}^2\le2\|b\|_2^2$. Indeed, test on suffix indicators and use monotonicity. The sole possible interval crossing the suffix boundary has a right sibling wholly in the suffix. Cauchy--Schwarz and \eqref{eq:prior} bound the cost by
+\[
+ \sum_{j\le J}O(\sqrt{J/j})\sqrt{R}\,\|b\|_2\lesssim JPR\lesssim LR .
+\]
+
+\paragraph{Large indices.}
+Skip this group if empty. Put $Z=\sum_{J<j<L}1/j$. For the causal choices defining the approximation to $V_j$ use $v_I=3Zj/e_I$. The energy is at most $\sum_{j>J}^{L-1}1/(3Zj)=1/3$. Its trace is at most
+\[
+ O(ZL)\sum_{j>J} jV_j\lesssim L(1+\ln P)R .
+\]
+This completes the upper bound in Theorem~\ref{th:one}.
+
+\section{Constants for the exponential horizon}\label{sec:explicit}
+For every integer $K\ge1$ and $T\ge2^{16K}$ the preceding single-person construction gives
+\[
+ \Gamma_1(T,K)\ge K/100.
+\]
+This deliberately conservative estimate is weaker than the trivial bound for $K<100$.
+
+To check constants take $D=[K]_2$, $w=\max(2,16^{D-1})$, $m=D^3$, $n=\lfloor T/(mw)\rfloor$, $N=nw$ and $T_0=mN$. Since $mw\le2^{7D}$, $n\ge2^{9D}$ and $x=(\log n)/\pi\ge1.9D$. The single-person submatrix calculation gives
+\[
+ C/T_0\ge D\left(\frac{\|A_{n-1}\|_*}{n}\right)^2\ge D(0.99x)^2 .
+\]
+Indeed $\sin y\le y$ in the singular values and $\sum_{i=1}^{n-1}(2i-1)^{-1}\ge\frac12\log(2n-1)$ give a lower bound of $(1-1/(2n))\log(2n-1)/\pi$ before squaring.
+
+Write $b_r=1+(1+\log r)/\pi$. The Toeplitz mechanism at unit energy has maximum row variance at most $b_r^2$, since $\sqrt i\,4^{-i}\binom{2i}{i}$ increases to $1/\sqrt\pi$ for $i\ge1$. For the three channels in Lemma~\ref{lem:transfer} replace equal budget shares by positive shares summing to one. Their unit-share bounds on mean loss over the active rounds are $5b_N^2$, $D b_M^2$ and $D(D-1)/2$, where $M=D^2$. For the last term, the average number of completed layers is $(D-1)/2$. Allocate proportionally to the square roots of the bounds, omitting unused channels. The optimized bound is
+\[
+ \left(\sqrt5\,b_N+\sqrt D\,b_M+\sqrt{D(D-1)/2}\right)^2.
+\]
+Here $b_N\le2.2x$ by $\log w\le4D\log2$, $\sqrt D\,b_M\le x$ by $\log D/\sqrt D\le2/\mathrm e$, and $\sqrt{D(D-1)/2}\le0.4x$. The displayed expression is below $40x^2$. The initial padding has length below $mw\le n$ and strictly below $T_0/n$. Its local prefix and carry contribute at most $2 b_n^2/n+2\le x^2$ after division by $T_0$. Thus $C/O\ge0.99^2D/41\ge K/100$.
+
+\paragraph{Uniform finite consequence.}
+For every positive $T,K$ we also have $\Gamma_1(T,K)\ge \min(k,L)/3200$. Indeed put $d_*=\min(K,\lfloor(L-1)/16\rfloor)$. If $d_*=0$, the trivial ratio one suffices. Otherwise $T\ge 2^{16d_*}$, so the construction at cap $d_*$ and monotonicity in the allowed cap give $\Gamma_1\ge d_*/100$. Since $L\le T$ and $\min(K,L)\le32d_*$, this implies the claim. The same example applies to the other three worst-case ratios.
+
+\subsection{A machine-checked alternative to the spectral lower bound}\label{app:formal}
+Here we give an independent proof of the causal part of the single-person transfer. It uses only four-row averages and yields a smaller absolute constant. It also gives an allocation rule that uses just the diagonal of the covariance. The spectral argument above retains the stronger explicit constant.
+
+\begin{lemma}[Four-row bound]\label{lem:four}
+Let $n\ge5$, $q=\lfloor\log_4(n-1)\rfloor$, and let $X_i,Y_i$ be real vectors indexed from zero through $n-2$ in any common finite dimension. If $\langle X_i,Y_j\rangle=\one_{\{j\le i\}}$, then
+\[
+ \left(\sum_i\|X_i\|^2\right)\left(\sum_i\|Y_i\|^2\right)
+ \ \ge\ (nq/32)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Keep $4^q$ indices. The argument only uses inner products off the diagonal. On any consecutive group of four, using local indices $0,1,2,3$, put bars over the averages. The variance identity implies
+\[
+ \sum_{i=0}^3\|X_i\|^2\ge4\|\bar X\|^2+\tfrac12\|X_0-X_2\|^2,
+ \qquad
+ \sum_{i=0}^3\|Y_i\|^2\ge4\|\bar Y\|^2+\tfrac12\|Y_1-Y_3\|^2 .
+\]
+The two differences have inner product $-1$. Thus for any real $z$, the sum of $z^2\|X_i\|^2+\|Y_i\|^2$ over a group exceeds four times the corresponding expression for the averages by at least $z$. The averaged arrays preserve all off-diagonal inner products between groups. Iterate on disjoint groups at each level to get
+\[
+ 4^q q z\le4\left(z^2\sum_i\|X_i\|^2+\sum_i\|Y_i\|^2\right).
+\]
+The discriminant bound gives a product at least $(4^q q/8)^2$. Use $n\le4^{q+1}$.
+\end{proof}
+
+\paragraph{From covariance to allocation.}
+Let $V_s$ be the sum of all row variances in stage $s$. Write $\Sigma=HH^\top$ with $H$ lower triangular and positive diagonal. The only privacy tests used here are individual impulses and one user's signed impulses across its stages. For each such prefix change $y$ there exists $v$ with $\Sigma v=y$ and $v^\top y\le1$. Then $H^\top v$ solves $Hx=y$ with squared norm at most one. Uniqueness makes these responses linear. Let $Q_i$ denote the response to a single input impulse at time $i$. Its coordinates before $i$ vanish by triangularity.
+
+For a label present in the stage let $o$ be its zero-based slot. Use local stage offsets below. For each $r=0,\ldots,w-1$, take $X_j$ equal to the full row of $H$ at $o+jw+r$ and $Y_i$ equal to $Q_{o+iw}$ restricted to stage coordinates, with zeros outside. The inner product is unchanged by restriction and equals $\one_{\{i\le j\}}$ for $0\le i,j<n-1$. All these rows fit, and the $w$ sets of rows are disjoint. Summing Lemma~\ref{lem:four} over $r$ and including the final unused input column gives
+\[
+ w(nq/32)^2\le V_s\sum_{i=0}^{n-1}\|Y_i\|^2.
+\]
+In particular $V_s>0$. Choose the same charge for every label in the stage,
+\[
+ e_s=\frac{nwq^2}{1024 V_s}.
+\]
+It is bounded by the mean restricted energy. For any one user, stage signs can be chosen so that the squared norm of their signed sum of full responses dominates the sum of squared norms, by the parallelogram identity. Privacy bounds this by one. Restriction and averaging over the same $n$ scan identities therefore imply the label budget. The formula uses only row variances through stage completion, so shared histories induce identical charges. Summing disjoint stage traces proves, on every path,
+\[
+ nwq^2\sum_s 1/e_s\le 1024\,\tr\Sigma .
+\]
+
+\paragraph{Formal scope and constants.}
+The Lean theorem \texttt{Roster.Scan.Family.transfer} checks this implication from symmetric positive definite covariances and the specified privacy tests. Its proof includes Cholesky existence, response uniqueness, the four-row estimate and causality. Since $x=\log n/\pi\le(q+1)\log 4/\pi\le q$, the offline bounds above remain valid with $q$ in place of $x$. For a feasible offline tree of cost $r$, the first channel contributes at most $b_N^2r/D^3$ at unit share. With $V=T_0q^2$ the resulting offline bound is
+\[
+ O\le V\left[\left(\sqrt{4.84r/D^3}+1.4\right)^2+1\right].
+\]
+Combining this analytic oracle estimate with the verified transfer gives $C/O\ge K/102400$ at $T\ge2^{16K}$. The Lean proof in Appendix~\ref{app:oracle} combines the transfer with a binary-tree oracle and gives the explicit constant in Proposition~\ref{prop:oracle}.
+
+\subsection{Realizing a finite public family}\label{app:public}
+The next bound concerns the numerator alone. Here $L=1+\lfloor\log_2T\rfloor$. A scalar test for a user permits an arbitrary change in $[-1,1]$ at each of that user's visits. For the resulting prefix shift $y$, require $\Sigma v=y$ and $v^\top y\le1$ for some $v$. Every feasible vector mechanism satisfies these tests by restricting changes to one coordinate.
+
+\begin{proposition}[Public-roster lower bound]\label{prop:public}
+Let $K\ge1$ and $T\ge2^{16K}$. There exists a nonempty finite family of length-$T$ public rosters with one reporter per round and at most $K$ visits per user. For every assignment of symmetric positive definite covariances satisfying the scalar tests and agreeing on common histories, some roster $S$ in this family satisfies
+\[
+ 102400\,\tr\Sigma_S\ \ge\ K T L^2 .
+\]
+For each roster in the same family the underlying stages admit a feasible offline allocation of cost at most $5D^3$, where $D=[K]_2$.
+\end{proposition}
+\begin{proof}
+We specify how the recursive selection in Lemma~\ref{lem:game} and the allocation rule in Appendix~\ref{app:formal} interact. The argument allows allocations at a stage to depend on the previous stages of the same layer. Number layers from zero.
+
+\paragraph{Generating the family.}
+Give the recursive game a provisional vector $x$ of real stage values, with no budget constraints. In each half, choose a copy maximizing the winning sum computed using $x$, with fixed tie breaking. Denote the resulting table of label sets by $R(x)$. The range of $R$ is finite since both the label alphabet and the stage index set are finite. This range suffices as the family of tables. It is contained in the family allowing all selections.
+
+Interleave the four copies by mapping a stage of rank $j$ in copy $i$ to rank $4j+i$ within its half, using zero-based ranks. In doubling from $d$ to $2d$ layers, the second half starts at rank $4d^3$. Thus each layer is a consecutive interval of $(2d)^2$ stages. The copies in each half have disjoint pools. Every surviving label in the first half has the same first-half load. Consequently the second half starts with one common residual budget per continuing label. For purposes of accounting one may move the selected copy to index zero in each half. This permutation leaves the sum of reciprocal prices unchanged. Inverting those permutations places any feasible offline allocation of the selected tree back onto the original stage indices with the same cost. This proves the offline assertion using Lemma~\ref{lem:game}.
+
+\paragraph{Choosing a path using a causal rule.}
+By induction, a stage set in layer $j$ of $R(x)$ depends only on values in layers strictly before $j$. For the second half this holds because its starting pool is determined by the completed first half. Given a causal allocation policy on the finite family, let $f(x)$ be its vector of allocations on $R(x)$. If two provisional vectors agree in all layers before $j$, their public tables agree through the entire layer $j$. Their allocations therefore agree through that layer too. Starting with the zero vector and iterating $f$, the first $d$ layers have stabilized after $d$ iterations, by induction. Thus $x=f^D(0)$ satisfies $f(x)=x$. On $R(x)$, every selected copy actually maximizes its realized winning sum. The adversary has used the policy but no noise samples.
+
+\paragraph{From stages to individual rounds.}
+Use the single-reporter encoding in Section~\ref{sec:transfer} with the initial slack filled by fresh identities. Inside each scan a slot is occupied by the pair consisting of its label and scan number if the label is active. All other slots have distinct identities indexed by time. Each pair appears at most once per layer. Table agreement through a stage implies identity agreement through its last row. Conversely, for the scalar tests used in the transfer, the support of a pair is exactly the set of its slots in the stages where its label occurs. Thus the causal charge of Appendix~\ref{app:formal} is admissible on the whole family. The selected path satisfies
+\[
+ 1024\,\tr\Sigma_S\ \ge\ nwq^2D^4 .
+\]
+Write $M_0=D^3w$. We have $M_0\le 2^{7D}$, $n=\lfloor T/M_0\rfloor\ge 2^{9D}$, and $q=\lfloor\log_4(n-1)\rfloor\ge4D$. Since $n\le4^{q+1}$,
+\[
+ T<M_0(n+1)\le 2^{7D+2q+3},\qquad
+ L\le 7D+2q+3\le5q .
+\]
+Now $K\le2D$ and $T\le2M_0 n$. Hence $KTL^2\le100D^4nwq^2$, as claimed.
+\end{proof}
+
+The Lean theorem \texttt{Roster.Draw.public\_lower} proves Proposition~\ref{prop:public} from the two integer conditions. We next give the covariance construction used to complete the ratio bound in Lean.
+
+\subsection{A verified oracle and the price of causality}\label{app:oracle}
+
+\begin{proposition}[Covariance comparison]\label{prop:oracle}
+On the family of Proposition~\ref{prop:public}, the clairvoyant cost satisfies $O\le85TL^2$ in every dimension. Thus $C/O\ge K/8{,}704{,}000$. For every $T,K\ge1$ there is a single-reporter family with
+\[
+  \frac{C}{O}\ \ge\ \frac{\min\{k,L\}}{278{,}528{,}000}
+\]
+simultaneously in all dimensions.
+\end{proposition}
+\begin{proof}
+We use binary trees for both within-stage prefixes and the cumulative totals within each layer. The resulting constants are weaker than those in Section~\ref{sec:explicit}. Write $s_t$ for the indicator of $[t,T)$ in zero-based indices and $Q_H(x)=x^\top Hx$. Say that $H$ covers $v$ if $(v^\top x)^2\le Q_H(x)$ for all $x$.
+
+\paragraph{A grid of cells.}
+For $b\le2^h$ consecutive cells of length $\ell$, a positive semidefinite matrix of trace at most $(h+1)^2 b\ell$ covers every suffix starting on a cell boundary and ending at the grid endpoint. To see this, first build a matrix of trace at most $(h+1)b\ell$ with coverage factor $h+1$ on the right. At height zero take the outer product of the grid indicator. Otherwise put up to $2^{h-1}$ cells in the left child and the remainder in the right child. Sum the child matrices and the outer product of the right child's indicator. A suffix starting in the right child is already covered. For a start on the left, the two contributions satisfy $u^2\le hQ_{\rm left}(x)$ and $v^2=Q_{\mathrm{ind}}(x)$ for the added outer product. Then $(u+v)^2\le(h+1)(Q_{\rm left}(x)+v^2)$. Scaling the matrix by $h+1$ proves the claim.
+
+\paragraph{Local and carried contributions.}
+Put $N=nw$, $D=2^p$ and $M=D^2$. On each stage $a$ use the grid with unit cells and height $L$ to cover the interval from a visit to the stage endpoint. Its matrix $A_a$ has trace at most $4L^2N$. On layer $j$ use $M$ cells of length $N$ and height $2p$. Add the outer product of the indicator from the layer endpoint to $T$, then double the sum. The resulting $B_j$ covers the entire suffix following any stage of this layer. Since $(2p+1)^2\le9D$ by induction and $DMN\le T$,
+\[
+ \tr B_j\le 2\big((2p+1)^2MN+T\big)\le20T.
+\]
+A separate unit grid $E$ on the whole horizon covers every $s_t$ and has trace at most $4L^2T$.
+
+\paragraph{One budget for all dimensions.}
+Choose the per-roster allocation $z_a>0$ of Proposition~\ref{prop:public}. Take
+\[
+ \Sigma=I+E+2\left(\sum_a A_a/z_a+D\sum_j B_j\right).
+\]
+For each visit at $t$ in stage $a$ of layer $j$, set $W_t=(z_a+1/D)/2$. Splitting $s_t$ at the stage endpoint and applying weighted Cauchy--Schwarz gives
+\[
+ \frac{(s_t^\top x)^2}{W_t}\le
+ 2\big(Q_{A_a}(x)/z_a + D Q_{B_j}(x)\big).
+\]
+Each real user visits at most once per layer and has $\sum_t W_t\le1$ over its visits. For an auxiliary identity use $W_t=1$ at its only visit and charge $E$. Thus the sum of the left sides for any one user is at most $Q_\Sigma(x)$. For a single coordinate with changes $b_t$ and prefix shift $y=\sum_t b_t s_t$ this yields
+\[
+ (y^\top x)^2\le \left(\sum_t W_t b_t^2\right) Q_\Sigma(x).
+\]
+Substitute $x=\Sigma^{-1}y$ and sum the resulting energy bounds over coordinates. The change at each visit has squared norm at most one, so the total is at most one. The identity ensures strict positive definiteness.
+
+Finally $\sum_a 1/z_a\le5D^3$, $D^3N\le T$ and $D\le L$. Consequently
+\[
+ \tr\Sigma\le T+4TL^2+2(20TL^2+20D^2T)\le85TL^2.
+\]
+Both benchmarks can be defined as infima of feasible worst-trace bounds. A common feasible covariance is $I+T^2 E$, using weight $1/T$ per visit. Testing a unit change at each round gives $\Sigma_{tt}\ge1$, so $O\ge T$. Proposition~\ref{prop:public} now gives the first ratio.
+
+For general horizons use $j=\min\{K,\lfloor(\log_2 T)/16\rfloor\}$. If $j>0$ the construction with cap $j$ applies and $\min\{k,L\}\le32j$. If $j=0$ then $L\le16$ and a singleton family of distinct reporters suffices.
+\end{proof}
+
+\paragraph{Covariance bounds in Lean.}
+In \texttt{Roster.Oracle}, the theorems \texttt{price} and \texttt{all\_horizons} prove both claims at the covariance level. The next subsection proves the converse implication for the horizon threshold.
+
+\subsection{A verified upper bound for the threshold}\label{app:verified}
+We give an alternative proof of the threshold in Theorem~\ref{th:one}. It uses a four-way tree and a weighted version of the contrast in Appendix~\ref{app:formal}. The argument avoids a spectral decomposition and works directly with finite sums.
+
+\begin{proposition}[Uniform covariance bounds]\label{prop:sandwich}
+For $X\in\{\Gamma_1,\Pi_1,\Gamma,\Pi\}$, all positive integers $K,T$, and any fixed dimension $d\ge1$,
+\[
+ \frac{\min\{k,L\}}{278{,}528{,}000}
+ \ \le\ X\ \le\
+ \min\left\{5{,}242{,}881\,K,\ 1{,}310{,}721\sqrt{KL}\right\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix an arbitrary roster and a feasible comparator $\Sigma=GG^\top$ of trace $R$, writing $G_t$ for the rows of $G$ in this proof. An interval $I$ has peak count $h_I=\max_u|I\cap U_u|$. A user attaining the maximum gives a whitened response of norm at most one whose inner product with $G_t$ equals zero before $I$ and $h_I$ after $I$. Unit changes imply $\Sigma_{tt}\ge1$. The four-row bound of Appendix~\ref{app:formal} applied to individual rounds gives $TL^2\le16384R$. Indeed for $q=\lfloor\log_4 T\rfloor\ge1$ it gives $(Tq/32)^2\le RT$ and $L\le4q$. For $q=0$ use $R\ge T$.
+
+\paragraph{A weighted contrast.}
+Consider $4^p$ ordered pairs of vectors $x_i,y_i$ and weights $s_i\in[0,H]$ with
+\[
+ \|y_i\|^2\le s_i,\qquad
+ \langle x_i,y_j\rangle=0,\qquad \langle x_j,y_i\rangle=s_i\quad (i<j).
+\]
+No condition is imposed on the diagonal pairings. We claim
+\begin{equation}\label{eq:weighted-four}
+ p^2\sum_i s_i \le 1024\sum_i\|x_i\|^2+448\cdot4^p H .
+\end{equation}
+For $z\ge0$ let $m(x,y)=z^2\|x\|^2+\|y\|^2$. For four consecutive groups of the same size let $a,b,c,d$ denote their respective means, averaging all three entries $x,y,s$. Cross-group pairings are preserved. The identity
+$\langle x_a-x_c,y_b-y_d\rangle=-s_b$ and the two variance inequalities of Appendix~\ref{app:formal} give
+\[
+ 4m(\bar x,\bar y)+zs_b\le m_a+m_b+m_c+m_d .
+\]
+For the entire grid and any real $t$ we have
+\[
+ 4^p\big[m(\bar x,\bar y)+tz\bar s\big]
+ \le\sum_i m_i+zH(7/2)^p e^t .
+\]
+At $p=0$ use $ts_i\le He^t$. In the induction apply the inequality at parameter $t-1$ on the second quarter and $t$ elsewhere. The contrast pays for the missing $zs_b$, and $3+e^{-1}\le7/2$. For $p>0$ take $t=p/16$, $z=32/p$ and use $\sum_i\|y_i\|^2\le\sum_i s_i$. This proves \eqref{eq:weighted-four} since $p(7/8)^p e^{p/16}\le14$, which follows by induction with $p+14$ in place of the leading $p$.
+
+\paragraph{Depth within a block.}
+Partition a block $J$ of length $N=4^q$ into $4^p$ cells of length $b=4^{q-p}$, $0\le p\le q$. Take $s_i=h_{I_i}^2$, $H=h_J^2$ and $y_i$ equal to the response for $I_i$ multiplied by $h_{I_i}$. For each of the $b$ offsets use the corresponding row of each cell as $x_i$. Summing \eqref{eq:weighted-four} over offsets and using $\sum_i b h_{I_i}^2\le Nh_J^2$ gives
+\[
+ (p+1)^2\sum_i b h_{I_i}^2\le4096 R_J,\qquad
+ R_J=\sum_{t\in J}\Sigma_{tt}+Nh_J^2 .
+\]
+
+\paragraph{Accounting for arbitrary horizons.}
+With $n\ge2$ rounds left, remove a block of length $N$, the largest power of four at most $n/2$. Finish with a singleton. Each nonfinal block leaves at least $N$ and fewer than $7N$ rounds. Thus the next block has length at least $\lceil N/8\rceil$. For any positive nondecreasing schedule $f$ write $U_J=Nf(e(J))^2$ with $e(J)$ the last round in $J$. In the first $\lceil N/8\rceil$ rounds of the next block each variance is at least $h_J^2$ and each squared schedule value is at least $f(e(J))^2$. These charged sets are disjoint. For the final singleton use its own row. In particular
+\[
+ \sum_J R_J\le20R,\qquad \sum_J U_J\le10\|f\|_2^2 .
+\]
+
+\paragraph{The causal covariance.}
+Use zero-based time and let $s_t$ denote the suffix indicator as above. Each cell $I$ at depth $p$ adds independent noise of variance
+\[
+ 2\sqrt L\sqrt{p+1}\,h_I f(e(I))
+\]
+along $s_{e(I)}-s_{e(\mathrm{parent}(I))}$, with the second term zero for a block root. Each direction starts at completion and has support of length at most $8|I|$. Add the identity covariance. Whenever $f(t)$ is known by time $t$, the resulting matrix agrees on shared histories.
+
+For a visit at $t$, the directions on its ancestor chain sum to $s_t$. The sum of the reciprocal factors $1/(2\sqrt L\sqrt{p+1})$ is at most one because $q+1\le L$. Weighted Cauchy--Schwarz and monotonicity of $f$ therefore give, for every user and every vector $x$,
+\[
+ \sum_{t\in U_u} f(t)(s_t^\top x)^2\le x^\top\Sigma^{\rm alg}x .
+\]
+Indeed each cell occurs at most $h_I$ times on these chains. The argument of Appendix~\ref{app:oracle} with $W_t=1/f(t)$ proves vector feasibility if $\sum_{t\in U_u}1/f(t)\le1$.
+
+By the depth inequality and Cauchy--Schwarz the trace contribution at depth $p$ in block $J$ is at most $1024\sqrt{L/(p+1)}\sqrt{R_J U_J}$. Summing over depths and then blocks gives
+\[
+ \tr\Sigma^{\rm alg}\le T+40960 L\sqrt R\,\|f\|_2 .
+\]
+Taking $f=K$ proves the first upper bound. For the second, let $m_t$ be the maximum visit count strictly before time $t$ and set $f(t)=2\sqrt{K(m_t+1)}$. At the $r$th visit the charge is at most $1/(2\sqrt{Kr})$. Also $m_t^2\le\Sigma_{tt}$, so $\sum_t(m_t+1)^2\le4R$. Consequently
+\[
+ L\|f\|_2^2\le8KL\sqrt{TR}\le1024 KR.
+\]
+Substitution and $T\le R$ prove the second bound. Each comparison holds against every feasible matrix on the path. Taking infima and suprema proves the upper bounds for both normalizations. The lower bound follows from Proposition~\ref{prop:oracle} and $\Pi_{\calF}\ge C/O$.
+\end{proof}
+
+\paragraph{Horizon equivalence.}
+For any of the four ratios, a lower bound $cK$ forces $L\ge(c/1310721)^2K$ by Proposition~\ref{prop:sandwich}. Conversely $L=\Omega(K)$ suffices by the same proposition. Along $K\to\infty$ this is equivalent to $\log T=\Omega(K)$, even with varying positive dimension. The file \texttt{Threshold.lean} derives \texttt{exact\_threshold} from \texttt{sandwich} by these two implications.
+
+\section{Comparing the normalizations and objectives}\label{app:norm}
+\paragraph{Existence of optimal covariances.}
+Let $e_t$ be a coordinate vector. Testing one report at a time gives $\Sigma_S\succeq A e_t e_t^\top A^\top$ for every $t$, hence $\Sigma_S\succeq AA^\top/T\succ0$. A sufficiently large scalar multiple of the identity works for every roster. Restrict the search to covariances whose objective is at most the value of this common policy. On a finite family this bounds every trace, even for the pathwise objective. The resulting set is compact because inversion is continuous above the common positive definite lower bound, and all history constraints are closed. Thus the infima over covariance policies are attained. The Lean comparison uses infima directly.
+
+\paragraph{A two-round distinction.}
+Take the two rosters $AA,AB$ with a single reporter at each time and $K=2$. The $AA$ constraints contain the $AB$ constraints, so $C/O=1$. Let the common first noise variance be $v>1$ and represent the second noise by $a$ times the first plus independent noise of variance $z$. The least trace on each branch at fixed $v$ is
+\[
+ f(v)=\begin{cases}2v+v/(v-1)&v\le2,\\ v+4&v\ge2,\end{cases}
+ \qquad g(v)=3v-2\sqrt{v(v-1)}
+\]
+for $AA$ and $AB$ respectively. Indeed minimize $v(1+a^2)+z$ under $z\ge(1+|1-a|)^2v/(v-1)$ for $AA$ or $z\ge\max\{1,(1-a)^2v/(v-1)\}$ for $AB$. The minimizers in $a$ are $\min(1,2/v)$ and $1-\sqrt{1-1/v}$. The unconstrained variance optima occur at $1+1/\sqrt2$ and $(1+3/\sqrt5)/2$. Between those points the normalized curves have opposite monotonicities. Their crossing gives $\Pi_{\calF}\simeq1.04647$ at $v\simeq1.45805$.
+
+\paragraph{Online query factorization.}
+For scalar reports, fix a universe of $U$ users and index the columns of $X_S$ by pairs $(u,\sigma)$ with $\sigma\in\{-1,1\}^K$. At the $j$th visit of $u$, add $\sigma_j$ to column $(u,\sigma)$. Row $t$ records the resulting cumulative sums through time $t$. This is a row-arrival problem, since the public history determines each new row.
+
+For a matrix $X$, define $\gamma_F(X)=\inf_{X=BC}\|B\|_F\|C\|_{1\to2}$, where $\|C\|_{1\to2}$ is the largest Euclidean column norm. Then $R(S)=\gamma_F(X_S)^2$ in the scalar model. Indeed, the maximum of the privacy quadratic form over a user's box of possible changes occurs at a vertex. A feasible Cholesky factor therefore gives a factorization with column norms at most one. Conversely, normalize the largest column norm of $C$ to one and use covariance $BB^\top$. Flipping a single sign produces a multiple of an individual suffix indicator as a difference of columns. Thus $X_S$ has full row rank, and feasibility follows because $B^\top(BB^\top)^{-1}B$ is an orthogonal projection.
+
+The decision problem in \cite[Section 3.1]{ntu} uses maximum row and column norms. Its row and column versions are related by transposition. In the average-factorization subroutine of \cite[Section 4.1]{ntu}, the Frobenius norm falls on the right factor. For $N=U2^K$ columns, the squared offline benchmark under the normalization $\|C\|_F\le\sqrt N$ is
+\[
+ \inf_{BC=X_S,\,\|C\|_F\le\sqrt N}\|B\|_{2\to\infty}^2
+ =\frac{\gamma_F(X_S^\top)^2}{N}.
+\]
+The next example shows how much information about the roster this benchmark discards.
+
+\begin{proposition}[Identical row Gram matrices]\label{prop:gram}
+For every roster,
+\[
+ X_S X_S^\top=2^K A\,\operatorname{diag}(|P_1|,\ldots,|P_T|)\,A^\top.
+\]
+With one reporter per round, $\gamma_F(X_S^\top)^2/N=\gamma_F(A^\top)^2/U$. Yet for $T=K^3$ and $K\ge2$ there are two such rosters on the same user set whose scalar oracle costs differ by a factor of order $K^2/\log^2 K$.
+\end{proposition}
+\begin{proof}
+Put $D=A^{-1}X_S$. Distinct users occupy disjoint sets of columns. For two visits of the same user, the product of their distinct sign coordinates sums to zero over all sign strings. Hence $DD^\top=2^K\operatorname{diag}(|P_t|)$, proving the identity. With one reporter, $E=2^{-K/2}D$ satisfies $EE^\top=I_T$. In $X_S^\top=2^{K/2}E^\top A^\top$, multiplication by $E^\top$ preserves the Frobenius norm of any left factor of $A^\top$. Multiplication by $E$ is a contraction and gives the reverse inequality.
+
+Take $U=T-K+1$ and compare
+\[
+ S_{\rm early}=(\underbrace{1,\ldots,1}_{K},2,\ldots,U),
+ \qquad
+ S_{\rm late}=(1,\ldots,U-1,\underbrace{U,\ldots,U}_{K}).
+\]
+On the early roster, an aligned change shifts $T-K+1$ outputs by $K$, so $R(S_{\rm early})\ge(T-K+1)K^2$. Perturbing each of the first $K$ reports independently with variance $K$ and carrying their noisy sum forward costs at most $TK^2$. A separate single-participation mechanism on the remaining reports adds $O(TL^2)$. Thus $R(S_{\rm early})\asymp TK^2$.
+
+On the late roster, split the first $T-K$ users' energy equally between local prefixes and a noisy total for the last block. Give each of the last $K$ reports independent noise of variance $K$ and accumulate it within the block. This costs $O(TL^2+K^3)$. The event-level lower bound gives $R(S_{\rm late})\asymp TL^2$, proving the claimed separation.
+\end{proof}
+
+The maximum row variance can also mislead. Write $\gamma_2(X)=\inf_{X=BC}\|B\|_{2\to\infty}\|C\|_{1\to2}$. The late roster has an entry of magnitude $K$, so $T\gamma_2(X_{S_{\rm late}})^2/R(S_{\rm late})\gtrsim K^2/\log^2 K$. Thus even a sharp maximum row variance can give a poor trace bound when multiplied by $T$. The interactive criterion in \cite[Definition 2.5 and Theorem 1.8]{nt} likewise involves a maximum over queries. These examples rule out the two direct comparisons. They leave open reductions that exploit the labels or reweight the sign columns.
+
+\section{Blind and causal costs at finite horizons}\label{app:blind}
+For later use write $D_n=A_n^{1/2}$ for the lower triangular Toeplitz matrix with subdiagonals $c_i=4^{-i}\binom{2i}i$, $i\ge0$. Squaring the generating series gives the identity. The single-participation mechanism at unit energy has trace $n a_n$, where
+\begin{equation}\label{eq:toe}
+ a_n=\left(\sum_{i=0}^{n-1}c_i^2\right)
+       \left(\sum_{i=0}^{n-1}(1-i/n)c_i^2\right)
+     =(\log n/\pi+O(1))^2.
+\end{equation}
+The maximum squared encoder column norm is the first factor. The estimate follows from Stirling's formula, as in the prefix factorization literature \cite{huu}.
+
+\paragraph{Sparse strategy.}
+For $K\ge2$, choose $\beta=1/2$ for $K\le4$ and $1/3$ otherwise. Send first reports through the Toeplitz mechanism at energy $\beta$, filling missing rounds with zeros. Take $q=(K-1)/(1-\beta)$. In each of the first $L$ rounds containing a repeat, perturb the repeat total by independent noise of variance $q$ and accumulate it. For the remaining repeats use independent tree noise with the following variances. With $h_I$ now the largest count of remaining repeats in $I$, skip empty nodes and use $qLh_I$ on roots and $qL\sqrt{h_I}(1+jh_I/L)$ at left-step index $j$. The bound $\sqrt h/(1+jh/L)\le\tfrac12\sqrt{L/j}$ gives charge at most $1/q$ per selected occurrence by the summation in Lemma~\ref{lem:charges}. Hence each user spends at most $\beta+(K-1)/q=1$. For $K=1$ use the unit-energy Toeplitz mechanism alone. The extra tree is unused whenever the burst has at most $L$ repeat rounds, as in the examples below.
+
+\paragraph{One aligned burst.}
+Let $T=mK$. In exactly one of $m$ aligned blocks, the same new user reports $K$ times. Every other round has a fresh user. All choices of the block are possible. Let $W$ have as columns $A_T$ applied to each of the $m$ block indicators. Every blind covariance is feasible for all these columns simultaneously. Using \eqref{eq:cert} and the sparse strategy, if $K-1\le L$ then
+\begin{equation}\label{eq:burst}
+ \frac BT\ge\frac{\|W\|_*^2}{mT},\qquad
+ \frac CT\le\frac{a_T}{\beta}
+       +\frac{(K-1)^2}{1-\beta}\left(1-\frac K{2T}\right).
+\end{equation}
+The earliest burst maximizes the sum of repeat noise lifetimes, $\sum_{i=2}^{K}(T-i+1)$. Each independent noise is carried through the last output.
+
+For a reproducible integer lower certificate take $Y$ by rounding $10^7$ times a thin polar factor of $W$ to integers. With $z=\max_i\sum_j|(Y^\top Y)_{ij}|$, the bound $\|Y\|_{\rm op}^2\le z$ gives $\|W\|_*^2\ge\langle Y,W\rangle^2/z$. Only witness generation uses floating point. Round every coefficient of \eqref{eq:toe} upward at denominator $10^{16}$ using the recurrence $c_i=c_{i-1}(2i-1)/(2i)$. We round lower bounds down and upper bounds up in the table.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$T$ & $K$ & Causal upper / round & Blind lower / round & Savings at least\\
+\midrule
+128 &4&29.713&46.157&35.62\%\\
+128 &8&89.194&138.363&35.53\%\\
+1024&4&37.307&88.684&57.93\%\\
+1024&8&102.226&289.479&64.68\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Quadratic loss for blind policies.}
+Always $B/O\le K^2$ by taking the optimal single-participation covariance and multiplying it by $K^2$, using the triangle inequality. On the aligned family,
+$W=K(A_m\otimes\one_K)-I_m\otimes (K-1,\ldots,0)^\top$.
+At fixed $K$ the correction has nuclear norm $O_K(m)$, so the lower bound in \eqref{eq:burst} is asymptotic to $K^2\log^2 T/\pi^2$. For this family alone take $\beta=1-1/\log T$ for large $T$ in the sparse strategy. Its error per round is $(1+o(1))\log^2 T/\pi^2$, matching the single-participation lower bound. Hence $B/O$ and $B/C$ tend to $K^2$. This tuning is separate from the uniform pathwise guarantee.
+\paragraph{A known reference schedule.}
+A different way to exploit sparse information is to compare the current identity with an announced reference. In the following lemma each round has one reporter and $N$ denotes the horizon.
+\begin{lemma}[A causal correction]
+Suppose a reference roster $S^0$ is known. Let a feasible Gaussian mechanism on it have trace $R_0$. On any roster of multiplicity at most $s$ differing at $e$ time positions, one causal mechanism has trace at most $2R_0+2Nse$. It does not need to know $e$ or the changed positions in advance.
+\end{lemma}
+\begin{proof}
+Use the reference covariance doubled. At each disagreement draw a fresh independent Gaussian increment of variance $2s$ and add it to this and all later rows. This adds at most $2Nse$ to the trace. For privacy, split the input into the agreeing and disagreeing rows, zeroing the others in each channel. The first channel consumes energy at most $1/2$, since the changes on agreeing rows are a subset of one reference user's visits. In the second channel, release each disagreeing row with independent variance $2s$ before taking prefixes. At most $s$ rows of one user change, costing at most $1/2$. Adding the two channels gives the desired mean and covariance. The mask is public when each row arrives.
+\end{proof}
+
+\clearpage
+\section{Replay optimization and numerical checks}\label{app:replay}
+\paragraph{Primal problem.} We solve the full vector problem for $d\ge K$. In this range every positive semidefinite Gram matrix on a user's visits can be realized in the report dimension. For each maximal support $U$ on path $s$, write $A_U=A_{:,U}$. Maximizing the energy over positive semidefinite Gram matrices with diagonal at most one has a strictly feasible point. By semidefinite duality and the Schur complement the privacy condition is equivalent to
+\[
+ \begin{pmatrix}\Sigma_s&A_U\\A_U^\top&\operatorname{diag}\lambda_{sU}\end{pmatrix}\succeq0,
+ \qquad \one^\top\lambda_{sU}=1.
+\]
+The diagonal sum may be increased to equality. Subsets add no constraints. Minimize a common trace cap $t$. Use the union of supports for the blind problem, equal entries through shared histories for the causal one, and solve each path separately for the oracle.
+
+\paragraph{Numerical bounds.} We use double precision and CLARABEL. For upper checks normalize positive diagonal multipliers, then scale all covariances together until every Schur inequality holds. For lower checks take positive semidefinite dual blocks with submatrices $X_{sU},Y_{sU},Z_{sU}$ in the order above, and nonnegative trace weights $\pi_s$ summing to one. Set $D_s=\sum_U X_{sU}-\pi_s I$. Aggregate the coefficients of $\sum_s\langle D_s,\Sigma_s\rangle$ over shared symmetric entries and let $\eta$ be their absolute sum. Each entry has magnitude at most $t$. Nonnegative inner products of primal and dual blocks imply
+\[
+ t\ge \frac{-\sum_{s,U}(2\langle Y_{sU},A_U\rangle+\max_i(Z_{sU})_{ii})}{1+\eta}.
+\]
+These numerical checks use floating-point arithmetic without directed rounding. Relative gaps were below $1.4\times10^{-5}$. \paragraph{Reconstructing the replay.}
+For each alternative round, we initialize NumPy's default generator with the seed $(20261231,o,t)$, where $o$ is the window offset and $t$ is the absolute tick index. De-identified antichains and prefix partitions suffice to recompute the three optima. They also preserve the sparse strategy's costs. To see this, replace each maximal support by a distinct user and let this user report exactly at the times in the support. If $U\subseteq V$, then every repeat in $U$ is also a repeat in $V$. Removing $U$ therefore preserves the set of rounds with repeats, including the first $L$ such rounds, and the maximum remaining repeat count in every tree interval. The Toeplitz channel has the same covariance for every roster.
+
+The history partitions in the data record which original rosters agree through each round. We use these partitions directly to impose causality. Labeling the maximal supports separately on each roster would preserve its privacy constraints but could change which histories coincide across rosters.
+
+\clearpage
+\section{The price of independent noise on a binary tree}\label{app:tree}
+\paragraph{Canonical tree.}
+Partition the timeline into consecutive roots of decreasing sizes given by the binary expansion of $T$. Store an independently perturbed sum for each root and each left child in its complete dyadic tree. Use any positive variance $v_I$ determined by the public history through the endpoint $t_I$ of the interval. Decode by the maximal completed dyadic intervals of each prefix. Write $r_{uI}=|U_u\cap I|$, $h_I=\max_u r_{uI}$. Then feasibility and trace are exactly
+\begin{equation}\label{eq:tree}
+ \sum_I r_{uI}^2/v_I\le1\quad(\text{all }u),\qquad
+ \tr\Sigma_S=\sum_{I\ {\rm left}}|I|v_I+\sum_{I\ {\rm root}}w_I v_I ,
+\end{equation}
+where $w_I=1+T-t_I$. Exactly one stored interval ends per time, and the decoding map in completion order is unit lower triangular. Thus the output and the stored sums have identical privacy energies. The triangle inequality gives sufficiency, and parallel unit changes attain equality. Each left child is used from completion until its parent completes.
+
+In this appendix let $\Gamma_{\Tree},\Pi_{\Tree}$ use the same unrestricted oracle as $\Gamma_1,\Pi_1$ but constrain the causal mechanism to the canonical tree. Denote its family optimum by $C_{\Tree}$ and the unrestricted optimum by $C_1$ for a one-reporter family.
+\begin{theorem}\label{th:tree}
+Set $P=1+\max(0,\log_2(k/L))$. Uniformly in $T,K,d$,
+\[
+ \Gamma_{\Tree}\asymp\Pi_{\Tree}\asymp\min\{k,L(1+\ln P)\}.
+\]
+In particular $\min(k,L)\lesssim\Gamma_1\le\Pi_1\lesssim\min\{k,L(1+\ln P)\}$. For $k\ge L$ and sufficiently large $L$ a single family satisfies
+\[
+ R(S)\asymp O\quad(S\in\calF),\qquad
+ C_1/O\asymp L,\qquad C_{\Tree}/O\asymp L(1+\ln P).
+\]
+\end{theorem}
+The upper bound follows from Appendix~\ref{app:split}. The single-person lower bound of Theorem~\ref{th:one} covers $k\le L$ or bounded $L$. Take $k\ge L$ with large $L$ and apply Lemma~\ref{lem:game}, writing $Q_z$ for the set at stage $z$.
+\paragraph{Scales and time slots.}
+Use $\lfloor x\rfloor_c$ for the largest power of $c$ at most $x$. Set
+\[
+ D=\lfloor L/32\rfloor_2,\qquad
+ p=4^r=\left\lfloor\max\{1,\min(P/128,\sqrt D)\}\right\rfloor_4,\qquad
+ B=D/\sqrt p,\qquad H=1+r .
+\]
+Then $D\asymp L$, $H\asymp1+\ln P$ since $P\le L+1$, and $d_0=D/p\ge\sqrt D$. Split the layers into $p$ consecutive epochs of $d_0$ layers each. In epoch $a=0,\ldots,p-1$, use one slot of length $2N_a$ per stage, with
+\[
+ N_a=N_0/4^a=2^{b_a},\qquad
+ N_0=\left\lfloor\frac{T}{2Md_0\sum_{a=0}^{p-1}4^{-a}}\right\rfloor_2 .
+\]
+The slots occupy more than half of the horizon. Put all unused times before the slots. Since $b_a\ge L-O(\log L)-2p$, we have $5D+a\le b_a\le64D$ for large $L$. In each slot take the first globally aligned dyadic interval of length $N_a$ wholly inside it, measuring offsets from zero. Call this the core. It belongs to the forest because the roots are the maximal aligned dyadic intervals in $[0,T)$. Assign a distinct one-time user to each round outside the cores.
+
+\paragraph{Users inside a core.}
+Write the zero-based local address in $b_a$ bits, most significant first, with positions starting at one. Mark as free the positions
+\[
+ \{2^\ell B,\,2^\ell B+1:0\le\ell<r\}
+ \quad\text{and the last $a$ positions}.
+\]
+The nonfree bits among the first $D$ give an index $i\in[n]$, $n=2^D/p$, using the same indexing throughout. The middle $b_a-D-a$ positions encode a label $u$ using a fixed padded injection. At an address encoding $u\in Q_z$ the reporter is $(u,i)$. Every other address receives a fresh user indexed by absolute time. The same pair $(u,i)$ always denotes the same user. Each present pair occupies one full free subcube of size
+\[
+ s_a=p\,2^a,\qquad \sum_a d_0s_a=D(2^p-1)\le k .
+\]
+The last inequality follows from $D\le L/32$ and either $p=1$ or $p\le P/128$. We track two quantities that are constant across epochs,
+\[
+ W=N_a s_a^2=N_0p^2,\qquad U=WB^2 .
+\]
+The squared multiplicity cancels the change in core length. The number of scales in the first $D$ bits is $H$.
+
+\subsection{A local separation}
+Fix a core of length $N=2^b=N_a$, write $s=s_a$, and let $f_j$ count the free positions through $j$. The gap follows from two elementary sums.
+\begin{equation}\label{eq:bands}
+ \sum_{1\le j\le D:\ j\ {\rm nonfree}}2^{-f_j/2}\asymp BH,
+ \qquad
+ \sum_{j\in\{B,2B,\ldots,2^rB\}}j^2 2^{-f_j}\asymp B^2H .
+\end{equation}
+Indeed before $B$ there are $B-1$ positions. After pair $\ell$ and before the next pair or the end there are $\asymp 2^\ell B$ nonfree positions with $f_j=2\ell+2$. At $j=2^\ell B$ we have $f_j=2\ell+1$ for $\ell<r$ and $f_D=2r$. We use $B\ge 8$ throughout.
+
+\subsection{Independent tree noise}
+For label $u\in Q_z$ define $e_{z,u}$ by averaging the left side of \eqref{eq:tree} over the $n$ users $(u,i)$, counting only internal left children at nonfree depths $1\le j\le D$ below this core. Put $e_z=\min_{u\in Q_z}e_{z,u}$. These amounts are positive, feasible in the game and known by the end of the stage. For a fixed cell $I$ at such a depth, a fraction $2^{-j+f_j}$ of indices are compatible, with $s2^{-f_j}$ hits each. Thus the average squared count equals $s^2 2^{-j-f_j}$. If $c_z$ is the trace charge of those nodes, Cauchy--Schwarz yields
+\[
+ c_z e_z
+ \ \ge\left(\sum_{j\ {\rm counted}}2^{j-1}
+          \sqrt{N2^{-j}s^2 2^{-j-f_j}}\right)^2
+ \ \gtrsim\ UH^2 .
+\]
+There are $2^{j-1}$ left children at depth $j$. Summing over cores and applying the game shows $C_{\Tree}\gtrsim DmUH^2$.
+
+\subsection{A covariance for any fixed partition into free subcubes}
+For each orthonormal Walsh character $w_{IJ}$ use masks $I$ on the nonfree positions and $J$ on the free positions. Its value at address $x$ is $N^{-1/2}(-1)^{\sum_{t\in I\cup J}x_t}$. Define
+\[
+ a_{IJ}=\|A_N w_{IJ}\|_2,\qquad S_J=\sum_I a_{IJ},\qquad
+ G w_{IJ}=\frac{N}{s^2}\frac{a_{IJ}}{S_J}w_{IJ}.
+\]
+Use output covariance $\Sigma=A_N G^{-1}A_N^\top$. On any one free subcube $V$, fixing all nonfree bits, the restriction satisfies
+\[
+ G_{xy}=\frac1{s^2}\sum_J(-1)^{\sum_{t\in J}(x_t+y_t)}
+       =\frac1s\,\one_{\{x=y\}}\quad (x,y\in V).
+\]
+Consequently $\tr(\Delta^\top G\Delta)\le1$ for arbitrary vector changes on $V$ or any subset of $V$. This includes every singleton. The full partition can be fixed before the first report regardless of the active labels. The trace is exactly
+\begin{equation}\label{eq:walsh}
+ \tr\Sigma=\frac{s^2}{N}\sum_J S_J^2 .
+\end{equation}
+
+If the deepest set position of $I\cup J$ is $t$, the running sum cancels on consecutive pairs of blocks of length $N2^{-t}$, so $a_{IJ}\le N2^{-t}$. Take $t=0$ for the empty mask. For a fixed $J$ with deepest position $q$ (zero if empty), summing masks whose nonfree positions are all at most $q$ and then grouping the remainder by deepest position gives
+\[
+ S_J/N\le 2^{-f_q}+\sum_{t>q:\ t\ {\rm nonfree}}2^{-f_t},\qquad f_0=0.
+\]
+For $J=\varnothing$ this is $O(B)$ since successive bands contribute $O(B2^{-\ell})$ and the middle contributes at most $64D/p$. For a deepest position in pair $\ell$ it is $O(B2^{-\ell})$, including the middle since $D/p=B2^{-r}$. At most $4^{\ell+1}$ masks $J$ end in that pair. For a deepest position in the final $a$ bits, say $q=b-a+l$, there are $p2^{l-1}$ masks and $S_J/N\le1/(p2^l)$. Squaring and summing gives
+\[
+ \sum_J S_J^2\lesssim N^2 B^2 H,\qquad \tr\Sigma\lesssim UH.
+\]
+This is an existence bound. Dense Cholesky sampling is sufficient for causality.
+
+\subsection{A matching local certificate for general covariance}
+Write the full output covariance as $CC^\top$ with $C$ the positive-diagonal lower triangular Cholesky factor. Let $C_z$ be its diagonal block on the core and $Q=C_z^{-1}A_N$. For $u\in Q_z$ set
+\[
+ e_{z,u}=\frac1n\sum_i\max_{\epsilon}
+     \|Q\epsilon\|_2^2,\qquad e_z=\min_{u\in Q_z}e_{z,u},
+\]
+where $\epsilon$ is supported on the core hits of $(u,i)$ and has arbitrary signs there. For each fixed $(u,i)$ concatenate maximizing changes and multiply the changes in different stages by independent fair signs. The expected full whitened squared norm is a sum of terms, one per stage. Keeping just the rows of the corresponding core in each term gives the displayed energies, by lower triangularity. Feasibility for these scalar changes along one coordinate, averaging over $i$ and taking minima give game feasibility. For causal policies these quantities depend only on the history through the stage.
+
+Fix a minimizing label. At $j=2^\ell B$ for $0\le\ell\le r$ partition the core into all depth-$j$ cells $I$. Let $g_I$ be the mean indicator of the hits in $I$ over compatible indices. Its mass is $s2^{-f_j}$. Form an $N$ by $N$ matrix $F$ with column $g_I$ repeated at each address in $I$. Then
+\begin{equation}\label{eq:jensen}
+ \|QF\|_F^2\le N2^{-f_j}e_z .
+\end{equation}
+Indeed, for each index, randomizing the signs independently by cell bounds the sum of the squared norms of the individual cell images by that index's maximum. Average over indices. Each cell has compatible fraction $2^{-j+f_j}$. Apply Jensen within those indices and multiply by $|I|=N2^{-j}$.
+
+Take all dyadic nodes $V$ at depths $d=j/2,\ldots,j-3$ relative to the core. On $V$ use unit vectors $x_V,y_V$ of magnitude $|V|^{-1/2}$, with signs $(+,-)$ on halves and $(-,+,+,-)$ on quarters, respectively. Each family is orthonormal across all nodes, since the smaller $y$ has zero sum on each half even for immediate nesting. Let $\mathsf P_j$ project onto these $y$ vectors. These projectors are mutually orthogonal across the chosen $j$.
+
+For $t\in V$, with zero-based offset $i$ modulo $|V|/2$, one has
+\[
+ x_V(t)y_V^\top A_N \mathbf e_t
+   =\min(i,|V|/2-i)/|V|.
+\]
+For each cell $I\subset V$, $x_V$ is constant there and $g_I$ is nonnegative. Thus each cell contributes nonnegatively to $y_V^\top A_N F x_V$. When the next three bits after the address of $V$ are $001$ it contributes at least $|I|s2^{-f_j}/8$. Exactly one eighth of the cells qualify at each of $\gtrsim j$ depths. Using $A_N=C_z Q$ and orthonormality gives
+\[
+ c jNs2^{-f_j}\le\sum_V y_V^\top A_N F x_V
+ \le\|\mathsf P_j C_z\|_F\,\|QF\|_F .
+\]
+By \eqref{eq:jensen} the squared projected norm is at least $c'Nj^2s^2 2^{-f_j}/e_z$. Sum the disjoint projections using \eqref{eq:bands} to obtain
+\[
+ \|C_z\|_F^2\gtrsim UH/e_z .
+\]
+Even offline $e_z\le1$ on every stage, so each path costs at least a constant times $mUH$. A causal policy costs at least a constant times $DmUH$ on some path by the game.
+
+\subsection{Assembly without future information}
+For an offline path use its feasible game solution of cost at most $5m$. For a causal policy set $e_z=1/D$ throughout. The three independent channels below use the Toeplitz prefix primitive from \eqref{eq:toe}. At unit energy for a single report, its row variances on $n$ inputs are $O((1+\ln n)^2)$ by the row and column norm bounds in Appendix~\ref{sec:explicit}.
+
+\paragraph{Within a slot.}
+Release local prefixes by the Walsh mechanism on the core and the prefix primitive separately on the two fresh pads. Carry each completed piece forward inside the slot by an additional independent noisy total of variance $s_a^2$ at unit energy. Empty pieces are omitted. Each user meets only one piece. Scale all these covariances by $6/e_z$ for combined energy at most $e_z/3$. The slot trace is
+\[
+ O\big((UH+N_a L^2+N_a s_a^2)/e_z\big)=O(UH/e_z),
+\]
+since $s_a B\ge D\asymp L$. The sum of the user's charges over slots is at most $1/3$, also for a singleton.
+
+\paragraph{Earlier slots in this layer.}
+Use the prefix primitive on the $M$ slot totals at variance multiplier $3D s_a^2$. At every row of slot $i$ add the prefix through slot $i-1$, with an empty prefix exact. A given user affects at most one slot in a layer, by norm at most $s_a$. Over $D$ layers the energy is at most $1/3$.
+
+\paragraph{Earlier layers.}
+Store each layer total with independent variance $3D s_a^2$ and add it to strictly later layers. This costs at most another $1/3$ in energy. On an epoch-$a$ row the combined variance from both earlier-time channels is
+\[
+ O\big(Ds_a^2[(1+\ln M)^2+d_0]\big)=O(B^2s_a^2),
+\]
+because $\sum_{c\le a}s_c^2\le(4/3)s_a^2$, $d_0\ge\sqrt D$ and $Dd_0=B^2$. Hence their total cost is $O(mU)$. Use independent local prefixes and an independent carried total on the initial singleton segment, each at half energy. This contributes $O(TL^2)=O(mU)$ because $T<4Md_0 N_0\sum_a4^{-a}$.
+
+The three channels sum to the correct prefix at every boundary. Postprocessing preserves privacy. The causal policy fixes its covariance in advance. Thus
+\[
+ R(S)\asymp mUH\quad\text{on every path},\qquad
+ C_1\asymp DmUH,\qquad C_{\Tree}\gtrsim DmUH^2 .
+\]
+Together with the pathwise tree upper bound this proves Theorem~\ref{th:tree}.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{andersson} J. D. Andersson, P. Arkhipov, B. Jacobsen, N. Kalinin and L. Wurzinger. Continual Counting on Unbounded Streams with User-Level Differential Privacy. \arx{2612.25604}, 2026.
+\bibitem{turnstile} J. Bul\'anek, R. Kumar, R. Meka, J. Nelson and T. Sarl\'os. A Matrix Factorization Approach in Turnstile Streaming. \arx{2607.28819}, 2026.
+\bibitem{bun} M. Bun and T. Steinke. Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds. \arx{1605.02065}, 2016.
+\bibitem{banded} C. A. Choquette-Choo, A. Ganesh, R. McKenna, H. B. McMahan, K. Rush, A. Thakurta and Z. Xu. (Amplified) Banded Matrix Factorization: A Unified Approach to Private Training. \arx{2306.08153}, 2023.
+\bibitem{choquette} C. A. Choquette-Choo, H. B. McMahan, J. K. Rush and A. Guha Thakurta. \href{https://proceedings.mlr.press/v202/choquette-choo23a.html}{Multi-Epoch Matrix Factorization Mechanisms for Private Machine Learning}. ICML, pp.~5924--5963, 2023.
+\bibitem{dong} W. Dong, Q. Luo and K. Yi. \href{https://www.cse.ust.hk/~yike/StreamUDP.pdf}{Continual Observation under User-level Differential Privacy}. IEEE Symposium on Security and Privacy, 2023.
+\bibitem{george} A. J. George, L. Ramesh, A. V. Singh and H. Tyagi. Continual Mean Estimation Under User-Level Privacy. \arx{2212.09980}, 2022.
+\bibitem{tightcount} C. Harrison and E. Leeman. Tight Lower Bounds for Differentially Private Continual Counting. \arx{2609.17650}, 2026.
+\bibitem{huu} M. Henzinger, J. Upadhyay and S. Upadhyay. Almost Tight Error Bounds on Differentially Private Continual Counting. \arx{2211.05006}, 2022.
+\bibitem{kalinin} N. P. Kalinin, R. McKenna, J. Upadhyay and C. H. Lampert. Back to Square Roots: An Optimal Bound on the Matrix Factorization Error for Multi-Epoch Differentially Private SGD. ICLR, 2026. \arx{2505.12128}.
+\bibitem{meanmf} N. P. Kalinin, A. Najar, V. Roth and C. H. Lampert. Matrix Factorization for Practical Continual Mean Estimation Under User-Level Differential Privacy. \arx{2601.22320}, 2026.
+\bibitem{fedscale} F. Lai, Y. Dai, S. Singapuram, J. Liu, X. Zhu, H. Madhyastha and M. Chowdhury. \href{https://proceedings.mlr.press/v162/lai22a.html}{FedScale: Benchmarking Model and System Performance of Federated Learning at Scale}. ICML, 2022. \href{https://github.com/SymbioticLab/FedScale/tree/master/benchmark/dataset/data/device_info}{Device availability traces}.
+\bibitem{lin} H. Lin, V. Mirrokni and D. P. Woodruff. A Near-Optimal Lower Bound for Prefix-Matrix Factorizations. \arx{2608.08238}, 2026.
+\bibitem{nw} V. Nagarajan and L. Wang. Online Generalized Network Design Under (Dis)Economies of Scale. \arx{2007.07721}, 2020.
+\bibitem{nt} A. Nikolov and H. Tang. Private Online Release of Adaptive Linear Queries. \arx{2611.05602}, 2026.
+\bibitem{ntu} A. Nikolov, H. Tang and J. Ullman. Online Matrix Factorization, Online Private Query Release, and Online Discrepancy Minimization. STOC, 2026. \arx{2605.08358}.
+\bibitem{troebst} T. Tr\"obst and R. Udwani. Almost Tight Bounds for Online Hypergraph Matching. \arx{2402.08775}, 2024.
+\end{thebibliography}
+\end{document}

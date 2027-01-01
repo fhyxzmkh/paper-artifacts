@@ -1,0 +1,90 @@
+name = "roster"
+version = "0.1.0"
+defaultTargets = ["Threshold"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "Game"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Scan"
+
+[[lean_lib]]
+name = "FourRows"
+
+[[lean_lib]]
+name = "Covariance"
+
+[[lean_lib]]
+name = "Gaussian"
+
+[[lean_lib]]
+name = "Draw"
+
+[[lean_lib]]
+name = "Realize"
+
+[[lean_lib]]
+name = "PublicRoster"
+
+[[lean_lib]]
+name = "PublicLower"
+
+
+[[lean_lib]]
+name = "Quadratic"
+
+[[lean_lib]]
+name = "VectorEnergy"
+
+[[lean_lib]]
+name = "Carry"
+
+[[lean_lib]]
+name = "Offline"
+
+[[lean_lib]]
+name = "Price"
+
+[[lean_lib]]
+name = "LongHorizon"
+
+[[lean_lib]]
+name = "WeightedDepth"
+
+[[lean_lib]]
+name = "Participation"
+
+[[lean_lib]]
+name = "UserDepth"
+
+[[lean_lib]]
+name = "Slab"
+
+[[lean_lib]]
+name = "TreeBill"
+
+[[lean_lib]]
+name = "Pieces"
+
+[[lean_lib]]
+name = "CausalTree"
+
+[[lean_lib]]
+name = "Adaptive"
+
+[[lean_lib]]
+name = "Benchmark"
+
+[[lean_lib]]
+name = "Threshold"

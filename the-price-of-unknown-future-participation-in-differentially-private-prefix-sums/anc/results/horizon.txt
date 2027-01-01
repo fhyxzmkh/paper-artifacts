@@ -1,0 +1,7 @@
+D=1  stages=1  pool=1  oracle cost/m=1.000000  upper/m=1.000000
+D=2  stages=8  pool=16  oracle cost/m=1.500000  upper/m=1.625000
+D=4  stages=64  pool=4096  oracle cost/m=1.925547  upper/m=2.138194
+Exact slot identities: 270
+Price rule: 60 sequences, largest normalized load 0.801042
+Explicit-horizon inequalities: 1536 cases, smallest checked coefficient 0.062349
+Rank and energy checks passed on 43 horizons. Parameter checks: 50

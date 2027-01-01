@@ -1,0 +1,18 @@
+b=4 free=[] precision error=1.1e-16 trace=54.584755
+b=5 free=[2, 3] precision error=3.7e-17 trace=764.097521
+b=7 free=[1, 4, 5, 7] precision error=6.9e-18 trace=43776.348222
+b=8 free=[3, 4, 8] precision error=6.9e-17 trace=40341.347580
+Projected certificate and Jensen inequality passed.
+Hidden bit sets: 511 passed, max energy charge=0.631856, max trace/(N*s^2*F)=8.000000 (profile, not oracle).
+Linear partitions: 465 passed (pivots, Walsh depth, history, local identities).
+Offline family, b=D=p=4^r, horizon 2^b. Costs divided by N*s^2.
+ r        b     tree LB         Walsh     LB/Walsh     LB/(Walsh*H)
+ 2       16        8.27          4.02      2.05539          0.68513
+ 3       64       75.47         18.34      4.11625          1.02906
+ 4      256      510.48         87.00      5.86775          1.17355
+ 5     1024     2975.36        408.33      7.28667          1.21445
+ 6     4096    16008.18       1883.00      8.50144          1.21449
+ 7    16384    82088.96       8544.33      9.60742          1.20093
+ 8    65536   407689.73      38251.00     10.65828          1.18425
+ 9   262144  1978250.49     169344.33     11.68182          1.16818
+10  1048576  9427979.25     742827.00     12.69203          1.15382

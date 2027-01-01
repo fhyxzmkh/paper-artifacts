@@ -2,6 +2,16 @@
 
 ## Papers · 论文目录
 
+### [The Price of Unknown Future Participation in Differentially Private Prefix Sums](./the-price-of-unknown-future-participation-in-differentially-private-prefix-sums/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01
+
+A server releasing a private running sum learns who participates one round at a time. Compared with an oracle that knows the full schedule, its worst-case error grows by a factor linear in the participation cap if and only if the horizon is at least exponential in that cap. This threshold holds even with one participant per round.
+
+**Keywords · 关键词** user-level differential privacy, continual observation, prefix sums, online algorithms, Gaussian mechanisms.
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/roster-dp/) · [PDF](https://fhyxzmkh.github.io/preprints/roster-dp/roster-dp-v1.pdf) · [Lean 4](./the-price-of-unknown-future-participation-in-differentially-private-prefix-sums/anc/formal/) · [Reproduction / 复现](./the-price-of-unknown-future-participation-in-differentially-private-prefix-sums/anc/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/roster-dp/roster-dp.bib)
+
 ### [The Bit Cost of Robust Hypothesis Testing: Additive Summaries of Partial Rankings](./the-bit-cost-of-robust-hypothesis-testing-additive-summaries-of-partial-rankings/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01

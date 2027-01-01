@@ -1,0 +1,14 @@
+T=4 K=2 scalar early/late 15.303306 9.492952 transposed normalized 2.291381 2.291381
+T=6 K=2 scalar early/late 25.590774 14.552732 transposed normalized 2.408100 2.408100
+T=6 K=3 scalar early/late 47.036473 23.066298 transposed normalized 3.010125 3.010125
+Two reporters per round: exact Gram identity passed
+Factorization SDPs 15 max relative gap 3.14e-08
+K=4 early lower / late upper > 1.5400
+K=8 early lower / late upper > 3.7196
+K=16 early lower / late upper > 9.9454
+K=32 early lower / late upper > 28.4273
+K=64 early lower / late upper > 85.2324
+Vector pad r=1 H=7.791288 spread <=1.050675 envelope 2.969899
+Vector pad r=2 H=32.462889 spread <=1.020738 envelope 1.472787
+Vector pad r=3 H=84.676415 spread <=1.009137 envelope 1.181255
+Integer padding cases 3603

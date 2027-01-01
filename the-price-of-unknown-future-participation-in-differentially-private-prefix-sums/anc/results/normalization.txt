@@ -1,0 +1,8 @@
+Two-round SDP: C/O=1.000000000, pathwise=1.046470168, first variance=1.458047349
+Haar bands: 11 disjoint bands, exact bad-string counts passed
+Adaptive prices: 144 streams passed monotonicity, budget and norm checks
+Variable widths: 66 (p,g) pairs passed. Using base width 2*4**(p-1) fails for p=4,g=2.
+Reconstruction: p=1 g=1 stop=0 T=51, max scalar energy 0.718605
+Reconstruction: p=2 g=1 stop=0 T=243, max scalar energy 0.699951
+Reconstruction: p=2 g=2 stop=0 T=291, max scalar energy 0.882088
+Reconstruction: p=2 g=2 stop=1 T=291, max scalar energy 0.682211
