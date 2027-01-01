@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.03in,top=1in,bottom=0.94in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{036960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Weighted orders}
+\fancyhead[R]{\small\sffamily\color{ink}Finite-alphabet testing}
+\fancyfoot[L]{\small\sffamily\color{accent}Formal proof \enspace / \enspace Lean 4.37.0}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\step}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\sffamily\color{accent}Lean modules\enspace #1}\par}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}A finite-cube proof of the weighted ordering bound\par}
+\medskip
+Let $Z=(z_{ij})$ be a real antisymmetric matrix on $n$ vertices. For a real-valued function $f$ on the vertices write $T_f(i,j)=\operatorname{sgn}(f(j)-f(i))$. Define
+\[
+ M=\sum_{i,j}|z_{ij}|,\qquad P(f)=\sum_{i,j}z_{ij}T_f(i,j),\qquad H=\max_f P(f).
+\]
+Both $H$ and $M$ count every edge twice. Ties contribute zero. Refining all ties by a fixed order or its reverse gives two scores averaging to $P(f)$, so a strict order attains $H$.
+
+\textbf{Theorem.} Put $L=\sqrt{2/\pi}$. For every $c<L$ there is $n_0(c)$ such that for every $n\ge n_0(c)$ and every such $Z$,
+\[
+ \boxed{\quad \sqrt n\,H\ \ge\ cM .\quad}
+\]
+In particular $\liminf_{n\to\infty}\sqrt n\,\beta_n\ge L$ in the single-count convention of the manuscript. The assertion concerns all weights, including matrices with nonzero row sums.
+
+\step{1. A sign test with the correct leading constant}
+Let $a_i$ be independent uniform signs. If $w\in\R^n$ has a zero coordinate, then
+\begin{equation}
+ \E\Big|\sum_j w_j a_j\Big|\ \ge\ \frac{L}{\sqrt n}\sum_j|w_j| . \tag{1}
+\end{equation}
+Flip signs to make the coefficients nonnegative. If $n$ is even, delete a zero coordinate. There are now $2m+1$ coordinates. Multiply the sum by the sign of their unweighted sum and average. The coefficient of each $w_j$ is the probability that the other $2m$ signs balance, namely $\binom{2m}{m}/4^m$. The finite Wallis product bound gives
+\[
+ \frac{16^m}{(2m+1)\binom{2m}{m}^{\!2}}\ \le\ \frac{\pi}{2}.
+\]
+This proves (1). It applies to every row since $z_{ii}=0$.
+
+\step{2. Four ordered groups}
+For sign vectors $a,b$, put the vertices in the order of their sign pairs
+\[
+ (-,+),\qquad (+,+),\qquad (+,-),\qquad (-,-).
+\]
+Let $P_{\rm out}$ count only edges between groups. Checking the four possible group labels gives
+\begin{align*}
+ 4P_{\rm out}
+ &=\sum_{i,j}z_{ij}\{2(b_i-b_j)+(b_i+b_j)(a_j-a_i)\}\\
+ &=2\sum_i \{b_i(Za)_i+(2b_i-a_i b_i)D_i\},\qquad D_i=\sum_j z_{ij}.
+\end{align*}
+Choosing $b_i=\operatorname{sgn}((Za)_i)$ with ties set to $+1$ makes $b_i$ independent of $a_i$. Average also over the simultaneous reversal $(a,b)\mapsto(-a,-b)$. The row-sum terms then vanish in expectation. Equation (1) gives $\sqrt n\,H\ge LM/2$ at every $n$.
+\src{OrderWalk, OrderBlocks}
+\newpage
+\step{3. Controlling large rows}
+We first show
+\begin{equation}
+ \sum_i |(Zu)_i|\le 3H\quad(\norm{u}_\infty\le1),\qquad
+ \sum_i\norm{Z_{i,*}}_2\le 9H . \tag{2}
+\end{equation}
+For signs $a,b$, the formula on page 1 gives
+\[
+ 2\{P_{\rm out}(a,b)+P_{\rm out}(-a,-b)\}
+   +\sum_{i,j}z_{ij}(a_i b_i-a_j b_j)=2b^\top Za .
+\]
+The last sum on the left is twice the score obtained by sorting on $-a_i b_i$. Thus $b^\top Za\le3H$. Maximizing over the two cubes gives the first inequality. For a row sum $X=\sum_j w_j a_j$ with $\sigma^2=\sum_j w_j^2$, expansion gives $\E X^2=\sigma^2$ and $\E X^4\le3\sigma^4$. The elementary inequality $5\sigma^2 X^2\le6\sigma^3|X|+X^4$ now gives $\sigma\le3\E|X|$. Summing proves (2).
+
+Suppose $H\le Cn$ with fixed $C>0$. For $t>0$ choose $R>0$ so $9C\le Rt^2$. Zero out all rows and corresponding columns whose row norm exceeds $R$. By (2) their index set $S$ has size at most $t^2n$. Cauchy--Schwarz in each row bounds the lost mass by
+\[
+ 2\sum_i\sum_{j\in S}|z_{ij}|
+ \le 2\sqrt{|S|}\sum_i\norm{Z_{i,*}}_2\le18Ct\,n\sqrt n .
+\]
+The maximum score cannot increase. For any fixed order on the retained vertices, tie all deleted vertices together and put them first or last. The average original score equals the retained score. In Sections 4 and 5, $Z$ denotes the resulting matrix, still on $n$ vertices. Thus every row and column has Euclidean norm at most $R$.
+
+\step{4. A smooth response on the finite cube}
+Write $\phi(x)=x/(1+|x|)$ and $s_i=\phi((Za)_i)$. Then $|\phi|\le1$, $x\phi(x)\ge|x|-1$ and
+\[
+ \left|\phi(x)-\phi(y)-\frac{x-y}{(1+|x|)^2}\right|\le3(x-y)^2 .
+\]
+Indeed, writing $d_x=1+|x|$, the signed remainder equals
+\[
+ \frac{x|y|-y|x|}{d_x d_y}
+ +\frac{(x-y)(|x|-|y|)}{d_x^2 d_y}.
+\]
+The first numerator vanishes for $xy\ge0$ and has magnitude $2|xy|\le2(x-y)^2$ otherwise. The second has magnitude at most $(x-y)^2$.
+
+Each of the three random vectors $F=a,s,a\cdot s$ (coordinatewise product) is centered. For $s$ use the symmetry of $a$ and for $a_i s_i$ use $z_{ii}=0$.
+
+Let $a^{(j)}$ denote the sign vector with coordinate $j$ flipped. For any one of these $F$, there are coefficients $d_i=d_i(a)$ in $[-1,1]$, independent of the choice of $j$, such that
+\[
+ |F_i(a)-F_i(a^{(j)})-2a_j d_i z_{ij}|
+ \le12 z_{ij}^2+2\mathbf1_{\{i=j\}} .
+\]
+Take $d_i=0$, $(1+|(Za)_i|)^{-2}$, or $a_i(1+|(Za)_i|)^{-2}$, respectively.
+\src{OrderMoments, OrderTrim, OrderVariance, OrderMixing}
+\newpage
+
+\step{5. Weighted correlations and internal mass}
+Fix $|u_i|\le1$ and set $Y=\sum_i u_i F_i$. The cube variance inequality
+\[
+ \E Y^2\le\sum_j \E\big(Y(a)-Y(a^{(j)})\big)^2
+\]
+follows by conditioning on one sign and inducting on the others. The squared difference of the two conditional means is bounded by the mean squared difference. Set $v_i=u_i d_i$. For every realization, Section 4 and antisymmetry give
+\[
+ |Y(a)-Y(a^{(j)})|\le 2|(Zv)_j|+12R^2+2 .
+\]
+Here $\norm{Zv}_\infty\le R\sqrt n$ and $\norm{Zv}_1\le3Cn$ by (2). Thus, uniformly in $u$,
+\begin{equation}
+ \E Y^2\le 24RCn^{3/2}+2n(12R^2+2)^2=:A_n=o(n^2). \tag{3}
+\end{equation}
+
+For a fixed row $i$, choose $u_j=\E(F_i F_j)$. Cauchy--Schwarz and $|F_i|\le1$ give
+\[
+ \sum_j (\E F_i F_j)^2=\E(F_iY)\le \sqrt{A_n},\qquad
+ \left|\sum_{i,j}|z_{ij}|\,\E(F_i F_j)\right|\le nR A_n^{1/4}.
+\]
+The second estimate uses the row norm bound. This step controls the internal mass even if a small number of edges bear unusually large weights.
+
+\step{6. From fractional responses to signs}
+For fixed signs $a$ and a vector $b$ in the cube, define
+\begin{align*}
+ X(a,b)&=\sum_{i,j}z_{ij}\{2(b_i-b_j)+(b_i+b_j)(a_j-a_i)\},\\
+ I(a,b)&=\sum_{i,j}|z_{ij}|(1+a_i a_j)(1+b_i b_j),\\
+ V(a,b)&=\Big(\sum_i a_i\Big)^2+\Big(\sum_i b_i\Big)^2+\Big(\sum_i a_i b_i\Big)^2 .
+\end{align*}
+For $b=s$, equations (1) and (3) and centering give
+\begin{align*}
+ \E X(a,s)&\ge2(LM/\sqrt n-n),\\
+ \E I(a,s)&\ge M-3nR A_n^{1/4},\qquad \E V(a,s)\le3 A_n.
+\end{align*}
+For signs $b$, $X=4P_{\rm out}$ and $I$ is four times the mass within the groups. For any $g,p>0$ consider $J=X+gI/\sqrt n-pV/n$. Replace the diagonal terms $b_i^2(1+a_i^2)$ of $V$ by $2$. This decreases $J$ by at most $2p$. The modified function is affine in each $b_i$ separately because $z_{ii}=0$. Moving each coordinate to a maximizing endpoint gives signs with score $J$ at least $J(a,s)-2p$.
+\src{OrderMixing, OrderGain}
+\newpage
+\step{7. Improving the constant}
+Call $b>0$ admissible if $\sqrt n H\ge bM$ holds for all sufficiently large $n$ and all antisymmetric weights. We show that every $0<c<(L+b)/2$ is admissible whenever $b$ is.
+
+Choose $0<g<2b$ with $4c<2L+g$, then $0<\delta\le 1/2$ so $g^2(1+\delta)\le4b^2$. Suppose there are arbitrarily large counterexamples at $c$. Scale each to have mass $M_0=Tn\sqrt n$ for a fixed $T>0$ to be specified. Its maximum score is at most $Cn$, where $C=cT$. Trim with parameter $t$ as in Section 3. The new matrix has
+\[
+ (T-18Ct)n\sqrt n\le M\le Tn\sqrt n,\qquad H\le Cn .
+\]
+
+For any signs $a,b'$ use the four groups in Section 2. For each group size $m$, expanding its membership indicator gives $(4m-n)^2\le3V(a,b')$. If $3V\le\delta^2 n^2$, then
+\[
+ n/8\le m\le(1+\delta)n/4,\qquad b/\sqrt m\ge g/\sqrt n.
+\]
+All four groups are large enough to apply admissibility. Order them internally and concatenate. The resulting score proves $X+gI/\sqrt n\le4Cn$. On the other hand, if $3V>\delta^2 n^2$, use $X\le4Cn$ and $I\le4M$. Choose $p>0$ so that $12gT\le\delta^2p$. The penalty $pV/n$ then covers the entire internal term. Hence in both cases $J(a,b')\le4Cn$.
+
+By the rounding argument this implies $\E J(a,s)\le4Cn+2p$. The lower estimates in Section 6 give
+\[
+ 4Cn+2p\ \ge\ (2L+g)M/\sqrt n-2n
+       -3gR\sqrt n\,A_n^{1/4}-3pA_n/n .
+\]
+Divide by $n$ and let $n$ grow with all parameters fixed. We obtain
+\[
+ 4cT\ge(2L+g)(T-18cTt)-2.
+\]
+Choose $T$ so $(2L+g-4c)T>3$, then $t$ sufficiently small, then $R$ and $p$ as above. The displayed inequality is impossible. This proves the improvement.
+
+\step{8. The limit and the first saving}
+The formal recursion starts at $b_0=L/4$, which follows already from (1) and (2). Put $b_{j+1}=L/4+3b_j/4$. Each new iterate is strictly below $(L+b_j)/2$, and the iterates tend to $L$. This proves the theorem. In the partial-ranking obstruction, choosing $a^2<b<L$ is therefore justified whenever $a^4<2/\pi$.
+
+{\small In Lean, see \texttt{weighted\_order\_lower} and \texttt{lower\_rank\_from\_ballots} in \texttt{WeightedOrders.lean}. The rank conclusion retains the graph and ballot hypotheses.}
+\src{OrderRecursion, OrderBoost, WeightedOrders}
+\end{document}

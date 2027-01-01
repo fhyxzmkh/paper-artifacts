@@ -1,0 +1,147 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Auditing existing local builds
+'Certificate.bit_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.rank_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.bit_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.first_saving_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.first_saving_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.obstruction_from_ballots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.first_saving_of_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.cube_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.first_saving_of_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.capacity_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.first_saving_of_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.cycle_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.lower_rank_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.upper_rank_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.weighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.half_order_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.lower_without_order_assumption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.win_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.weighted_order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.weighted_orders_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.lower_rank_from_ballots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.bridge_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.metric_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.projection_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.projected_order_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.max_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.upper_rank_from_rankings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.partial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.shift_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.local_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.internalTable_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.same_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.cycle_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.rotating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.partial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.ranks_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.first_saving_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.order_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.sum_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.annihilator_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.order_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.energy_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.saving_from_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.saving_cap_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.alt_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.parity_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.parity_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.parity_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.parity_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.kept_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.isolate_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.diagonal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.linear_bound_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.finite_rank_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.rational_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.match_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.gap_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.multi_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.approximate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.multi_save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.scalar_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.fill_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.multi_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.multi_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.support_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.net_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.list_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.save_from_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.joint_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.random_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.explicit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.net_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.Wd.explicit_net_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying BitCore
+Replaying BitProbability
+Replaying BitRank
+Replaying BitCount
+Replaying Theorem
+Replaying BitUpper
+Replaying RankSaving
+Replaying SavingScale
+Replaying FirstSaving
+Replaying Rotation
+Replaying UniformSupport
+Replaying SignTails
+Replaying CubeTails
+Replaying MeanBounds
+Replaying Availability
+Replaying Threshold
+Replaying OrderWalk
+Replaying OrderBlocks
+Replaying OrderThreshold
+Replaying OrderVariance
+Replaying OrderMoments
+Replaying OrderMixing
+Replaying OrderGain
+Replaying OrderRecursion
+Replaying OrderTrim
+Replaying OrderBoost
+Replaying WeightedOrders
+Replaying WidthBridge
+Replaying WidthSwitch
+Replaying WidthComparison
+Replaying WidthExchange
+Replaying WidthCoupling
+Replaying WidthMetric
+Replaying WidthLimit
+Replaying ProjectedWidth
+Replaying WidthCompletion
+Replaying WidthSupport
+Replaying WidthOmitted
+Replaying WidthThreshold
+Replaying PartialUpper
+Replaying RankCycles
+Replaying RankFamilies
+Replaying PartialLower
+Replaying TopLists
+Replaying OrderCovariance
+Replaying RankEnergy
+Replaying RotationEnergy
+Replaying SavingCap
+Replaying RankParity
+Replaying RankOrbit
+Replaying RankEdges
+Replaying RankIsolation
+Replaying LinearBound
+Replaying FiniteRank
+Replaying RationalSlice
+Replaying MultiRational
+Replaying MultiGap
+Replaying FillApprox
+Replaying MultiLists
+Replaying DirectionNet
+Replaying MultiNet
+Replaying NetProbability
+Replaying NetConstants
+PASS

@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.03in,top=1in,bottom=0.94in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{036960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Projected orders}
+\fancyhead[R]{\small\sffamily\color{ink}Finite-alphabet testing}
+\fancyfoot[L]{\small\sffamily\color{accent}Formal proof \enspace / \enspace Lean 4.37.0}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\step}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\sffamily\color{accent}Lean modules\enspace #1}\par}
+\raggedbottom
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Projected orders and the first rank saving\par}
+\medskip
+For a permutation $p$ assigning ranks $0,\ldots,K-1$ to $K$ labels, put
+\[
+ T_p(i,j)=\sgn(p_j-p_i),\qquad
+ P_p(i,j)=T_p(i,j)+2(p_i-p_j)/K .
+\]
+The row sums of $T_p$ are $K-1-2p_i$. Thus $P_p$ is its projection onto the space of circulations on the complete graph. Let $\varepsilon_{ij}$ be independent uniform signs, one per unordered pair. Write
+\[
+ X_p=\sum_{i<j}\varepsilon_{ij}P_p(i,j),\qquad Z_1=\max_p X_p.
+\]
+Reversing an order negates every coefficient, so the absolute maximum agrees with $Z_1$. All logarithms in this note are natural.
+
+\step{A finite expectation bound}
+For $K\ge1$ and any $\lambda>1$, we obtain
+\[
+ \boxed{\displaystyle
+ \E Z_1\le \frac{8\lambda}{\log\lambda}K\log K
+       +\lambda\sqrt{\pi/2}\,K\sqrt{K+3}.}
+\]
+In particular, $\limsup_{K\to\infty}K^{-3/2}\E Z_1\le\sqrt{\pi/2}$. Fix $\lambda$ while sending $K$ to infinity, then let $\lambda$ decrease to one. The same bound holds if the sum defining $X_p$ uses a subset of edges, with the original coefficients $P_p$ retained.
+
+\step{The metric of the projected orders}
+Let $\ell_i=|p_i-q_i|$ and let $I$ count the inversions between $p$ and $q$. The squared distance of the unprojected vectors is $4I$. Subtracting the squared norm of the gradient part gives
+\[
+ \sum_{i<j}(P_p-P_q)^2(i,j)=4I-\frac4K\sum_i\ell_i^2
+ \ \le\ 4\sum_i\ell_i(1-\ell_i/K). \tag{1}
+\]
+Indeed, for each inversion $p_i<p_j$ and $q_j<q_i$, charge the slot $p_j$ in $(p_i,q_i]$ at $i$ if $p_j\le q_i$. Otherwise charge the slot $q_i$ in $(q_j,p_j]$ at $j$. Slots cannot be reused because both rankings are injective and the two types of charge require opposite displacement directions. This gives $I\le\sum_i\ell_i$.
+
+The negative quadratic term in (1) suggests a comparison process built from balanced walks. For a walk of length $N$ conditioned to return to zero, an interval of length $\ell$ and its complement have opposite sums. Its increment variance is therefore small for both short and nearly full intervals. We exploit this feature by swapping pairs of steps and comparing the resulting squared changes directly.
+\src{WidthMetric, WidthLimit, ProjectedWidth}
+\newpage
+\step{Finite comparison by reversible moves}
+Work on a uniform finite space. A field $F=(F_i)_{i\in J}$ admits involutions $T_a$ with jumps $\Delta_i^a=F_i-F_i\circ T_a$ and drift $\sum_a\Delta_i^a=D F_i$. For a field $U$ write $w_i=e^{U_i}/\sum_j e^{U_j}$. Define
+\[
+ Q_F(i,j)=\sum_a(\Delta_i^a-\Delta_j^a)^2,\qquad
+ A_F=\E\sum_{i,j} w_iw_j Q_F(i,j).
+\]
+Suppose $U_i-U_i\circ T_a=c\Delta_i^a$ with $c\ge0$ and $|c\Delta_i^a|\le L$ for every move and index. Then
+\[
+ c e^{-2L} A_F\ \le\ 4D\,\E\sum_i w_i F_i\ \le\ c e^{2L} A_F . \tag{2}
+\]
+To see this, fix a move, write $w'_i=w_i\circ T_a$, and set $z=\Delta_i^a-\Delta_j^a$. The ratios $w'_i/w_i$ lie in $[e^{-2L},e^{2L}]$, and
+\[
+ w_iw'_j=e^{cz}w_jw'_i .
+\]
+For $z\ge0$, apply $e^x\ge 1+x$ to $cz$ and $-cz$. This bounds $(w_iw'_j-w_jw'_i)z$ between $cw_jw'_i z^2$ and $cw_iw'_j z^2$. Exchange $i,j$ for negative $z$. The ratio bounds now give the two desired estimates termwise. Summing the middle expression over $i,j$ gives $2\sum_i(w_i-w'_i)\Delta_i^a$. Invariance under $T_a$ reverses the jump, so its expectation is $4\E\sum_i w_i\Delta_i^a$. Summing over moves proves (2).
+
+\step{Interpolation}
+Let $X,Y$ have separate moves, each leaving the other field fixed. Suppose their drifts are $2$ and $2N$, their jumps are bounded by $2$ and $4$, respectively, and $Q_Y\ge NQ_X$ pointwise. For $\lambda>1$ take
+\[
+ L=\tfrac12\log\lambda,\quad \beta=L/(4\lambda),\quad
+ U_i(t)=\beta(\cos t\,X_i+\lambda\sin t\,Y_i),\qquad 0\le t\le\pi/2 .
+\]
+For $\Phi(t)=\E\log\sum_i e^{U_i(t)}$, (2) gives
+\[
+ \Phi'(t)=\beta\,\E\sum_i w_i(-\sin t\,X_i+\lambda\cos t\,Y_i)
+ \ \ge\ \frac{\beta^2\lambda\sin t\cos t}{8}(A_Y/N-A_X)\ge0 .
+\]
+Both energies use the same weights at time $t$. Bounding the finite log sum by its largest exponent and that exponent plus $\log |J|$ at the endpoints yields
+\[
+ \E\max_i X_i\ \le\ \beta^{-1}\log |J|+\lambda\,\E\max_i Y_i . \tag{3}
+\]
+\src{WidthSwitch, WidthComparison}
+\newpage
+\step{Signs and balanced walks}
+Set $m=\lfloor K/2\rfloor+1$ and $N=2m$, so $K\le N\le K+2$. Independently of the edge signs, give each vertex $v$ an independent uniform sequence $\xi_{v,1},\ldots,\xi_{v,N}$ with $m$ plus ones and $m$ minus ones. Write
+\[
+ B_v(r)=\sum_{i=1}^r \xi_{v,i},\qquad Y_p=2\sum_v B_v(p_v).
+\]
+Use permutations for the common index set in (3). On the sign side the moves flip single edges. The drift is $2X_p$, each jump is at most two in absolute value since $|P_p(i,j)|\le1$, and (1) gives
+\[
+ Q_X(p,q)=4\sum_{i<j}(P_p-P_q)^2(i,j)
+   \le 16\sum_v\ell_v(1-\ell_v/K).
+\]
+
+On the walk side the moves swap steps $i,j$ at a single vertex, counting all ordered pairs. For a prefix of length $r$ the jump of $B_v$ equals
+$(\ind_{i\le r}-\ind_{j\le r})(\xi_{v,i}-\xi_{v,j})$.
+Summing this over $i,j$ gives $2N B_v(r)$ since the sequence sums to zero. Thus the drift of $Y_p$ is $2NY_p$ and the jumps are bounded by four.
+
+At a fixed vertex put $a_i=\ind_{i\le p_v}-\ind_{i\le q_v}$ and abbreviate $\xi_i=\xi_{v,i}$. Its contribution to $Q_Y(p,q)$ is
+\[
+ 4\sum_{i,j}(a_i-a_j)^2(\xi_i-\xi_j)^2
+ =16\left(N\ell_v-\ell_v^2+\Big(\sum_i a_i\xi_i\Big)^2\right).
+\]
+This follows by expansion using $\xi_i^2=1$, $\sum_i\xi_i=0$, $\sum_i a_i^2=\ell_v$ and $(\sum_i a_i)^2=\ell_v^2$. Dropping the last square and using $N\ge K$ proves $Q_Y\ge NQ_X$ for every realization.
+
+\step{Reflection at the first hit}
+Let $H=\max_{0\le r\le N}B_v(r)$. For each balanced walk and integer $1\le h\le H$, flip the signs strictly after the first hit of $h$. The endpoint becomes $2h$. It determines $h$, and the first hit is unchanged, so the map is injective. Negating the resulting walk gives a disjoint second copy with negative endpoint. Counting all sign strings and then applying the Wallis bound gives
+\[
+ 2\E H\le \frac{4^m}{\binom{2m}{m}}
+ \le \sqrt{\pi/2}\sqrt{2m+1}.
+\]
+Now $\E\max_p Y_p\le 2K\E H$. Insert this and $\log(K!)\le K\log K$ into (3) to obtain the asserted finite bound.
+\src{WidthBridge, WidthExchange, WidthCoupling, WidthLimit}
+\newpage
+\step{Application to partial rankings}
+A report is an injection from $d$ positions to $K$ labels. Assign a real score $p_t$ to each displayed position and a common score $u$ to omissions. Assume the $d$ scores are distinct and avoid $u$. In the statistical model these values are the position probabilities and $1/d$, all divided by $\binom Kd(d-1)!$. The free table records the sample size and the label counts by rank, grouped by any function of the displayed set. This includes the constant grouping and the displayed set itself.
+
+Write $r$ and $m_*$ for the minimum real and rational score ranks on the kernel of the free table, with entries fixed to the sign of each nonzero pairwise score difference and free in $[-1,1]$ at ties. Set $s=K-d$ and $D=\binom{K-1}2$. For fixed positive $a,b$ with $a^4<2/\pi$ and $b^4>2\pi$, the following hold for all sufficiently large $K$, uniformly over $3\le d\le K$ and these tables and scores.
+\[
+ \begin{aligned}
+ s\le aK^{3/4}&\quad\Longrightarrow\quad r=m_*=D,\\
+ s\ge bK^{3/4}&\quad\Longrightarrow\quad r\le m_*<D.
+ \end{aligned}
+\]
+The following details explain how the two reductions apply to these reports.
+
+\textbf{Saving a direction.} The table determines the divergence of the original comparison scores since each label's row sum depends only on its rank or absence. Projecting therefore preserves the scores on the table kernel. Breaking ties in two opposite ways represents a weak order as the average of two total orders. By linearity and reversal, $Z_1$ controls every absolute projected target.
+
+For an omitted set $U$, use rational circulations supported within $U$ with entries in $[-1,1]$. Their supremal pairing with the signs has expectation at least $(1-o(1))\binom s2$ by the capacity bound. For each sign string choose a rational candidate within $\eta\binom s2$ of the supremum, then maximize over this finite collection. This retains bounded differences and avoids an attainment assumption. Concentration and a union bound over the omitted sets with fixed small slack give a common sign vector with all capacities strictly above the target, since $b^2/2>\sqrt{\pi/2}$. Rational rescaling cancels the pairing for each report. The common functional is nonzero on the circulation space because it has positive capacity there. Its kernel therefore saves one dimension.
+
+\textbf{Ruling out a saving.} Subtract the free gradient of $\sgn(p_t-u)$, assigning zero to omissions. The comparison left over vanishes on edges meeting an omitted label. On displayed labels it is the comparison in increasing order of $1/(p_t-u)$. Rotating this order through every pivot and doing the same for its reverse yields equal free tables, since each displayed label visits every position once. The weighted ordering bound and the uniform support counts now apply to these contrasts.
+
+\src{WidthThreshold, PartialUpper, RankCycles, RankFamilies, PartialLower, TopLists}
+\end{document}

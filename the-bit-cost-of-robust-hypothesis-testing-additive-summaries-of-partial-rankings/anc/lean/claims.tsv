@@ -1,0 +1,81 @@
+paper_result	role	declaration	file	line	axiom_audit
+Theorem 1, (8)	entry	Certificate.bit_lower_bound	Theorem.lean	80	propext, Classical.choice, Quot.sound
+Theorem 1	support	Certificate.rank_attained	BitRank.lean	126	propext, Classical.choice, Quot.sound
+Theorem 1, integer upper bound	entry	Certificate.bit_upper_bound	BitUpper.lean	283	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.first_saving_lower	FirstSaving.lean	172	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.first_saving_upper	FirstSaving.lean	184	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.obstruction_from_ballots	Rotation.lean	158	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.uniform_obstruction	UniformSupport.lean	94	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.first_saving_of_tails	SignTails.lean	48	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.cube_tail	CubeTails.lean	89	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.first_saving_of_means	MeanBounds.lean	110	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.capacity_mean	Availability.lean	164	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.first_saving_of_width	Availability.lean	248	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.cycle_dimension	Threshold.lean	31	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.lower_rank_threshold	Threshold.lean	76	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.upper_rank_threshold	Threshold.lean	92	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.row_bound	OrderWalk.lean	116	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.weighted_half	OrderBlocks.lean	214	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.half_order_input	OrderThreshold.lean	8	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.lower_without_order_assumption	OrderThreshold.lean	18	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.win_below	OrderBoost.lean	165	propext, Classical.choice, Quot.sound
+Lemma 8	entry	Certificate.weighted_order_lower	WeightedOrders.lean	34	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.weighted_orders_eventual	WeightedOrders.lean	53	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	support	Certificate.lower_rank_from_ballots	WeightedOrders.lean	78	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.bridge_mean	WidthBridge.lean	165	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.compare	WidthComparison.lean	95	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.finite_width	WidthCoupling.lean	169	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.metric_ok	WidthMetric.lean	200	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.projection_width	WidthLimit.lean	86	propext, Classical.choice, Quot.sound
+Section 7.3, expected sign maximum	entry	Certificate.Wd.projected_order_expectation	ProjectedWidth.lean	54	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.max_target	WidthCompletion.lean	133	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.finite_support	WidthSupport.lean	42	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.upper_rank_from_rankings	WidthThreshold.lean	84	propext, Classical.choice, Quot.sound
+Section 7.3 and Theorem 7, part 2	support	Certificate.Wd.partial_upper	PartialUpper.lean	253	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.shift_cmp	RankCycles.lean	30	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.local_cmp	RankCycles.lean	51	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.internalTable_free	RankCycles.lean	79	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.cycles	RankFamilies.lean	28	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.same_cols	RankFamilies.lean	58	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.cycle_sign	RankFamilies.lean	102	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.rotating	PartialLower.lean	11	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.partial_lower	PartialLower.lean	43	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.ranks_complete	TopLists.lean	31	propext, Classical.choice, Quot.sound
+Theorem 7, part 1	support	Certificate.Wd.separated	TopLists.lean	52	propext, Classical.choice, Quot.sound
+Theorem 7, parts 1 and 2	entry	Certificate.Wd.first_saving_lists	TopLists.lean	68	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.order_moment	OrderCovariance.lean	95	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.sum_energy	RankEnergy.lean	33	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.annihilator_size	RankEnergy.lean	79	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.order_error	RotationEnergy.lean	14	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.energy_box	RotationEnergy.lean	58	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.saving_from_rotations	RotationEnergy.lean	85	propext, Classical.choice, Quot.sound
+Appendix C and (27)	support	Certificate.Wd.saving_cap_lists	SavingCap.lean	47	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.alt_both	RankParity.lean	37	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.parity_free	RankOrbit.lean	27	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.parity_response	RankOrbit.lean	60	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.parity_main	RankOrbit.lean	76	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.parity_other	RankOrbit.lean	92	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.kept_card	RankEdges.lean	40	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.isolate_edge	RankIsolation.lean	38	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.diagonal_rank	RankIsolation.lean	60	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	support	Certificate.Wd.linear_bound_lists	LinearBound.lean	11	propext, Classical.choice, Quot.sound
+Theorem 7, (26)-(27)	entry	Certificate.Wd.finite_rank_lists	FiniteRank.lean	36	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.rational_slice	RationalSlice.lean	56	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.match_all	MultiRational.lean	42	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.gap_dim	MultiRational.lean	68	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.multi_rational	MultiRational.lean	88	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.approximate_gap	MultiGap.lean	28	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.multi_save	MultiGap.lean	65	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.scalar_approx	FillApprox.lean	15	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.fill_approx	FillApprox.lean	49	propext, Classical.choice, Quot.sound
+Section 7.5, rational implementation	support	Certificate.Wd.multi_real	MultiLists.lean	14	propext, Classical.choice, Quot.sound
+Section 7.5, strict gap to rational scores	entry	Certificate.Wd.multi_lists	MultiLists.lean	36	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.support_radius	DirectionNet.lean	41	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.net_direction	DirectionNet.lean	61	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.list_target	MultiNet.lean	20	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	entry	Certificate.Wd.save_from_net	MultiNet.lean	39	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.joint_draw	NetProbability.lean	10	propext, Classical.choice, Quot.sound
+Section 7.4, joint probability bound	entry	Certificate.Wd.random_net	NetProbability.lean	33	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.explicit_gap	NetProbability.lean	55	propext, Classical.choice, Quot.sound
+Section 7.4, finite-net reduction	support	Certificate.Wd.net_budget	NetConstants.lean	9	propext, Classical.choice, Quot.sound
+Section 7.4, numerical reduction under tail bounds	entry	Certificate.Wd.explicit_net_lists	NetConstants.lean	46	propext, Classical.choice, Quot.sound

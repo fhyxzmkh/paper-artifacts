@@ -2,6 +2,16 @@
 
 ## Papers · 论文目录
 
+### [The Bit Cost of Robust Hypothesis Testing: Additive Summaries of Partial Rankings](./the-bit-cost-of-robust-hypothesis-testing-additive-summaries-of-partial-rankings/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01
+
+Two collections of rankings can have identical counts at every position and still disagree on which label tends to come first. We determine the extra bit cost of preserving robustness to whole-report replacements. For reports listing $d$ of $K$ labels, the first saving over the comparison baseline occurs when the number of omitted labels reaches order $K^{3/4}$.
+
+**Keywords · 关键词** robust hypothesis testing, additive summaries, partial rankings, error exponents, secure aggregation.
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/robust-rankings/) · [PDF](https://fhyxzmkh.github.io/preprints/robust-rankings/robust-rankings-v1.pdf) · [Lean 4](./the-bit-cost-of-robust-hypothesis-testing-additive-summaries-of-partial-rankings/anc/lean/) · [Proof index / 证明索引](./the-bit-cost-of-robust-hypothesis-testing-additive-summaries-of-partial-rankings/anc/lean/claims.tsv) · [BibTeX](https://fhyxzmkh.github.io/preprints/robust-rankings/robust-rankings.bib)
+
 ### [Information Loss in Byzantine-Robust Nearest-Neighbor Mixing](./information-loss-in-byzantine-robust-nearest-neighbor-mixing/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01

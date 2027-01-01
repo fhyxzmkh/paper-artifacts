@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.03in,top=1in,bottom=0.94in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{036960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Finite rank bounds}
+\fancyhead[R]{\small\sffamily\color{ink}Finite-alphabet testing}
+\fancyfoot[L]{\small\sffamily\color{accent}Formal proof \enspace / \enspace Lean 4.37.0}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\step}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\sffamily\color{accent}Lean modules\enspace #1}\par}
+\raggedbottom
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Finite rank bounds for partial rankings\par}
+\medskip
+A report is an ordered list of $d$ distinct labels from $K$, with $3\le d\le K$. Displayed positions have distinct real scores, all different from the common score of an omitted label. The free table $M$ records the sample size and label counts by position within each group. The group may be any function of the displayed set, including a constant.
+
+Orient each edge $ij$ with $i<j$. On a report, let $G^0_{ij}$ be the sign of the score of $i$ minus that of $j$. A valid matrix $G$ agrees with $G^0$ off ties and takes values in $[-1,1]$ at ties. Write $r,m_*$ for the minimum rank of $G$ on $\ker M$ with real and rational entries, respectively. Put
+\[
+ s=K-d,\quad B=\binom K2,\quad c=\binom s2,\quad
+ D_j=\binom{j-1}2,\quad D=D_K .
+\]
+\textbf{Theorem.} For every such instance,
+\[
+ \boxed{\quad \frac{(d-2)(2K-d-1)}2\le r\le m_*\le D,\qquad
+ D-r\le \frac{3c^2}{B}\left(\frac D{D_d}\right)^2 .\quad}
+\]
+In particular, if $0<\alpha$ and $\alpha K\le d-2$, both savings are at most $3s^4/(\alpha^4 K^2)$. Indeed $B\ge K^2/4$, $c\le s^2/2$ and $D_d\ge\alpha^2 D$.
+
+\step{Isolating edges with six reports}
+Fix a set $U$ of $d-1$ labels and a root $o\in U$. Retain all edges avoiding $o$ and meeting $U$. For each retained $ij$, extend $U\cup\{i,j\}$ to a displayed set of size $d$. Starting with a fixed ranking, permute the labels $i,j,o$ among their three positions. Sum the three even reports and subtract the three odd reports, viewing each as a unit histogram.
+
+The contrast lies in $\ker M$ since each label has identical rank counts on the two sides. Every retained edge has a visible endpoint, hence its comparison is fixed. A retained edge other than $ij$ depends on at most one moving label, so its alternating sum vanishes. The $ij$ sum is twice a sum of three signs and is nonzero. The resulting diagonal matrix gives rank at least
+\[
+ \binom{K-1}2-\binom{K-d+1}2=\frac{(d-2)(2K-d-1)}2.
+\]
+For the upper bound, the divergence of $G^0$ is determined by rank counts. Removing its gradient part preserves its action on $\ker M$ and leaves rational columns in the $D$-dimensional circulation space $W$. This gives $r\le m_*\le D$.
+\src{RankParity, RankOrbit, RankEdges, RankIsolation, LinearBound, FiniteRank}
+\newpage
+\step{An upper bound on the number of missing directions}
+Let $G$ attain $r$, and put $L=G(\ker M)$ and $U_0=W\cap L^\perp$. Restricting the pairing to $W\times L$ shows $\dim U_0\ge D-r$. We will compare every direction in $U_0$ against the \emph{same} random total order $T$. Write $T_{ij}=1$ when $i$ precedes $j$ and $-1$ otherwise.
+
+\textbf{Step 1. Aggregate before taking expectations.} For a displayed set $S$, restrict $T$ to $S$. Use all $d$ cyclic shifts of that order and subtract the shifts of the reverse, with half weight. To realize these as lists, assign the displayed positions in increasing order of $1/(p_t-u)$, where $p_t$ is the score of position $t$ and $u$ is the omission score. After subtracting the free gradient of $\sgn(p_t-u)$, extended by zero on omissions, the baseline is precisely the resulting comparison on displayed pairs and zero elsewhere.
+
+Each shift contrast kills the table. Its baseline response at $ij$ is zero unless $i,j\in S$, in which case it is $\sum_{v\in S}(T_{ij}-T_{iv}+T_{jv})$, with zero diagonals. Multiply by $(d-1)(d-2)/\binom{K-3}{d-3}$ and sum over $S$ to form $z_T$. Every triple of distinct labels then has weight $(d-1)(d-2)$. Terms with $v=i,j$ vanish. The row sums contribute a gradient, so for $x\in W$,
+\[
+ \ip{x}{G^0 z_T}=A\ip{x}{T},\qquad A=K(d-1)(d-2).
+\]
+The vector $Y_T=(G^0-G)z_T$ satisfies $\norm{Y_T}_\infty\le N=(K-2)s(s-1)$ by counting sets omitting both endpoints. Since $Gz_T\in L$, the same pairing identity holds for $Y_T$ whenever $x\in U_0$.
+
+\textbf{Step 2. Take one second moment.} For uniform $T$, disjoint comparisons have zero correlation by transposing one pair. The three common-tail products on a triple sum to one, so each has mean $1/3$. With $C$ the incidence matrix, this gives $\E TT^\top=(I+C^\top C)/3$. Thus $3\E\ip{x}{Y_T}^2=A^2\norm{x}^2$ for every $x\in U_0$. Summing along orthogonal directions yields
+\[
+ A^2(D-r)\le A^2\dim U_0\le 3\E\norm{Y_T}^2\le 3BN^2.
+\]
+Rearranging gives the stated bound, including $s=0,1$. This argument controls the rank saving. The variance penalty in the exponent theorem requires additional information about the distribution of the fillings.
+
+\src{OrderCovariance, RankEnergy, RotationEnergy, SavingCap}
+\newpage
+\step{A sufficient condition for saving several directions}
+Let $R_i$ be the rational circulation obtained by projecting column $i$ of $G^0$ onto $W$, where $i$ now indexes reports. Let $\mathcal Y_i$ consist of circulations supported on edges with both endpoints omitted on report $i$, with entries in $[-1,1]$.
+
+\textbf{Conditional theorem.} Suppose a common real linear map $A:\R^B\to\R^h$ has the property
+\[
+ \forall i,\quad\forall v\in\R^h\setminus\{0\},\qquad
+ \exists y\in\mathcal Y_i,\qquad \ip{v}{A(y-R_i)}>0 . \tag{1}
+\]
+Then $r\le m_*$ and $m_*+h\le D$. The witness $y$ in (1) may depend on $v$. The conclusion uses just one rational correction per report.
+
+\textbf{Rational witnesses.} First shrink $y$ slightly so the box constraints become strict while (1) persists. Choose a $\mathbb Q$-basis of $\mathbb R$. Each coordinate has a finite expansion. Approximate the finitely many basis values in these expansions by rationals, and extend the assignment to a $\mathbb Q$-linear map $\mathbb R\to\mathbb Q$. Applying this single map to each coordinate preserves all homogeneous rational relations, including the incidence and zero constraints. The open conditions persist for sufficiently accurate approximations.
+
+\textbf{Rational map.} For a fixed direction on the unit sphere, strict feasibility with rational witnesses is open jointly in the matrix and direction. There are finitely many reports. Compactness of the sphere therefore gives a neighborhood of $A$ in which (1) holds with rational witnesses throughout. Choose a rational matrix $A'$ in that neighborhood.
+
+\textbf{Exact cancellation.} Fix a report. The rational error vectors $A'(y-R_i)$ for rational feasible $y$ are closed under rational convex combinations. To eliminate one coordinate $f$, fix a nonzero linear functional $g$ on the others. If no point with $f=0$ has $g>0$, then mixing any two points with $f(x)>0>f(y)$ to reach zero gives
+\[
+ g(x)/f(x)\le g(y)/f(y).
+\]
+Both signs of $f$ occur by (1). Let $a$ be the supremum of the left ratios. Then $g-af\le0$ everywhere, contradicting (1). Thus the slice retains strict feasibility in the remaining coordinates. Induction gives a rational $y_i$ with $A'(y_i-R_i)=0$.
+
+Finally $A'|_W$ has rank $h$, since a nonzero annihilator would contradict (1). The corrected columns $G^0_i-y_i$ are valid. On the table kernel their image lies in $W\cap\ker A'$, of dimension $D-h$. Establishing (1) for a prescribed growing $h$ is the probabilistic step still needed for a matching lower bound on the saving.
+\src{RationalSlice, MultiRational, MultiGap, FillApprox, MultiLists}
+\end{document}
