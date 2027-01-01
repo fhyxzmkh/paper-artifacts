@@ -2,6 +2,16 @@
 
 ## Papers · 论文目录
 
+### [One-Bit Mean Estimation under Dropout: A Criterion for Sublinear Auxiliary Communication](./one-bit-mean-estimation-under-dropout-a-criterion-for-sublinear-auxiliary-communication/)
+
+Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01
+
+A server receives one count of positive threshold comparisons per coordinate. Under a dispersion-dependent risk bound and a small bias requirement, the worst-case expected length of a joint auxiliary message can be sublinear in the dimension if and only if the dropout fraction vanishes. One aggregate parity per coordinate suffices for exact unbiasedness.
+
+**Keywords · 关键词** distributed mean estimation, correlated quantization, dropout, conditional mutual information, variable-length coding.
+
+[Paper / 论文](https://fhyxzmkh.github.io/preprints/onebit-dropout/) · [PDF](https://fhyxzmkh.github.io/preprints/onebit-dropout/onebit-dropout-v1.pdf) · [Lean 4](./one-bit-mean-estimation-under-dropout-a-criterion-for-sublinear-auxiliary-communication/anc/formal/) · [Reproduction / 复现](./one-bit-mean-estimation-under-dropout-a-criterion-for-sublinear-auxiliary-communication/anc/README.md) · [BibTeX](https://fhyxzmkh.github.io/preprints/onebit-dropout/onebit-dropout.bib)
+
 ### [The Price of Unknown Future Participation in Differentially Private Prefix Sums](./the-price-of-unknown-future-participation-in-differentially-private-prefix-sums/)
 
 Kehan Ma, Ya Liu, Jiefu Li, Yongchao Li, Xianbei Liu, Bo Qu · Preprint v1 · 2027-01-01
